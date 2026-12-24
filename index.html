@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icones/icone-192.png">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-rp95B7ZQoHS5Vl6sGgJ5qFZsVzsuhzn0artaGJ7T79A=' 'sha256-KTdmrqb5vT/5vhMCDJjpVqCq+rYXqBx44GRaenJ/PXM=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src 'self' https://api.chess.com https://lichess.org https://explorer.lichess.ovh https://tablebase.lichess.ovh; worker-src 'self'; manifest-src 'self'; media-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-rp95B7ZQoHS5Vl6sGgJ5qFZsVzsuhzn0artaGJ7T79A=' 'sha256-GhgNG4vLN5XLYJqXHZGnkhKPokS0znMAHzGuGWoupSk=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src 'self' https://api.chess.com https://lichess.org https://explorer.lichess.ovh https://tablebase.lichess.ovh; worker-src 'self'; manifest-src 'self'; media-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Revue d'échecs</title>
 <link rel="icon" href="icones/icone-192.png">
 <style>
@@ -482,34 +482,12 @@ body:not(.native) .native-only{display:none}
 .lcard-h{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px}
 .lcard-h h2{margin:0}
 .lcard .prog{margin-top:2px}
-.ratings{display:flex;gap:8px;flex-wrap:wrap}
-.ratings span{display:grid;text-align:center;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:3px 12px;min-width:76px}
-.ratings i{font-style:normal;font-size:12px;color:var(--mute)}
-.ratings b{font:700 20px/1.15 "Barlow Condensed",sans-serif}
 .lfilters{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
 .lfilters .seg{margin:0}
 .llist{display:grid;gap:2px}
-.lhead,.lrow{display:grid;grid-template-columns:6.6em 7em minmax(9em,1.2fr) 7.4em minmax(8em,1.6fr) 4.8em 4.9em 7.2em;gap:10px;align-items:center;padding:6px 12px;font-size:14px;text-align:left}
-.lhead{color:var(--mute);font-weight:600;border:1px solid transparent}.lhead span{font-size:13px}.lhead .nr,.lacc,.lpf{text-align:right}.lhead .lh-e,.les{padding-left:14px}
-.lrow{border:1px solid transparent;background:none;border-radius:9px;min-height:46px;width:100%}
-.lrow:nth-of-type(odd){background:var(--panel)}
-.lrow:hover{border-color:var(--accent)}
-.lrow i{font-style:normal;color:var(--mute);font-size:13px;display:block;font-weight:400}
-.lc,.lr{display:grid;line-height:1.25}
-.lo{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.lo i{display:inline!important}
 .dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:7px;vertical-align:-1px;border:1px solid #8a7d70}
 .dot.w{background:#f4f0ea}.dot.b{background:#2b2520}
 .lr.win{color:var(--good);font-weight:600}.lr.loss{color:var(--bad);font-weight:600}.lr.draw{font-weight:600}
-.lop{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--mute)}
-.lacc{font:700 20px "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums}
-.lpf{font:600 20px "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums;color:var(--ink)}.lpf.dim{color:var(--mute);font-size:16px}
-.lacc.hi{color:var(--good)}.lacc.lo{color:var(--bad)}.lacc.dim{color:var(--mute);font-weight:600;font-size:16px}
-.les{display:flex;gap:4px}
-.lerr{min-width:22px;height:22px;border-radius:11px;display:grid;place-items:center;font-size:12px;font-weight:700;color:#fff;padding:0 6px}
-.lerr.b{background:#d63131}.lerr.m{background:#ef7d22}.lerr.x{background:#e0457b}
-.lmore{justify-self:center;margin-top:8px}
-@media(max-width:1100px){.lhead,.lrow{grid-template-columns:6.4em 6.6em minmax(8em,1.2fr) 6.8em minmax(6em,1fr) 4.4em 4.9em}.lhead span:last-child,.les{display:none}}
 
 /* ---------- statistiques ---------- */
 :root{--s1:light-dark(#257de0,#338ced);--s2:light-dark(#f47230,#e76624);--s3:light-dark(#00b894,#00a888);--s4:light-dark(#f2a600,#d28e05);--grid:light-dark(#e9e2d8,rgba(255,255,255,.09));--axis:light-dark(#c9bfb3,#4a4036)}
@@ -680,10 +658,7 @@ div.f{font-size:14px;font-weight:600;margin-top:14px}
 .exbar .b{background:#2b2622;color:#f4f1ea}
 .exbar.me .g{background:var(--good);color:#fff}
 .exbar.me .p{background:var(--bad);color:#fff}
-.exg{display:grid;gap:3px}
 .exg button{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;text-align:left;border:1px solid transparent;background:none;border-radius:9px;padding:6px 10px;font-size:14px;min-height:40px;color:var(--ink)}
-.exg button:nth-child(odd){background:var(--bg)}
-.exg button:hover{border-color:var(--accent)}
 .exg i{font-style:normal;color:var(--mute);font-size:13px}
 .exerr{color:var(--bad)}
 .extok p{font-size:14px;line-height:1.5}
@@ -697,11 +672,6 @@ div.f{font-size:14px;font-weight:600;margin-top:14px}
 .exhead .exfi{margin-left:4px}
 .fdue{display:inline-block;min-width:18px;height:18px;line-height:18px;border-radius:9px;background:var(--bad);color:#fff;font-size:11px;font-weight:800;text-align:center;padding:0 5px;margin-left:3px;vertical-align:1px}
 .fnote{background:var(--bg);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:9px;padding:8px 12px;font-size:14px;line-height:1.5;margin:6px 0 10px}
-.fsr{font-size:12px;font-weight:700;border-radius:99px;padding:2px 9px;white-space:nowrap;background:var(--panel2);color:var(--ink)}
-.fsr.due{background:var(--accent);color:var(--accent-ink)}
-.fsr.run,.fsr.wait{background:transparent;border:1px dashed var(--line);color:var(--mute)}
-.fsr.new{background:transparent;border:1px solid var(--line);color:var(--mute)}
-.fsr.later{color:var(--mute)}
 .ex .pane h3.fih{margin:6px 0 2px;font-size:16px}
 .fline{margin:0 0 8px;font-size:14px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .fbuild{margin:10px 0}
@@ -905,10 +875,7 @@ input[type=text],select,textarea{border-radius:5px!important}
 .card{border-radius:8px!important}
 .kpi{border-radius:8px!important}
 .lcard{border-radius:8px!important}
-.ratings span{border-radius:8px!important}
-.lrow{border-radius:5px!important}
 .dot{border-radius:50%!important}
-.lerr{border-radius:8px!important}
 .stleg i{border-radius:3px!important}
 .stht i{border-radius:0 3px 3px 0!important}
 .wdl i{border-radius:3px!important}
@@ -933,12 +900,10 @@ input[type=text],select,textarea{border-radius:5px!important}
 .exl{border-radius:5px!important}
 .chips button{border-radius:5px!important}
 .exbar{border-radius:3px!important}
-.exg button{border-radius:5px!important}
 .extokin input{border-radius:5px!important}
 #exCls{border-radius:5px!important}
 .fdue{border-radius:5px!important}
 .fnote{border-radius:5px!important}
-.fsr{border-radius:5px!important}
 .fmvb{border-radius:5px!important}
 .ferr{border-radius:5px!important}
 .tdtask{border-radius:8px!important}
@@ -1098,7 +1063,6 @@ input[type=text],select,textarea{background:light-dark(#fbfaf8,rgba(24,22,20,.85
 .kpi,.gi,.clr,.ln{box-shadow:0 0 0 1px var(--line)}
 /* parties : la liste dans un panneau de verre */
 #libList:not(:empty){background:var(--panel);border:1px solid var(--line2);border-radius:10px;padding:6px;box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 22px 44px rgba(0,0,0,.35)}
-#libList .lrow:nth-of-type(odd){background:light-dark(rgba(35,33,31,.05),rgba(255,255,255,.045))}
 /* revue : titre, plaques, échiquier dans son cadre, panneau flottant */
 @media(min-width:901px){#v-revue .app{grid-template-columns:minmax(0,1fr) clamp(420px,42vw,600px)}}
 #v-revue .bcol{max-width:min(760px,calc(100svh - 228px + var(--topgain,0px)))}
@@ -1201,7 +1165,6 @@ input[type=text],select,textarea{background:light-dark(#fbfaf8,rgba(24,22,20,.85
 /* liste des coups : bord haut adouci quand elle défile sous le coach */
 :is(#p-moves,#jGame)>.ml{-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 12px);mask-image:linear-gradient(180deg,transparent 0,#000 12px)}
 /* pastilles d'erreurs de la liste des parties et repère de la pendule : couleurs chess.com */
-.lerr.b{background:#fa412d;color:#fff}.lerr.m{background:#ffa459;color:#3a1a00}.lerr.x{background:#ff7769;color:#3a0f08}
 .cklg i.dot{background:#fa412d}
 /* titres du coach (fin de partie de Jouer) : plus de chevauchement avec les boutons */
 .coach>.ct{line-height:1.12}
@@ -1374,8 +1337,6 @@ details.more>summary.mtx svg{opacity:.75}
 .sttab td.up{color:var(--good)}
 .trhead{margin:0 0 12px}
 
-/* v32 (19 déc. 2026) : Parties : cartes du haut espacées comme le reste de la vue, rangées de la carte Analyse aérées */
-#libHead{display:grid;gap:12px}
 .lcard>.row+.row{margin-top:14px}
 
 /* v33 (19 déc. 2026) : revue design */
@@ -1540,32 +1501,19 @@ details.more.gauche .menu{right:auto;left:0}
 #exEval{margin-left:0;min-height:34px;display:flex;align-items:center}
 .aplist,.apvs{border-top:1px solid var(--line)}
 .aplist{margin-top:10px}
-.apo,.apvh{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;width:100%;min-height:52px;padding:9px 8px;border:0;border-radius:0;background:none;color:var(--ink);text-align:left;cursor:pointer}
 .apo,.apv{border-bottom:1px solid var(--line)}
 .apo:hover,.apvh:hover{background:var(--panel2)}
 .apn,.aps{display:grid;gap:2px;min-width:0}
 .apn b,.aps b{font-size:15px;font-weight:600}
 .apn span,.aps span{font-size:13px;color:var(--mute)}
 .aps{justify-items:end;white-space:nowrap;font-variant-numeric:tabular-nums}
-.apvh .aps{grid-column:4}
 .exw{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
-.apvh{grid-template-columns:14px minmax(0,1fr) auto auto;gap:10px}
-.apvh .fsr{font-size:12px}
-.apch{color:var(--mute);transition:transform .15s}
-.apv.on .apch{transform:rotate(90deg)}
 .apv.on{background:var(--bg);box-shadow:inset 3px 0 0 var(--laiton)}
 .apv.on .apvh:hover{background:none}
-.apvb{padding:0 12px 14px 32px}
 .apvb .exline{margin:0 0 10px}
 .apvb .cbtns{margin:0}
 .applan{margin:0 0 8px;font-size:14px;line-height:1.5}
 .applan .fk{margin-right:4px}
-.frl{display:grid;gap:1px;min-width:0}
-.frl b{font-weight:600}
-.frl>span{font-size:13px;color:var(--mute)}
-.fil button{grid-template-columns:minmax(0,1fr) auto}
-.fri{display:grid;gap:4px;justify-items:end;white-space:nowrap}
-@media(prefers-reduced-motion:reduce){.apch{transition:none}}
 /* Texte posé sur le vert ou le rouge des résultats : foncé en sombre, où ces couleurs sont claires (blanc sur vert : 1,9 de contraste). */
 .exbar.me .g,.exbar.me .p,.fmvb.rec,.rx i.on,.clk.run.low,.jdel.sure,.rxbtns .rxko{color:light-dark(#fff,#1c1510)}
 /* v54 : partie contre Maia, même fiche que dans la revue */
@@ -1577,6 +1525,127 @@ details.more.gauche .menu{right:auto;left:0}
 /* petite fenêtre : « Avec Cavalier f3 » passe à la ligne au lieu de glisser sous la barre */
 :is(#coach,#jCoach) .cbl{white-space:normal;line-height:1.25}
 .kmr{margin:14px 0 18px;font-size:16px;line-height:1.45;color:var(--ink)}.kmr b{font-weight:700}.kmr span{display:block;margin-top:2px;font-size:14px;color:var(--mute)}
+
+/* v60 (24 déc. 2026) : Parties, plus reposant à lire. En haut, les classements servent de filtre ; l'analyse sur une ligne et ses réglages sur une autre ;
+   la liste rangée par jour, une ligne par partie, chaque information dans sa colonne. */
+#v-parties .lwrap{gap:14px;padding-top:12px}
+#libHead{display:grid;gap:12px}
+.tci{flex:none;display:block}
+.lh2{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;border-bottom:1px solid var(--line)}
+.lcad{display:flex;gap:30px}
+.lcad button{display:grid;gap:3px;justify-items:start;align-content:end;min-height:54px;padding:0 0 10px;margin-bottom:-1px;border:0;border-radius:0;background:none;color:var(--ink);box-shadow:none}
+.lcad i{display:flex;align-items:center;gap:5px;font-style:normal;font-size:13px;line-height:18px;color:var(--mute)}
+.lcad b{font:700 26px/1 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums}
+.lcad span{font-size:15px;line-height:26px;font-weight:600;white-space:nowrap}
+.lcad button:hover i,.lcad button[aria-pressed=true] i{color:var(--ink)}
+.lcad button[aria-pressed=true]{box-shadow:inset 0 -2px 0 var(--laiton)}
+.lsync{display:flex;align-items:center;gap:18px;padding-bottom:10px}
+.lsync .linkbtn{font-size:14px;color:var(--mute);text-decoration:none}
+.lsync .linkbtn:hover{color:var(--ink);text-decoration:underline}
+.lu{display:grid;justify-items:end;line-height:1.3}
+.lu input{all:unset;min-width:0;border-radius:2px;font-size:14px;font-weight:600;text-align:right;color:var(--ink);cursor:text}
+.lu input:hover{box-shadow:0 1px 0 var(--mute)}
+.lu input:focus{min-width:12em;box-shadow:0 2px 0 var(--laiton)}
+.lu small{font-size:13px;color:var(--mute);white-space:nowrap}
+.lan{display:flex;align-items:center;gap:14px;font-size:14px}
+.lan .prog{flex:0 0 150px;margin:0}
+.lan .note{margin:0;font-size:14px}.lan .note b{font-weight:600;color:var(--ink)}
+.lanr{margin-left:auto!important}
+.lset{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 20px;padding-bottom:2px}
+.lsg{display:grid;gap:6px;justify-items:start}
+.lsg>.note{font-size:13px}
+.lsg:first-child{min-width:255px}
+.lplus{display:none}
+.lnum{display:flex;gap:6px}.lnum .btn{height:30px;min-height:30px}
+.lsg .seg{flex-wrap:nowrap}.lsg .seg button{white-space:nowrap}
+#libBgCls button{display:grid;place-items:center;padding:0 11px}
+#libBgCls button[aria-pressed=false]{color:color-mix(in srgb,var(--ink) 46%,transparent)}
+.lfilters input{flex:1 1 180px;min-width:0}
+.lfilters #libCount:empty{display:none}
+.lrow,.lday{display:grid;grid-template-columns:18px 2.9em minmax(9em,1.1fr) minmax(8.6em,.9fr) minmax(8em,1.6fr) 4.6em 5.4em 102px;gap:0 14px;align-items:center;padding:0 14px;font-size:14px;text-align:left}
+.lrow{width:100%;min-height:44px;border:0;border-top:1px solid var(--line);border-radius:0;background:none;color:var(--ink)}
+.lrow:hover{background:light-dark(rgba(35,33,31,.05),rgba(255,255,255,.05))}
+.lday{min-height:40px;padding-top:10px;color:var(--mute)}
+.lday h3{grid-column:1/6;margin:0;font-size:15px;font-weight:600;color:var(--ink)}
+.lday .nr{font-size:13px}
+.lday:first-child{padding-top:0}
+.lc{color:var(--mute)}
+.ld{color:var(--mute);font-variant-numeric:tabular-nums}
+.lo,.lr,.lop{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lo b{font-size:15px;font-weight:600}.lo i{font-style:normal;font-size:13px;color:var(--mute)}
+.lr b{font-weight:600}.lr b.win{color:var(--good)}.lr b.loss{color:var(--bad)}
+.lop{color:var(--mute)}
+.nr,.lacc,.lpf{text-align:right}
+.lacc{font:700 20px "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums}
+.lacc.hi{color:var(--good)}.lacc.lo{color:var(--bad)}.lacc.dim{color:var(--mute);font-weight:600;font-size:16px}
+.lpf{font:600 20px "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums;color:color-mix(in srgb,var(--ink) 74%,transparent)}.lpf.dim{color:var(--mute);font-size:16px}
+.les{display:grid;grid-template-columns:repeat(3,1fr);justify-items:center;padding-left:10px;font-size:15px;font-weight:600;font-variant-numeric:tabular-nums}
+.les svg{display:block}
+#libList:not(:empty){padding:6px 6px 0}
+.lmore{justify-self:center;margin:12px 0}
+/* fenêtre étroite : l'ouverture passe sous l'adversaire, à côté du résultat */
+@media(max-width:1020px){
+  .lcad{gap:22px}.lsync{gap:14px}
+  .lset{display:grid;grid-template-columns:repeat(2,max-content);justify-content:start;gap:12px 40px}
+  .lrow,.lday{grid-template-columns:18px 2.9em auto minmax(0,1fr) 4.4em 5.2em 96px}
+  .lrow{grid-template-rows:auto auto;gap:1px 14px;min-height:54px;padding:7px 14px}
+  .lday h3{grid-column:1/5}
+  .lrow>.lc{grid-area:1/1/3/2}.lrow>.ld{grid-area:1/2/3/3}.lrow>.lo{grid-area:1/3/2/5}.lrow>.lr{grid-area:2/3}.lrow>.lop{grid-area:2/4}
+  .lrow>.lacc{grid-area:1/5/3/6}.lrow>.lpf{grid-area:1/6/3/7}.lrow>.les{grid-area:1/7/3/8}
+  .lrow>.lr,.lrow>.lop{font-size:13px}.lrow>.lr{padding-left:18px;margin-right:-4px}
+}
+
+/* v60 : Ouvertures. Une ligne par ouverture, variante ou fiche : le nom, puis dessous ce qu'il y a à faire et les coups ; les chiffres alignés à droite. */
+.apnav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 6px}
+.linkbtn.apback,.linkbtn.apfwd{display:inline-flex;align-items:center;gap:5px;min-height:26px;font-size:14px;color:var(--mute);text-decoration:none}
+.linkbtn.apback{margin-left:-3px}
+.linkbtn.apback:hover,.linkbtn.apfwd:hover{color:var(--ink);text-decoration:underline}
+.aphd{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-top:6px}
+.ex .pane .aphd h3.fih{margin:0;font-size:20px;line-height:1.25}
+.apsteps{list-style:none;margin:10px 0 12px;padding:0;display:grid;gap:6px;font-size:14px;line-height:1.45}
+.apsteps li{position:relative;padding-left:14px}
+.apsteps li::before{content:"";position:absolute;left:1px;top:.62em;width:5px;height:5px;border-radius:50%;background:var(--laiton)}
+.ex .pane h3.apvt{margin:18px 0 6px}
+.apo,.apvh{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;align-content:center;gap:2px 12px;width:100%;min-height:46px;padding:8px 6px;border:0;border-radius:0;background:none;color:var(--ink);text-align:left}
+.apo{border-bottom:1px solid var(--line)}
+.apt{font-size:15px;font-weight:600}
+.apr{display:flex;align-items:baseline;gap:14px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.apr>span{font-size:13px;color:var(--mute)}
+.apr b{min-width:2.9em;text-align:right;font:600 19px/1 "Barlow Condensed",sans-serif}
+.apr b.lo{color:var(--bad)}.apr b.hi{color:var(--good)}
+.aphd .apr b{font-size:22px;font-weight:700}
+.aps2{grid-column:1/-1;font-size:13px;line-height:1.4;color:var(--mute)}
+.st{font-style:normal;font-weight:600;color:var(--ink)}.st.due{color:light-dark(#7a5512,#e2b45e)}.st.later{font-weight:500}.st.run,.st.wait{color:var(--mute)}
+.apvb{padding:0 12px 14px}
+.apvb .apsteps{margin:0 0 8px}
+/* fiches rangées par ce qu'il y a à faire */
+.fgh{display:flex;align-items:center;gap:12px;min-height:32px;margin:22px 0 4px}
+#exMoves>.fgh:first-child{margin-top:0}
+.ex .pane .fgh h3{margin:0;font-size:16px;white-space:nowrap}
+.fgh h3 span{margin-left:3px;font-weight:500;color:var(--mute)}
+.fgh .btn,.fgh .note{margin-left:auto}.fgh .note+.btn{margin-left:0}
+.fgh .note{font-size:13px}
+.fgl{border-top:1px solid var(--line)}
+.fr1{display:grid;grid-template-columns:11px minmax(0,1fr) auto;align-items:center;gap:11px;width:100%;min-height:54px;padding:8px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;color:var(--ink);text-align:left}
+.fr1.on{background:light-dark(rgba(35,33,31,.05),rgba(255,255,255,.055));box-shadow:inset 3px 0 0 var(--laiton)}
+.fr1 .dot{margin:0}
+.fr1 .apn>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fnx{margin:0 0 6px}
+.ffoot{margin:14px 0 0;font-size:13px}
+/* mes parties : une ligne par coup, une barre fine */
+.exsum span{margin-left:10px;color:var(--mute)}
+.extab.mien td{padding:0 6px;height:38px}
+.extab.mien .exn i{display:inline-block;min-width:3.2em;margin-left:4px;text-align:right}
+.extab.mien th:nth-child(2),.extab.mien .exn,.extab.mien th:nth-child(n+4),.extab.mien .exs{text-align:right}
+.extab.mien td:nth-child(3),.extab.mien th:nth-child(3){padding-left:16px}
+.extab.mien .exs{font-weight:600}
+.extab.mien td:nth-child(3){width:38%}
+.extab.mien th{white-space:nowrap}
+.exbar.me{height:8px;border:0;border-radius:4px!important}
+.exg{display:grid;border-top:1px solid var(--line)}
+.exg button,.exg button:nth-child(odd){border:0;border-bottom:1px solid var(--line);border-radius:0!important;background:none}
+.exg button:hover,.exg button:nth-child(odd):hover{background:light-dark(rgba(35,33,31,.05),rgba(255,255,255,.055))}
+.exg button.exc{grid-template-columns:16px 3em minmax(0,1fr)}
 
 @media(prefers-reduced-motion:reduce){.evalbar .fill,.prog i{transition:none}}
 
@@ -1632,15 +1701,25 @@ body.saisie #mTab,body.saisie .nav{display:none!important}
   .lcard .row>input[type=text]{flex:1 1 100%!important}
   .lcard .row>.btn.pri[data-act=sync]{flex:1 1 auto}
   .lami{margin-left:0!important}
-  .lhead{display:none!important}
-  .lrow{grid-template-columns:minmax(0,1fr) 3.2em 4.1em!important;grid-template-areas:"o r a" "p d d";gap:2px 12px!important;padding:10px 8px!important;min-height:60px}
-  .lrow .lo{grid-area:o;display:flex;align-items:center;gap:6px;font-size:16px;min-width:0}
-  .lrow .lo b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .lrow .lr{grid-area:r;font-weight:600}
-  .lrow .lr i,.lrow .lc,.lrow .lpf,.lrow .les{display:none!important}
-  .lrow .lacc{grid-area:a;font-size:16px}
-  .lrow .lop{grid-area:p;font-size:13px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .lrow .ld{grid-area:d;font-size:13px;color:var(--mute);text-align:right}
+  /* parties : les classements sur toute la largeur, puis deux étages par partie, rangées par jour */
+  .lh2{display:grid;grid-template-columns:minmax(0,1fr);align-items:stretch;gap:12px;border-bottom:0}
+  .lcad{justify-content:space-between;gap:0;border-bottom:1px solid var(--line)}
+  .lcad i svg{width:14px;height:14px}.lcad b{font-size:24px}
+  .lsync{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2px 12px;padding:0}
+  .lsync .lu{display:contents}.lu input{grid-area:1/1;max-width:100%;text-align:left;font-size:16px}.lu small{grid-area:2/1}
+  .lsync .btn{grid-area:1/2}.lsync .linkbtn{grid-area:2/2;justify-self:end;min-height:32px}
+  .lan .prog{flex:0 0 90px}.lan .lanr{display:none}
+  .lset{display:flex;gap:12px}
+  .lset .lsg:nth-child(n+2){display:none;order:2}.lset.ouvert .lsg:nth-child(n+2){display:grid;flex:1 1 100%}
+  .lplus{display:inline-flex;order:1;align-self:flex-end;height:34px}.lplus[aria-expanded=true]{color:var(--mute)}
+  .lsg:first-child{min-width:0}
+  .lnum .btn{height:34px}.lsg .seg button{min-height:34px}
+  #libBgCls button{padding:0 16px}
+  .lrow{grid-template-columns:18px auto minmax(0,1fr) auto!important;grid-template-rows:auto auto;gap:3px 10px;min-height:60px;padding:9px 8px}
+  .lrow>.lc{grid-area:1/1/3/2}.lrow>.lo{grid-area:1/2/2/4;font-size:16px}.lrow>.lo b{font-size:16px}.lrow>.lacc{grid-area:1/4;font-size:20px}
+  .lrow>.lr{grid-area:2/2;padding:0;margin:0}.lrow>.lop{grid-area:2/3;font-size:13px}.lrow>.ld{grid-area:2/4;font-size:13px;text-align:right}
+  .lrow>.lpf,.lrow>.les,.lday .les,.lday .nr+.nr{display:none}
+  .lday{grid-template-columns:minmax(0,1fr) auto!important;padding:8px 8px 0}.lday h3{grid-column:1}
   .lfilters{gap:8px;margin:14px 0 10px}
   .lfilters .seg,.seg{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;max-width:100%}
   .seg::-webkit-scrollbar{display:none}
@@ -6154,66 +6233,95 @@ function initLibrary() {
     const v = perfOf(G);
     return v == null ? '<span class="lpf dim">' + (toScale(G) ? '...' : '-') + '</span>' : '<span class="lpf" title="Le niveau montré dans cette partie. Ton classement ce jour-là : ' + G.r + '">' + v + '</span>';
   }
-  function errHtml(G) {
-    if (!G.an) return '';
-    const c = G.an.cnt || {}, parts = [];
-    if (c.blunder) parts.push('<span class="lerr b" title="Gaffes">' + c.blunder + '</span>');
-    if (c.mistake) parts.push('<span class="lerr m" title="Erreurs">' + c.mistake + '</span>');
-    if (c.miss) parts.push('<span class="lerr x" title="Coups manqués">' + c.miss + '</span>');
-    return parts.join('');
+  // v60 : la cadence en symbole (chrono, éclair, balle, soleil) ; son nom reste au survol et pour la lecture d'écran
+  const CADS = ['rapid', 'blitz', 'bullet', 'daily'];
+  const TCI = {
+    rapid: '<g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="8" cy="9.2" r="5.3"/><path d="M6.3 1.4h3.4M8 1.4v2.4M8 9.2l2.3-2.5"/></g>',
+    blitz: '<path fill="currentColor" d="M9.9.8 3.1 9h4.1L6 15.2 13 6.8H8.7z"/>',
+    bullet: '<g fill="currentColor" transform="rotate(45 8 8)"><path d="M5.2 10.3V6.7C5.2 4.2 6.4 2 8 .7c1.6 1.3 2.8 3.5 2.8 6v3.6z"/><path d="M5.2 11.8h5.6v2.7a.6.6 0 0 1-.6.6H5.8a.6.6 0 0 1-.6-.6z"/></g>',
+    daily: '<circle cx="8" cy="8" r="3.2" fill="currentColor"/><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M8 .9v1.7M8 13.4v1.7M.9 8h1.7M13.4 8h1.7M3 3l1.2 1.2M11.8 11.8 13 13M3 13l1.2-1.2M11.8 4.2 13 3"/>'
+  };
+  const tcIcon = (k, s) => TCI[k] ? '<svg class="tci ' + k + '" viewBox="0 0 16 16" width="' + (s || 16) + '" height="' + (s || 16) + '" aria-hidden="true">' + TCI[k] + '</svg>' : '';
+  const ERRS = [['blunder', 'Gaffes'], ['mistake', 'Erreurs'], ['miss', 'Coups manqués']];
+  const hourFr = end => { const d = new Date(end * 1000); return d.getHours() + ':' + String(d.getMinutes()).padStart(2, '0'); };
+  const dayNo = d => Math.round(new Date(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5);
+  function dayFr(end) { // titre d'un jour de la liste
+    const d = new Date(end * 1000), k = dayNo(new Date()) - dayNo(d); if (k <= 1) return k === 1 ? 'Hier' : 'Aujourd\'hui';
+    const s = d.toLocaleDateString('fr-FR', k > 300 ? { day: 'numeric', month: 'long', year: 'numeric' } : { weekday: 'long', day: 'numeric', month: 'long' }); return s.charAt(0).toUpperCase() + s.slice(1);
   }
+  function howFr(G) { const h = HOW_FR[G.how]; return !h ? '' : h === 'au temps' ? ' ' + h : /^(mat|abandon|accord|répétition|pat)$/.test(h) ? ' par ' + h : ', ' + h; }
+  function errHtml(G) { const c = (G.an && G.an.cnt) || {}; return '<span class="les">' + ERRS.map(x => '<span' + (c[x[0]] ? ' title="' + x[1] + ' : ' + c[x[0]] + '">' + c[x[0]] : '>') + '</span>').join('') + '</span>'; }
   function rowHtml(G) {
-    return '<button class="lrow" data-gid="' + esc(G.id) + '"><span class="ld">' + esc(dateFr(G.end)) + '</span><span class="lc">' + esc(CLS_FR[G.cls] || G.cls) + '<i>' + esc(tcLabel(G.tc)) + '</i></span>' +
+    const cad = esc((CLS_FR[G.cls] || G.cls) + (G.tc ? ', ' + tcLabel(G.tc) : '')), op = esc(openingName(G)), how = esc(howFr(G));
+    return '<button class="lrow" data-gid="' + esc(G.id) + '"><span class="lc" title="' + cad + '">' + tcIcon(G.cls) + '<span class="sr">' + cad + '</span></span><span class="ld">' + hourFr(G.end) + '</span>' +
       '<span class="lo"><span class="dot ' + G.me + '"></span><b>' + esc(G.opp.u) + '</b>' + (G.opp.r ? ' <i>' + G.opp.r + '</i>' : '') + '</span>' +
-      '<span class="lr ' + G.res + '">' + RES_FR(G.res) + '<i>' + esc(HOW_FR[G.how] || '') + '</i></span><span class="lop">' + esc(openingName(G)) + '</span>' + accHtml(G) + perfHtml(G) + '<span class="les">' + errHtml(G) + '</span></button>';
+      '<span class="lr" title="' + RES_FR(G.res) + how + '"><b class="' + G.res + '">' + RES_FR(G.res) + '</b>' + how + '</span><span class="lop" title="' + op + '">' + op + '</span>' + accHtml(G) + perfHtml(G) + errHtml(G) + '</button>';
+  }
+  // la liste rangée par jour ; le nom des colonnes n'est écrit qu'une fois, sur le premier jour
+  function rowsHtml(L) {
+    let k = null, h = '';
+    L.forEach(G => {
+      const d = dayNo(new Date(G.end * 1000));
+      if (d !== k) { h += '<div class="lday"><h3>' + esc(dayFr(G.end)) + '</h3>' + (k === null ? '<span class="nr">Précision</span><span class="nr">Elo estimé</span><span class="les">' + ERRS.map(x => '<span title="' + x[1] + '">' + RP.badge(x[0], 17) + '</span>').join('') + '</span>' : '') + '</div>'; k = d; }
+      h += rowHtml(G);
+    });
+    return h;
   }
   function renderList(soft) {
     const box = $('#libList'); if (!box || view.hidden && soft) return;
     const list = filtered(), shown = list.slice(0, UI.shown);
-    box.innerHTML = list.length ? '<div class="lhead"><span>Date</span><span>Cadence</span><span>Adversaire</span><span>Résultat</span><span>Ouverture</span><span class="nr">Précision</span><span class="nr">Elo estimé</span><span class="lh-e">Erreurs</span></div>' + shown.map(rowHtml).join('') +
+    box.innerHTML = list.length ? rowsHtml(shown) +
       (list.length > shown.length ? '<button class="btn sm lmore" data-act="more">Afficher ' + Math.min(100, list.length - shown.length) + ' de plus (' + nfmt(list.length - shown.length) + ' restantes)</button>' : '')
       : (L.games.length ? '<p class="note">Aucune partie pour ces filtres.</p>' : '');
-    const c = $('#libCount'); if (c) c.textContent = L.games.length ? plural(list.length, 'partie') + (list.length !== L.games.length ? ' sur ' + nfmt(L.games.length) : '') : '';
+    const c = $('#libCount'); if (c) c.textContent = list.length !== L.games.length ? plural(list.length, 'partie') : ''; // le total est en haut
+  }
+  const segHtml = (id, attr, opts) => '<div class="seg" id="' + id + '">' + opts.map(o => '<button data-' + attr + '="' + o[0] + '" aria-pressed="' + !!o[2] + '"' + (o[3] ? ' title="' + o[3] + '" aria-label="' + o[3] + '"' : '') + '>' + o[1] + '</button>').join('') + '</div>';
+  // bibliothèque vide : le pseudo à saisir et ce que l'app va faire
+  function firstHtml() {
+    return '<div class="lcard"><div class="lcard-h"><h2>Tes parties chess.com</h2></div><div class="row"><input type="text" id="libUser" placeholder="Pseudo chess.com" aria-label="Pseudo chess.com" autocomplete="off" spellcheck="false" value="' + esc(L.user) + '" style="flex:0 1 240px"><button class="btn pri" data-act="sync"' + (UI.syncing ? ' disabled' : '') + '>' + (UI.syncing ? 'Synchronisation...' : 'Récupérer mes parties') + '</button>' +
+      (N.on ? '<button class="btn lami" data-act="amis">Parties d\'un ami</button>' : '') + '</div>' + infoHtml() +
+      (UI.syncing ? '' : '<p class="note">L\'app télécharge toutes tes parties publiques depuis l\'API de chess.com (sans mot de passe) et les garde sur ce téléphone. Écris ton pseudo pour commencer.</p>') + '</div>';
+  }
+  function infoHtml() {
+    return (UI.confirmUser ? '<div class="msg lall">Ta bibliothèque contient les parties de <b>' + esc(L.user) + '</b>. Les remplacer par celles de <b>' + esc(UI.confirmUser) + '</b> ? <button class="btn sm" data-act="replace">Remplacer</button> <button class="btn sm" data-act="keep">Garder ' + esc(L.user) + '</button></div>' : '') +
+      '<div class="msg" id="libMsg">' + esc(UI.msg) + '</div>' + (UI.prep ? '<p class="note">Préparation des statistiques : ' + nfmt(UI.prep.done) + ' sur ' + nfmt(UI.prep.total) + '</p>' : '');
+  }
+  // les classements servent de filtre par cadence ; à droite, le compte et la synchro
+  function topHtml(n) {
+    const R = L.ratings || {}, by = {}, u = L.user || ''; L.games.forEach(G => { by[G.cls] = 1; });
+    const b = (k, t, v) => '<button data-v="' + k + '" aria-pressed="' + (UI.cls === k) + '"><i>' + t + '</i>' + v + '</button>';
+    return '<div class="lh2"><div class="lcad" data-f="cls" role="group" aria-label="Cadence">' + b('all', 'Toutes', '<span>' + plural(n, 'partie') + '</span>') + CADS.filter(k => R[k] || by[k]).map(k => b(k, tcIcon(k, 15) + CLS_FR[k], '<b>' + (R[k] || '-') + '</b>')).join('') + '</div>' +
+      '<div class="lsync">' + (N.on ? '<button class="linkbtn" data-act="amis">Parties d\'un ami</button>' : '') + '<div class="lu"><input type="text" id="libUser" aria-label="Pseudo chess.com" autocomplete="off" spellcheck="false" title="Changer de pseudo" value="' + esc(u) + '" style="width:' + Math.max(4, u.length + 1) + 'ch">' + (L.syncedAt ? '<small>synchro ' + esc(dateFr(L.syncedAt / 1000)) + '</small>' : '') + '</div>' +
+      '<button class="btn pri" data-act="sync"' + (UI.syncing ? ' disabled' : '') + '>' + (UI.syncing ? 'Synchronisation...' : 'Synchroniser') + '</button></div></div>';
+  }
+  // l'analyse : où elle en est, puis ses réglages, toujours visibles
+  function analyseHtml(n) {
+    const nAn = L.games.filter(G => G.an).length, run = L.bgOn, left = batchLeft().length, done = BG.total - left, d = L.bgDepth || 'standard', todo = run ? [] : bgCandidates();
+    const avg = BG.times.length ? BG.times.reduce((a, b) => a + b, 0) / BG.times.length : null, rem = run && left ? (avg ? avg * left : L.bgAll ? estSec(batchLeft().map(id => byId.get(id)).filter(Boolean), d) : null) : null;
+    const bar = p => '<div class="prog"><i style="width:' + p + '%"></i></div>', all = '<b>' + nfmt(nAn) + '</b> partie' + (nAn > 1 ? 's' : '') + ' analysée' + (nAn > 1 ? 's' : '') + ' sur ' + nfmt(n);
+    const g = (t, x) => '<div class="lsg"><span class="note">' + t + '</span>' + x + '</div>';
+    return '<div class="lan">' + (run ? bar(BG.total ? Math.round(done / BG.total * 100) : 0) + '<p class="note">' + (L.bgAll ? 'Toutes tes parties : ' : '') + nfmt(done) + ' sur ' + nfmt(BG.total) + (rem ? ', environ ' + RP.fmtDur(rem) + ' restantes' : '') + (RP.engine.hold ? ', en pause pendant ta revue ou ta partie' : '') + '.</p>' : bar(nAn ? Math.max(1, Math.round(nAn / n * 100)) : 0)) + '<p class="note' + (run ? ' lanr' : '') + '">' + all + '</p></div>' +
+      '<div class="lset' + (UI.setOpen ? ' ouvert' : '') + '">' + (run ? g('Analyse en cours', '<button class="btn sm" data-act="bgstop">Arrêter</button>') : g('Analyser mes dernières parties', '<div class="lnum">' + [10, 25, 50].map(k => '<button class="btn sm" data-act="batch" data-n="' + k + '">' + k + '</button>').join('') +
+        (todo.length ? '<button class="btn sm" data-act="all" aria-expanded="' + UI.confirmAll + '">Toutes (' + nfmt(todo.length) + ')</button>' : '') + '</div>')) +
+      g('Nouvelles parties', segHtml('libBgAuto', 'auto', [[1, 'Analysées d\'office', L.bgAuto !== false], [0, 'À la demande', L.bgAuto === false]])) +
+      g('Cadences', segHtml('libBgCls', 'cls', CADS.map(k => [k, tcIcon(k, 17), L.bgCls.includes(k), CLS_FR[k]]))) +
+      g('Profondeur', segHtml('libBgDepth', 'd', ['rapide', 'standard'].map(k => [k, RP.PRESETS[k].label + ' (' + (N.on ? RP.PRESETS[k].nat.depth : RP.preset(k).depth) + ')', d === k]))) + '<button class="btn sm lplus" data-act="setopen" aria-expanded="' + !!UI.setOpen + '">Réglages</button></div>' +
+      (UI.confirmAll && todo.length ? '<div class="msg lall">' + esc((todo.length > 1 ? nfmt(todo.length) + ' parties' : '1 partie') + ' : environ ' + RP.fmtDur(estSec(todo, 'standard')) + ' en Standard (' + RP.PRESETS.standard.nat.depth + '), ' + RP.fmtDur(estSec(todo, 'rapide')) + ' en Rapide (' + RP.PRESETS.rapide.nat.depth + '). Reprend au lancement de l\'app.') +
+        ' <button class="btn sm" data-act="allgo">Lancer</button> <button class="btn sm" data-act="allno">Annuler</button></div>' : '');
   }
   function renderHead() {
     const box = $('#libHead'); if (!box) return;
-    const n = L.games.length, byCls = {};
-    L.games.forEach(G => { byCls[G.cls] = (byCls[G.cls] || 0) + 1; });
-    let h = '<div class="lcard"><div class="lcard-h"><h2>Tes parties chess.com</h2>' + (L.ratings ? '<div class="ratings">' + ['rapid', 'blitz', 'bullet', 'daily'].filter(k => L.ratings[k]).map(k => '<span><i>' + CLS_FR[k] + '</i><b>' + L.ratings[k] + '</b></span>').join('') + '</div>' : '') + '</div>';
-    h += '<div class="row"><input type="text" id="libUser" placeholder="Pseudo chess.com" aria-label="Pseudo chess.com" autocomplete="off" spellcheck="false" value="' + esc(L.user) + '" style="flex:0 1 240px"><button class="btn pri" data-act="sync"' + (UI.syncing ? ' disabled' : '') + '>' + (UI.syncing ? 'Synchronisation...' : n ? 'Synchroniser' : 'Récupérer mes parties') + '</button>' +
-      (n ? '<span class="note">' + plural(n, 'partie') + (L.syncedAt ? ', mises à jour ' + dateFr(L.syncedAt / 1000) : '') + '.</span>' : '') + (N.on ? '<button class="btn lami" data-act="amis">Parties d\'un ami</button>' : '') + '</div>';
-    if (UI.confirmUser) h += '<div class="msg">Ta bibliothèque contient les parties de <b>' + esc(L.user) + '</b>. Les remplacer par celles de <b>' + esc(UI.confirmUser) + '</b> ? <button class="btn sm" data-act="replace">Remplacer</button> <button class="btn sm" data-act="keep">Garder ' + esc(L.user) + '</button></div>';
-    h += '<div class="msg" id="libMsg">' + esc(UI.msg) + '</div>';
-    if (UI.prep) h += '<p class="note">Préparation des statistiques : ' + nfmt(UI.prep.done) + ' sur ' + nfmt(UI.prep.total) + '</p>';
-    if (!n && !UI.syncing) h += '<p class="note">L\'app télécharge toutes tes parties publiques depuis l\'API de chess.com (sans mot de passe) et les garde sur ce téléphone. Écris ton pseudo pour commencer.</p>';
-    h += '</div>';
-    if (n) {
-      const nAn = L.games.filter(G => G.an).length, run = L.bgOn, left = batchLeft().length, doneB = BG.total - left;
-      const avgT = BG.times.length ? BG.times.reduce((a, b) => a + b, 0) / BG.times.length : null;
-      h += '<div class="lcard"><div class="lcard-h"><h3 style="margin:0">Analyse</h3><span class="note">' + nfmt(nAn) + ' partie' + (nAn > 1 ? 's' : '') + ' analysée' + (nAn > 1 ? 's' : '') + ' sur ' + nfmt(n) + '</span></div>';
-      const remT = left ? (avgT ? avgT * left : L.bgAll ? estSec(batchLeft().map(id => byId.get(id)).filter(Boolean), L.bgDepth || 'standard') : null) : null;
-      if (run) h += '<div class="prog"><i style="width:' + (BG.total ? Math.round(doneB / BG.total * 100) : 0) + '%"></i></div><p class="note">' + (L.bgAll ? 'Toutes tes parties : ' : '') + nfmt(doneB) + ' sur ' + nfmt(BG.total) + (remT ? ', environ ' + RP.fmtDur(remT) + ' restantes' : '') + (RP.engine.hold ? ', en pause pendant ta revue ou ta partie' : '') + '.</p>' +
-        '<div class="row"><button class="btn" data-act="bgstop">Arrêter</button></div>';
-      else {
-        const todo = bgCandidates();
-        h += '<div class="row"><span class="note">Analyser mes dernières parties :</span>' + [10, 25, 50].map(k => '<button class="btn" data-act="batch" data-n="' + k + '">' + k + '</button>').join('') +
-          (todo.length ? '<button class="btn" data-act="all"' + (UI.confirmAll ? ' aria-expanded="true"' : '') + '>Toutes (' + nfmt(todo.length) + ')</button>' : '') + '</div>';
-        if (UI.confirmAll && todo.length) h += '<div class="msg lall">' + esc((todo.length > 1 ? nfmt(todo.length) + ' parties' : '1 partie') + ' : environ ' + RP.fmtDur(estSec(todo, 'standard')) + ' en Standard (' + RP.PRESETS.standard.nat.depth + '), ' + RP.fmtDur(estSec(todo, 'rapide')) + ' en Rapide (' + RP.PRESETS.rapide.nat.depth + '). Reprend au lancement de l\'app.') +
-          ' <button class="btn sm" data-act="allgo">Lancer</button> <button class="btn sm" data-act="allno">Annuler</button></div>';
-      }
-      h += '<div class="row"><span class="note">Nouvelles parties</span><div class="seg" id="libBgAuto"><button data-auto="1" aria-pressed="' + (L.bgAuto !== false) + '">Analysées d\'office</button><button data-auto="0" aria-pressed="' + (L.bgAuto === false) + '">À la demande</button></div></div>';
-      h += '<div class="row"><span class="note">Cadences</span><div class="seg" id="libBgCls">' + ['rapid', 'blitz', 'bullet', 'daily'].map(k => '<button data-cls="' + k + '" aria-pressed="' + L.bgCls.includes(k) + '">' + CLS_FR[k] + '</button>').join('') + '</div>' +
-        '<span class="note">Profondeur en lot</span><div class="seg" id="libBgDepth">' + ['rapide', 'standard'].map(k => '<button data-d="' + k + '" aria-pressed="' + ((L.bgDepth || 'standard') === k) + '">' + RP.PRESETS[k].label + ' (' + (N.on ? RP.PRESETS[k].nat.depth : RP.preset(k).depth) + ')</button>').join('') + '</div></div></div>';
-    }
-    const focused = document.activeElement && document.activeElement.id === 'libUser', val = focused ? document.activeElement.value : null;
-    box.innerHTML = h;
-    if (focused) { const i = $('#libUser'); i.value = val; i.focus(); }
+    const n = L.games.length, a = document.activeElement, typing = a && a.id === 'libUser', val = typing ? a.value : null;
+    const at = a && !typing && box.contains(a) ? [...a.attributes].filter(x => /^data-/.test(x.name)).map(x => '[' + x.name + '="' + CSS.escape(x.value) + '"]').join('') : '';
+    box.innerHTML = n ? topHtml(n) + infoHtml() + analyseHtml(n) : firstHtml();
+    if (typing) { const i = $('#libUser'); i.value = val; i.focus(); }
+    else if (at) { const b = box.querySelector(at); if (b) b.focus({ preventScroll: true }); } // le bouton choisi au clavier garde le focus
   }
   function renderFilters() {
     const box = $('#libFilters'); if (!box) return;
     const seg = (key, opts) => '<div class="seg" data-f="' + key + '">' + opts.map(([v, l]) => '<button data-v="' + v + '" aria-pressed="' + (UI[key] === v) + '">' + l + '</button>').join('') + '</div>';
-    box.innerHTML = seg('cls', [['all', 'Toutes'], ['rapid', 'Rapide'], ['blitz', 'Blitz'], ['bullet', 'Bullet'], ['daily', 'Différé']]) + seg('res', [['all', 'Tous'], ['win', 'Gains'], ['loss', 'Pertes'], ['draw', 'Nulles']]) +
-      seg('col', [['all', 'Les deux'], ['w', 'Blancs'], ['b', 'Noirs']]) + '<input type="text" id="libQ" placeholder="Adversaire ou ouverture" aria-label="Rechercher un adversaire ou une ouverture" value="' + esc(UI.q) + '" style="flex:1 1 180px"><span class="note" id="libCount"></span>';
+    box.innerHTML = seg('res', [['all', 'Tous'], ['win', 'Gains'], ['loss', 'Pertes'], ['draw', 'Nulles']]) + seg('col', [['all', 'Les deux'], ['w', 'Blancs'], ['b', 'Noirs']]) +
+      '<input type="text" id="libQ" placeholder="Adversaire ou ouverture" aria-label="Rechercher un adversaire ou une ouverture" value="' + esc(UI.q) + '"><span class="note" id="libCount"></span>';
   }
   function render() { if (!view) return; renderHead(); renderFilters(); renderList(); }
 
@@ -6225,7 +6333,7 @@ function initLibrary() {
   view.innerHTML = '<div class="lwrap"><div id="libHead"></div><div class="lfilters" id="libFilters"></div><div class="llist" id="libList"></div></div>';
   view.addEventListener('click', e => {
     const row = e.target.closest('.lrow'); if (row) { const G = byId.get(row.dataset.gid); if (G) openGame(G); return; }
-    const f = e.target.closest('[data-f] button'); if (f) { UI[f.parentNode.dataset.f] = f.dataset.v; UI.shown = 80; renderFilters(); renderList(); return; }
+    const f = e.target.closest('[data-f] button'); if (f) { UI[f.parentNode.dataset.f] = f.dataset.v; UI.shown = 80; if (f.closest('#libHead')) renderHead(); else renderFilters(); renderList(); return; }
     const dd = e.target.closest('#libBgDepth button'); if (dd) { L.bgDepth = dd.dataset.d; BG.times = []; save(); renderHead(); return; }
     const au = e.target.closest('#libBgAuto button'); if (au) { L.bgAuto = au.dataset.auto === '1'; save(); renderHead(); return; }
     const c = e.target.closest('#libBgCls button'); if (c) { const k = c.dataset.cls; L.bgCls = L.bgCls.includes(k) ? L.bgCls.filter(x => x !== k) : L.bgCls.concat(k); save(); renderHead(); return; }
@@ -6240,6 +6348,7 @@ function initLibrary() {
     else if (a === 'allgo') startAll(false);
     else if (a === 'allno') { UI.confirmAll = false; renderHead(); }
     else if (a === 'bgstop') stopBg();
+    else if (a === 'setopen') { UI.setOpen = !UI.setOpen; renderHead(); } // téléphone
     else if (a === 'amis') { if (RP.showFriends) RP.showFriends(); } // v28 : leurs parties restent hors de ta bibliothèque
   });
   view.addEventListener('keydown', e => { if (e.target.id === 'libUser' && e.key === 'Enter') sync(); });
@@ -6264,7 +6373,7 @@ function initLibrary() {
     UI.q = o.q || ''; UI.col = o.col || 'all'; UI.cls = o.cls || 'all'; UI.res = o.res || 'all'; UI.shown = 80;
     RP.showView('parties'); render();
   }
-  RP.lib = { L, autoNew, setBgDepth: v => { if (!RP.PRESETS[v]) return; L.bgDepth = v; BG.times = []; save(); renderHead(); }, byId, getPgn, clockSeq, loadClocks, clocksOf: G => clockCache.get(G.id), clocksLoaded: list => list.every(G => clockCache.has(G.id)), openGame, backfillFin, backfillAcc, perfOf, backfillMotifs, motifsPending, habits, backfillTurn, turnPending, sync, startBg, startBatch, startIds, batchState, stopBg, render, filter, monthKey, tcLabel, dateFr, CLS_FR, HOW_FR, errTypeLabel: t => ({ 'mat-subi': 'Mat concédé', 'mat-manque': 'Mat manqué', piece: 'Matériel laissé en prise', tactique: 'Coup gagnant manqué', occasion: 'Erreur adverse non punie', jeu: 'Coup imprécis (plan, position)' })[t] || t, loaded: () => loaded, spentAt };
+  RP.lib = { L, autoNew, setBgDepth: v => { if (!RP.PRESETS[v]) return; L.bgDepth = v; BG.times = []; save(); renderHead(); }, byId, getPgn, clockSeq, loadClocks, clocksOf: G => clockCache.get(G.id), clocksLoaded: list => list.every(G => clockCache.has(G.id)), openGame, backfillFin, backfillAcc, perfOf, backfillMotifs, motifsPending, habits, backfillTurn, turnPending, sync, startBg, startBatch, startIds, batchState, stopBg, render, filter, monthKey, tcLabel, tcIcon, dateFr, CLS_FR, HOW_FR, errTypeLabel: t => ({ 'mat-subi': 'Mat concédé', 'mat-manque': 'Mat manqué', piece: 'Matériel laissé en prise', tactique: 'Coup gagnant manqué', occasion: 'Erreur adverse non punie', jeu: 'Coup imprécis (plan, position)' })[t] || t, loaded: () => loaded, spentAt };
   RP.onShow = RP.onShow || {};
   RP.onShow.parties = () => render();
 
@@ -9562,7 +9671,7 @@ function initFiches(X) {
   function countNodes(n) { if (!n || !n.t) return 0; return (n.t === 'me' ? 1 : 0) + Object.values(n.kids || {}).reduce((s, k) => s + countNodes(k), 0); }
 
   /* ---------- rendu ---------- */
-  const FV = { mode: 'list', id: null };
+  const FV = { mode: 'list', id: null, sel: null, k: null, flip: false };
   let rq = 0;
   // minuterie plutôt que requestAnimationFrame : la progression s'affiche aussi quand la fenêtre est en arrière-plan
   // pas de réécriture du panneau pendant qu'un bouton est enfoncé : le clic se perdrait
@@ -9583,20 +9692,45 @@ function initFiches(X) {
     if (!s || s.due <= Date.now()) return { cls: 'due', label: s && s.reps ? 'À réviser' : 'À t\'entraîner' };
     return { cls: 'later', label: inDays(s.due) <= 1 ? 'Demain' : 'Dans ' + inDays(s.due) + ' j' };
   }
-  function meta(f) { return f.origin === 'auto' && f.n ? pl(f.n, 'partie') + ', ' + pctTxt(f.score) : f.origin === 'auto' ? 'tes parties' : 'ajoutée par toi'; }
-  // nom de la variante dans le livre d'ouvertures, sans son code
-  function nameHtml(f) { const n = X.nameOf(f.line).replace(/^[A-E]\d\d /, ''); return n ? '<b>' + esc(n) + '</b>' : ''; }
-  function rowHtml(f) { const s = statusOf(f); return '<button data-fo="' + esc(f.id) + '"><span class="frl">' + nameHtml(f) + '<span>' + esc(X.sanLine(f.line)) + '</span></span><span class="fri"><span class="fsr ' + s.cls + '">' + esc(s.label) + '</span><i>' + esc(meta(f)) + '</i></span></button>'; }
+  /* v60 : la liste range les fiches par ce qu'il y a à faire (à réviser, à préparer, plus tard) ; l'échiquier montre la fiche choisie
+     (survol, clavier), sans toucher à la ligne de l'explorateur. */
+  // « Partie italienne : gambit Blackburne-Kostić » : la variante en titre, sa famille dessous
+  function parts(f) {
+    const n = X.nameOf(f.line).replace(/^[A-E]\d\d /, ''), i = n.indexOf(' : ');
+    return i < 0 ? { t: n || tailOf(f, 2), fam: '' } : { t: n.charAt(i + 3).toUpperCase() + n.slice(i + 4), fam: n.slice(0, i) };
+  }
+  function tailOf(f, k) { const i = Math.max(0, f.line.length - k); return pvText(fenOf(f.line.slice(0, i)), f.line.slice(i), 40); } // les k derniers coups de la ligne
+  function rowHtml(f, on, when) {
+    const p = parts(f), s = statusOf(f), fam = p.fam ? p.fam + ', ' : '', a = fam + tailOf(f, 2), run = s.cls === 'run' || s.cls === 'wait';
+    return '<button class="fr1' + (on ? ' on' : '') + '" data-fo="' + esc(f.id) + '" title="' + esc(X.sanLine(f.line)) + '"><span class="dot ' + f.color + '" title="Avec les ' + side(f.color) + '"></span><span class="apn"><b>' + esc(p.t) + '</b><span>' +
+      (when || run ? '<em class="st ' + s.cls + '">' + esc(s.label) + '</em>, ' : '') + esc(a.length > 44 ? fam + tailOf(f, 1) : a) + '</span></span>' +
+      '<span class="aps">' + (f.origin === 'auto' && f.n ? '<b>' + pctTxt(f.score) + '</b><span>' + pl(f.n, 'partie') + '</span>' : '<span>' + (f.origin === 'auto' ? 'tes parties' : 'ajoutée par toi') + '</span>') + '</span></button>';
+  }
+  function groups() { // à réviser dans l'ordre de la révision, plus tard par date
+    const all = allFiches(), by = new Map(all.map(f => [f.id, f])), due = dueList().map(x => by.get(x.id)).filter(Boolean), t = f => (srsOf(f.id) || {}).due || 0;
+    return { all, due, unb: all.filter(f => !f.tree), later: all.filter(f => f.tree && !due.includes(f)).sort((a, b) => t(a) - t(b)) };
+  }
+  function selF(g) { const L = g.due.concat(g.unb, g.later); return L.find(f => f.id === FV.sel) || L[0] || null; }
+  const listing = () => FV.mode === 'list';
+  function preview() {
+    const f = listing() && loaded && X.built() ? selF(groups()) : null; if (!f) return null;
+    return { line: f.line, k: FV.k == null ? f.line.length : FV.k, color: FV.flip ? (f.color === 'w' ? 'b' : 'w') : f.color };
+  }
+  function pick(id) {
+    if (!listing() || id === FV.sel || !getF(id)) return; FV.sel = id; FV.k = null; FV.flip = false;
+    document.querySelectorAll('#exPane .fr1').forEach(b => b.classList.toggle('on', b.dataset.fo === id)); X.drawBoard();
+  }
+  function walk(k) { const P = preview(); if (P) FV.k = Math.max(0, Math.min(P.line.length, k)); }
+  function toList(id) { stopDrill(); FV.mode = 'list'; FV.id = null; FV.k = null; FV.flip = false; if (id) FV.sel = id; X.render(); X.drawBoard(); const el = document.querySelector('#exPane .fr1.on'); if (el) el.scrollIntoView({ block: 'nearest' }); }
   function listHtml() {
     if (!X.built()) { const p = X.indexProg(); return '<p class="note">' + (p ? 'Préparation de tes parties : ' + p.n + ' sur ' + p.of + '...' : 'Lecture de tes parties...') + '</p>'; }
-    const all = allFiches(), due = all.filter(isDue), unbuilt = all.filter(f => !f.tree && !(B && B.id === f.id) && !BQ.includes(f.id));
-    let h = '<p class="note">Tes lignes difficiles et tes fiches. Une ligne ratée revient le lendemain.</p>';
-    const btns = (due.length ? '<button class="btn sm pri" data-fi="review">Réviser (' + due.length + ')</button>' : '') + (unbuilt.length ? '<button class="btn sm" data-fi="buildall">Préparer ' + (unbuilt.length > 1 ? 'les ' + unbuilt.length + ' fiches' : 'la fiche') + '</button>' : '');
-    if (btns) h += '<div class="cbtns fbtns">' + btns + '</div>';
-    if (unbuilt.length > 1) h += '<p class="note">Compte environ 40 secondes par fiche (Stockfish et Lichess). Tu peux ouvrir une fiche prête pendant la préparation des autres.</p>';
-    if (!due.length && all.some(f => f.tree)) { const nx = all.filter(f => f.tree && srsOf(f.id)).map(f => srsOf(f.id).due).sort((a, b) => a - b)[0]; if (nx) h += '<p class="note">Rien à réviser pour l\'instant. Prochaine révision : ' + dayLabel(nx) + '.</p>'; }
-    ['w', 'b'].forEach(c => { const L = all.filter(f => f.color === c); if (L.length) h += '<h3>Avec les ' + side(c) + '</h3><div class="exg fil">' + L.map(rowHtml).join('') + '</div>'; });
-    if (!all.length) h += '<p class="note">Aucune ligne difficile. Crée une fiche depuis l\'explorateur.</p>';
+    const g = groups(), sel = selF(g), todo = g.unb.filter(f => !busy(f.id)), nx = !g.due.length && g.later.length ? srsOf(g.later[0].id) : null;
+    const sec = (t, L, btn, note, when) => L.length ? '<div class="fgh"><h3>' + t + ' <span>' + L.length + '</span></h3>' + (note || '') + (btn || '') + '</div><div class="fgl">' + L.map(f => rowHtml(f, sel && f.id === sel.id, when)).join('') + '</div>' : '';
+    let h = (nx ? '<p class="note fnx">Rien à réviser pour l\'instant. Prochaine révision : ' + dayLabel(nx.due) + '.</p>' : '') +
+      sec('À réviser', g.due, '<button class="btn sm pri" data-fi="review">Réviser</button>') +
+      sec('À préparer', g.unb, todo.length ? '<button class="btn sm' + (g.due.length ? '' : ' pri') + '" data-fi="buildall">Préparer</button>' : '', todo.length ? '<span class="note" title="Avec Stockfish et Lichess. Tu peux ouvrir une fiche prête pendant la préparation des autres.">environ 40 s par fiche</span>' : '') +
+      sec('Plus tard', g.later, '', '', true);
+    h += '<p class="note ffoot">' + (g.all.length ? 'Une ligne ratée revient le lendemain.' : 'Aucune ligne difficile. Crée une fiche depuis l\'explorateur.') + '</p>';
     const hid = Object.values(ST.fiches).filter(f => f.hidden).length;
     if (hid) h += '<p class="note">' + pl(hid, 'fiche masquée', 'fiches masquées') + '. <button class="linkbtn" data-fi="unhide">Les réafficher</button></p>';
     return h;
@@ -9661,13 +9795,19 @@ function initFiches(X) {
     if (!s || !s.reps) return '<p class="note">Pas encore d\'entraînement sur cette fiche.</p>';
     return '<p class="note">' + pl(s.reps, 'entraînement') + (s.lapses ? ', ' + pl(s.lapses, 'ligne ratée', 'lignes ratées') : '') + '. ' + (s.due <= Date.now() ? 'À réviser aujourd\'hui.' : 'Prochaine révision : ' + dayLabel(s.due) + '.') + '</p>';
   }
-  function ficheHtml(f) {
+  // au-dessus du nom : revenir à la liste, ou aller à l'ouverture dans « Apprendre »
+  function navHtml() {
+    const f = FV.mode === 'fiche' && FV.id && getF(FV.id); if (!f) return '';
     const LE = X.learn(), v = LE && LE.varOf(f.color, f.line), o = v ? v.op : LE && LE.openingOf(f.color, f.line);
-    let h = '<div class="cbtns fback"><button class="btn sm" data-fi="list">Toutes les fiches</button>' + (o ? '<button class="btn sm" data-fi="learn">' + LE.bare(o.name) + '</button>' : '') + '</div>';
+    return '<div class="apnav">' + RP.backLink('fi', 'list', 'Toutes les fiches') + (o ? '<button class="linkbtn apfwd" data-fi="learn" title="Dans Apprendre">' + LE.bare(o.name) + '</button>' : '') + '</div>';
+  }
+  function ficheHtml(f) {
+    const LE = X.learn(), v = LE && LE.varOf(f.color, f.line);
+    let h = '';
     h += '<h3 class="fih">Ta fiche avec les ' + side(f.color) + '</h3>';
     const m = X.built() ? X.mineFor(fenOf(f.line), f.color) : null;
-    if (m && m.tot.n) h += '<p class="exsum">Dans tes parties : <b>' + m.tot.n + '</b> ' + (m.tot.n > 1 ? 'parties' : 'partie') + ', ' + pl(m.tot.w, 'gagnée') + ', ' + pl(m.tot.d, 'nulle') + ', ' + pl(m.tot.l, 'perdue') + ' <span class="nw">(' + Math.round(100 * (m.tot.w + m.tot.d / 2) / m.tot.n) + ' %)</span>.</p>';
-    if (v && v.plan) h += '<p class="applan"><span class="fk">Le plan</span> ' + LE.rich(v.plan) + '</p>';
+    if (m && m.tot.n) h += '<p class="exsum"><b>' + pl(m.tot.n, 'partie') + ', ' + Math.round(100 * (m.tot.w + m.tot.d / 2) / m.tot.n) + ' %</b><span>' + pl(m.tot.w, 'gagnée') + ', ' + pl(m.tot.d, 'nulle') + ', ' + pl(m.tot.l, 'perdue') + '</span></p>';
+    if (v && v.plan) h += LE.planHtml(v.plan);
     h += choiceHtml(f);
     if (B && B.id === f.id) return h + progHtml();
     if (BQ.includes(f.id)) return h + '<p class="note">En attente : une autre fiche est en préparation.</p>';
@@ -9676,7 +9816,7 @@ function initFiches(X) {
         (X.token() ? '' : '<p class="note">Sans jeton Lichess (onglet Ton niveau), les réponses viennent de la base des maîtres, moins proches de tes adversaires.</p>') +
         '<div class="cbtns"><button class="btn pri" data-fi="build">Préparer la fiche</button>' + (f.origin === 'perso' ? '<button class="btn sm" data-fi="del">Supprimer</button>' : '') + '</div></div>';
     }
-    h += '<div class="cbtns"><button class="btn sm pri" data-fi="drill">S\'entraîner</button><button class="btn sm" data-fi="explore">Voir dans l\'explorateur</button><button class="btn sm" data-fi="rebuild">Refaire la fiche</button>' +
+    h += '<div class="cbtns"><button class="btn sm pri" data-fi="drill">S\'entraîner</button><button class="btn sm" data-fi="explore" title="Voir cette position dans l\'explorateur">Explorer</button><button class="btn sm" data-fi="rebuild" title="Refaire la fiche">Refaire</button>' +
       (f.origin === 'perso' ? '<button class="btn sm" data-fi="del">Supprimer</button>' : '<button class="btn sm" data-fi="hide">Masquer</button>') + '</div>';
     h += srsHtml(f);
     if (endNode(f.tree)) return h + '<p class="note exerr">Fiche vide (Stockfish indisponible pendant la préparation ?) : refais-la.</p>';
@@ -9826,16 +9966,16 @@ function initFiches(X) {
     const p = e.target.closest('[data-fp]'); if (p) { if (FV.mode !== 'drill') X.show(p.dataset.fp.split(',')); return true; }
     const a = e.target.closest('[data-fi]'); if (!a) return false;
     const act = a.dataset.fi, f = FV.id ? getF(FV.id) : null;
-    if (act === 'list') { stopDrill(); FV.mode = 'list'; FV.id = null; X.renderMoves(); X.drawBoard(); }
+    if (act === 'list') toList(FV.id);
     else if (act === 'learn' && f) X.showLearn(f.color, f.line);
     else if (act === 'build' && f) enqueue(f.id);
     else if (act === 'rebuild' && f) { f.tree = null; record(f).tree = null; enqueue(f.id); }
     else if (act === 'buildall') allFiches().filter(x => !x.tree).forEach(x => enqueue(x.id));
     else if (act === 'drill' && f) startDrill(f.id);
     else if (act === 'explore' && f) { X.E.tab = 'lichess'; RP.store.set('ex.tab', 'lichess'); X.show(f.line.slice()); }
-    else if (act === 'del' && f) { delete ST.fiches[f.id]; delete ST.srs[f.id]; save(); FV.mode = 'list'; FV.id = null; X.render(); X.drawBoard(); }
-    else if (act === 'hide' && f) { record(f).hidden = true; save(); FV.mode = 'list'; FV.id = null; X.render(); X.drawBoard(); }
-    else if (act === 'unhide') { Object.values(ST.fiches).forEach(x => { delete x.hidden; }); save(); X.render(); }
+    else if (act === 'del' && f) { delete ST.fiches[f.id]; delete ST.srs[f.id]; save(); toList(); }
+    else if (act === 'hide' && f) { record(f).hidden = true; save(); toList(); }
+    else if (act === 'unhide') { Object.values(ST.fiches).forEach(x => { delete x.hidden; }); save(); toList(); }
     else if (act === 'review') { allFiches(); const ids = dueList().map(x => x.id); if (ids.length) startDrill(ids[0], { ids, i: 0, res: [] }); }
     else if (act === 'retry') retry(false);
     else if (act === 'showbest') retry(true);
@@ -9887,13 +10027,13 @@ function initFiches(X) {
   function doneSince(t) { return Object.keys(ST.srs).filter(id => ST.srs[id] && ST.srs[id].last >= t && ST.fiches[id] && !ST.fiches[id].hidden).length; }
   function review(ids) {
     const ok = (ids || []).filter(id => { const f = getF(id); return f && f.tree && !endNode(f.tree); });
-    if (!ok.length) { toast('Aucune fiche à réviser.'); FV.mode = 'list'; FV.id = null; X.renderMoves(); X.drawBoard(); return; }
+    if (!ok.length) { toast('Aucune fiche à réviser.'); toList(); return; }
     startDrill(ok[0], ok.length > 1 ? { ids: ok, i: 0, res: [] } : null);
   }
   const busy = id => !!(B && B.id === id) || BQ.includes(id);
   return {
     fiche: getF, status: statusOf, busy, waitHtml: id => B && B.id === id ? progHtml() : '<p class="note">En attente : une autre fiche est en préparation.</p>', make, openId: open,
-    html, click, onMove, shapes, movable, createFrom, notesAt, notesHtml, viewKey, dueCount, dueSaved, dueList, doneSince, review, ready: () => loaded,
+    html, click, onMove, shapes, movable, listing, navHtml, preview, pick, walk, flip() { FV.flip = !FV.flip; }, createFrom, notesAt, notesHtml, viewKey, dueCount, dueSaved, dueList, doneSince, review, ready: () => loaded,
     locked: () => X.E.mode === 'drill' && !!D,
     leave() { if (D) { const id = D.id; stopDrill(); FV.mode = 'fiche'; FV.id = id; } },
     has: (color, line) => !!getF(idOf(color, line)),
@@ -10119,23 +10259,27 @@ function initLearn(X) {
   function movesTxt(fen, u) { return RC.numbered(fen, RC.lineMoves(fen, u, 40), RP.fsan); }
   function nameOf(v) { return v.name ? bare(v.name) : esc(movesTxt(fenOf(v.u.slice(0, -1)), v.u.slice(-1))); }
   const START = new Chess().fen();
-  const right = t => t && t.n != null ? '<span class="aps">' + (t.n ? '<b>' + t.score + ' %</b>' : '') + '<span>' + pl(t.n, 'partie') + '</span></span>' : '<span class="aps"></span>';
+  // v60 : une ligne par ouverture ou variante, le nom à gauche, le nombre de parties puis le score à droite ; dessous, ce qu'il y a à faire et les coups
+  const tone = t => t && t.n >= 8 && t.score < 45 ? ' class="lo"' : t && t.n >= 8 && t.score > 55 ? ' class="hi"' : '';
+  const right = (t, c) => '<span class="apr">' + (t && t.n != null ? '<span>' + pl(t.n, 'partie') + '</span><b' + (c ? tone(t) : '') + '>' + (t.n ? t.score + ' %' : '') + '</b>' : '') + '</span>';
+  const under = a => { const s = a.filter(Boolean).join(', '); return s ? '<span class="aps2">' + s + '</span>' : ''; };
+  // le plan, une puce par phrase
+  function planHtml(p) { const L = p.replace(/([.!]) (?=[A-ZÀÉÊ{])/g, '$1\n').split('\n'); return '<ul class="apsteps" aria-label="Le plan">' + L.map(s => '<li>' + rich(s) + '</li>').join('') + '</ul>'; }
   function listHtml() {
     const ok = X.built(), c = X.E.color, L = LEARN.filter(o => o.color === c).map(o => { const V = ok ? varsOf(o) : o.vars.map(v => ({ v })); return { o, t: ok ? statOf(o, V) : null, f: V.filter(x => (X.fiche(x.v.id) || {}).tree).length, of: V.length }; });
     if (ok) L.sort((a, b) => b.t.recent - a.t.recent || b.t.n - a.t.n);
     return '<div class="exfil"><div class="seg" role="group" aria-label="Ton camp"><button data-xc="w" aria-pressed="' + (c === 'w') + '">Avec les Blancs</button><button data-xc="b" aria-pressed="' + (c === 'b') + '">Avec les Noirs</button></div></div>' +
-      '<p class="note">' + (ok ? 'Les plus jouées depuis 3 mois sont en tête.' : 'Lecture de tes parties...') + '</p><div class="aplist">' + L.map(x => '<button class="apo" data-lo="' + x.o.id + '"><span class="apn"><b>' + bare(x.o.name) + '</b>' +
-        (x.o.u.length ? '<span>' + esc(movesTxt(START, x.o.u)) + '</span>' : '') + (x.f ? '<span>' + pl(x.f, 'fiche') + ' sur ' + x.of + '</span>' : '') + '</span>' + right(x.t) + '</button>').join('') + '</div>';
+      '<div class="aplist">' + L.map(x => '<button class="apo" data-lo="' + x.o.id + '"><b class="apt">' + bare(x.o.name) + '</b>' + right(x.t) + under([x.o.u.length ? esc(movesTxt(START, x.o.u)) : '', x.f ? pl(x.f, 'fiche') + ' sur ' + x.of : '']) + '</button>').join('') + '</div>' +
+      '<p class="note ffoot">' + (ok ? 'Les plus jouées depuis 3 mois sont en tête.' : 'Lecture de tes parties...') + '</p>';
   }
-  const CHEV = '<svg class="apch" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5.5 3 10.5 8l-5 5"/></svg>';
   // coups après ceux de l'ouverture ; trop longs, seulement les deux derniers
   function shortMoves(o, v) { const t = movesTxt(o.fen, v.u.slice(o.u.length)); return t.length > 44 ? movesTxt(fenOf(v.u.slice(0, -2)), v.u.slice(-2)) : t; }
   function varHtml(o, x, first) {
     const v = x.v, on = LV.sel === v.id, f = X.fiche(v.id), st = f && (f.tree || X.busy(v.id)) ? X.status(f) : null, nm = nameOf(v), mv = esc(shortMoves(o, v) + (v.or ? ' ou ' + RP.fsan(v.or) : ''));
-    let h = '<div class="apv' + (on ? ' on' : '') + '"><button class="apvh" data-lv="' + esc(v.id) + '" aria-expanded="' + on + '">' + CHEV + '<span class="apn"><b>' + nm + '</b>' + (mv !== nm ? '<span>' + mv + '</span>' : '') + '</span>' +
-      (st ? '<span class="fsr ' + st.cls + '">' + esc(st.label) + '</span>' : first ? '<span class="fsr new">À travailler</span>' : '') + right(X.built() ? x.t : null) + '</button>';
+    const s = st ? '<em class="st ' + st.cls + '">' + esc(st.label) + '</em>' : first ? '<em class="st due">À travailler</em>' : '';
+    let h = '<div class="apv' + (on ? ' on' : '') + '"><button class="apvh" data-lv="' + esc(v.id) + '" aria-expanded="' + on + '"><b class="apt">' + nm + '</b>' + right(X.built() ? x.t : null, true) + under([s, mv !== nm ? mv : '']) + '</button>';
     if (!on) return h + '</div>';
-    h += '<div class="apvb">' + (v.plan ? '<p class="applan">' + rich(v.plan) + '</p>' : '') + '<div class="exline">' + X.lineHtml() + '</div>';
+    h += '<div class="apvb">' + (v.plan ? planHtml(v.plan) : '') + '<div class="exline">' + X.lineHtml() + '</div>';
     if (X.busy(v.id)) h += X.progHtml(v.id);
     const b = [];
     if (f && f.tree) b.push('<button class="btn sm pri" data-la="drill">S\'entraîner</button>', '<button class="btn sm" data-la="fiche">Voir la fiche</button>');
@@ -10151,10 +10295,9 @@ function initLearn(X) {
   const doneIds = o => varsOf(o).map(x => x.v.id).filter(id => (X.fiche(id) || {}).tree);
   function opHtml(o) {
     const ok = X.built(), L = ok ? varsOf(o) : o.vars.map(v => ({ v, t: null })), t = ok ? statOf(o, L) : null, first = firstOf(L), nf = doneIds(o).length;
-    return '<div class="cbtns fback"><button class="btn sm" data-la="list">Toutes les ouvertures</button></div>' +
-      '<h3 class="fih">' + bare(o.name) + '</h3>' + (t ? '<p class="exsum"><b>' + t.n + '</b> ' + (t.n > 1 ? 'parties' : 'partie') + ' avec les ' + (o.color === 'w' ? 'Blancs' : 'Noirs') + (t.n ? ', ' + t.score + ' %' : '') + '.</p>' : '') +
-      '<p class="applan"><span class="fk">Le plan</span> ' + rich(o.plan) + '</p>' + (nf > 1 ? '<div class="cbtns"><button class="btn sm" data-la="all">S\'entraîner sur les ' + nf + ' fiches</button></div>' : '') +
-      '<h3>Variantes</h3><div class="apvs">' + L.map(x => varHtml(o, x, x.v.id === first)).join('') + '</div>';
+    return RP.backLink('la', 'list', 'Toutes les ouvertures') + '<div class="aphd"><h3 class="fih">' + bare(o.name) + '</h3>' + right(t) + '</div>' + planHtml(o.plan) +
+      (nf > 1 ? '<div class="cbtns"><button class="btn sm' + (LV.sel ? '' : ' pri') + '" data-la="all">S\'entraîner sur les ' + nf + ' fiches</button></div>' : '') + // un seul bouton doré : celui de la variante ouverte passe devant
+      '<h3 class="apvt">Variantes</h3><div class="apvs">' + L.map(x => varHtml(o, x, x.v.id === first)).join('') + '</div>';
   }
   function html() { prep(); const o = cur(); return o ? opHtml(o) : listHtml(); }
 
@@ -10212,7 +10355,7 @@ function initLearn(X) {
     const v = selVar(); if (!v || LV.play || !v.nx || X.E.k !== v.u.length || X.E.line.slice(0, X.E.k).join() !== v.u.join()) return [];
     return (v.u.length % 2 === 0 ? 'w' : 'b') === v.op.color ? [{ orig: v.nx[0].slice(0, 2), dest: v.nx[0].slice(2, 4), brush: 'green' }] : [];
   }
-  return { html, click, shapes, stop, enter, reveal, prefer, varOf, openingOf, bare, rich, nameOf, viewKey: () => LV.op || '', _test: { LEARN, LV, prep, varsOf, statOf, autos, AUTO, select, opOf } };
+  return { html, click, shapes, stop, enter, reveal, prefer, varOf, openingOf, bare, rich, planHtml, nameOf, viewKey: () => LV.op || '', _test: { LEARN, LV, prep, varsOf, statOf, autos, AUTO, select, opOf } };
 }
 
 /* Ouvertures : explorateur. Tes parties chess.com (index local), joueurs Lichess de ton niveau (jeton Lichess),
@@ -10281,7 +10424,7 @@ function initOpenings() {
       }
       if (todo.length) await N.writeJSON(IDXFILE, MI).catch(e => console.error(e));
       buildInv(); prog = null; built = true; probCache = null;
-    })().finally(() => { building = null; if (RP.view === 'ouvertures') render(); });
+    })().finally(() => { building = null; if (RP.view === 'ouvertures') { if (E.tab === 'fiches') drawBoard(); render(); } });
     return building;
   }
   function buildInv() {
@@ -10390,7 +10533,11 @@ function initOpenings() {
   }
 
   /* ---------- position ---------- */
-  function chessAt(k) { const c = new Chess(); for (let i = 0; i < k && i < E.line.length; i++) { try { c.move(RC.uciObj(E.line[i])); } catch (e) { break; } } return c; }
+  function chessAt(k, line) { const c = new Chess(), L = line || E.line; for (let i = 0; i < k && i < L.length; i++) { try { c.move(RC.uciObj(L[i])); } catch (e) { break; } } return c; }
+  // v60 : liste des fiches, la position de la fiche choisie (l'explorateur garde la sienne)
+  const prev = () => E.tab === 'fiches' && FI ? FI.preview() : null;
+  const at = () => { const P = prev(); return P ? P.k : E.k; }, end = () => { const P = prev(); return P ? P.line.length : E.line.length; };
+  const swap = () => { if (prev()) { FI.flip(); drawBoard(); } else setColor(E.color === 'w' ? 'b' : 'w'); };
   function curFen() { return chessAt(E.k).fen(); }
   function nameOf(line) {
     const book = RP.book && RP.book(); if (!book) return '';
@@ -10406,7 +10553,7 @@ function initOpenings() {
     else { E.line = E.line.slice(0, E.k).concat(uci); E.k++; }
     refresh();
   }
-  function go(k) { if (FI && FI.locked()) return; if (LE) LE.stop(); E.k = Math.max(0, Math.min(E.line.length, k)); refresh(); }
+  function go(k) { if (FI && FI.locked()) return; if (prev()) { FI.walk(k); drawBoard(); return; } if (LE) LE.stop(); E.k = Math.max(0, Math.min(E.line.length, k)); refresh(); }
   function setColor(c, quiet) { if (!quiet && FI && FI.locked()) return; E.color = c; RP.store.set('ex.color', c); probCache = null; if (!quiet) refresh(); }
   function refresh() { drawBoard(); render(); query(); evalPos(); }
   function show(line) { E.line = line.slice(); E.k = E.line.length; refresh(); }
@@ -10425,7 +10572,7 @@ function initOpenings() {
   async function evalPos() {
     const id = ++E.evReq, fen = curFen();
     E.ev = null; renderEval();
-    if (E.mode === 'drill' || E.tab === 'learn') return; // pas d'éval pendant l'entraînement : elle donnerait la réponse
+    if (E.mode === 'drill' || E.tab === 'learn' || prev()) return; // pas d'éval pendant l'entraînement : elle donnerait la réponse
     await sleep(450); if (id !== E.evReq || RP.view !== 'ouvertures') return;
     while (!RP.engine.ready) { if (RP.engine.failed || id !== E.evReq) return; await sleep(300); }
     const t = RP.terminal(fen);
@@ -10437,8 +10584,8 @@ function initOpenings() {
   /* ---------- rendu ---------- */
   function drawBoard() {
     if (!cg) return;
-    const c = chessAt(E.k), last = E.k > 0 ? c.history({ verbose: true }).slice(-1)[0] : null, mv = FI ? FI.movable() : 'both';
-    cg.set({ fen: c.fen(), orientation: E.color === 'w' ? 'white' : 'black', turnColor: c.turn() === 'w' ? 'white' : 'black', check: c.inCheck(), lastMove: last ? [last.from, last.to] : undefined,
+    const P = prev(), k = P ? P.k : E.k, c = chessAt(k, P && P.line), last = k > 0 ? c.history({ verbose: true }).slice(-1)[0] : null, mv = P ? undefined : FI ? FI.movable() : 'both';
+    cg.set({ fen: c.fen(), orientation: (P ? P.color : E.color) === 'w' ? 'white' : 'black', turnColor: c.turn() === 'w' ? 'white' : 'black', check: c.inCheck(), lastMove: last ? [last.from, last.to] : undefined,
       movable: { color: mv, free: false, dests: mv ? RP.destsOf(c) : new Map(), showDests: !!RP.set.dests } });
     cg.setAutoShapes(E.tab === 'learn' ? (LE ? LE.shapes() : []) : FI ? FI.shapes() : []);
   }
@@ -10459,10 +10606,10 @@ function initOpenings() {
     return '<div class="exbar" title="Blancs ' + Math.round(pw) + ' %, nulles ' + Math.round(pd) + ' %, Noirs ' + Math.round(pb) + ' %"><span class="w" style="width:' + pw.toFixed(1) + '%">' + lab(pw) + '</span><span class="d" style="width:' + pd.toFixed(1) + '%">' + lab(pd) + '</span><span class="b" style="width:' + pb.toFixed(1) + '%">' + lab(pb) + '</span></div>';
   }
   function gnp(m) { const f = (n, a) => n + ' ' + a + (n > 1 ? 's' : ''); return f(m.w, 'gagnée') + ', ' + f(m.d, 'nulle') + ', ' + f(m.l, 'perdue'); }
-  function myBar(m) { // ton résultat : gains, nulles, pertes
+  function myBar(m) { // ton résultat : gains, nulles, pertes (les chiffres au survol, le score à droite)
     const n = m.w + m.d + m.l; if (!n) return '';
-    const pw = 100 * m.w / n, pd = 100 * m.d / n, pl = 100 - pw - pd, lab = p => p >= 17 ? Math.round(p) + ' %' : '';
-    return '<div class="exbar me" title="Gains ' + Math.round(pw) + ' %, nulles ' + Math.round(pd) + ' %, pertes ' + Math.round(pl) + ' %"><span class="g" style="width:' + pw.toFixed(1) + '%">' + lab(pw) + '</span><span class="d" style="width:' + pd.toFixed(1) + '%">' + lab(pd) + '</span><span class="p" style="width:' + pl.toFixed(1) + '%">' + lab(pl) + '</span></div>';
+    const pw = 100 * m.w / n, pd = 100 * m.d / n, pl = 100 - pw - pd;
+    return '<div class="exbar me" title="Gains ' + Math.round(pw) + ' %, nulles ' + Math.round(pd) + ' %, pertes ' + Math.round(pl) + ' %"><span class="g" style="width:' + pw.toFixed(1) + '%"></span><span class="d" style="width:' + pd.toFixed(1) + '%"></span><span class="p" style="width:' + pl.toFixed(1) + '%"></span></div>';
   }
   const score = m => (m.w + m.d / 2) / Math.max(1, m.w + m.d + m.l);
   function youCell(mine, uci) {
@@ -10481,12 +10628,12 @@ function initOpenings() {
         '<select id="exCls" aria-label="Cadence">' + CLS.map(c => '<option value="' + c[0] + '"' + (E.cls === c[0] ? ' selected' : '') + '>' + c[1] + '</option>').join('') + '</select></div>';
       const t = mine.tot;
       if (!t.n) return h + '<p class="note">Aucune de tes parties ' + (E.color === 'w' ? 'avec les Blancs' : 'avec les Noirs') + ' n\'est passée par cette position.</p>' + probHtml();
-      h += '<p class="exsum"><b>' + fmt(t.n) + '</b> ' + (t.n > 1 ? 'parties' : 'partie') + ' dans cette position : ' + gnp(t) + ' (' + Math.round(100 * score(t)) + ' %).</p>';
+      h += '<p class="exsum"><b>' + fmt(t.n) + (t.n > 1 ? ' parties' : ' partie') + ', ' + Math.round(100 * score(t)) + ' %</b><span>' + gnp(t) + '</span></p>';
       if (mine.moves.length) {
-        h += '<table class="extab"><thead><tr><th>' + (mineTurn ? 'Tes coups' : 'Coups adverses') + '</th><th>Parties</th><th>Ton résultat</th><th>Score</th></tr></thead><tbody>' +
+        h += '<table class="extab mien"><thead><tr><th>' + (mineTurn ? 'Ton coup' : 'Coup adverse') + '</th><th>Parties</th><th>Ton résultat</th><th>Score</th></tr></thead><tbody>' +
           mine.moves.slice(0, 12).map(m => '<tr data-xm="' + m.uci + '"><td class="exm">' + esc(sanOf(fen, m.uci)) + '</td><td class="exn">' + m.n + '<i>' + pct(m.n, t.n) + ' %</i></td><td>' + myBar(m) + '</td><td class="exs">' + Math.round(100 * score(m)) + ' %</td></tr>').join('') + '</tbody></table>';
       }
-      h += '<h3>Tes parties dans cette position</h3><div class="exg">' + mine.games.slice(0, 8).map(x => '<button data-xg="' + esc(x.G.id) + '" data-xp="' + x.ply + '"><span class="lr ' + x.G.res + '">' + (x.G.res === 'win' ? 'Gain' : x.G.res === 'draw' ? 'Nulle' : 'Perte') + '</span><span>' + esc((RP.lib.dateFr ? RP.lib.dateFr(x.G.end) : '')) + ', contre ' + esc((x.G.opp && x.G.opp.u) || '?') + '</span><i>' + esc((RP.lib.CLS_FR && RP.lib.CLS_FR[x.G.cls]) || x.G.cls || '') + '</i></button>').join('') + '</div>' +
+      h += '<h3>Tes parties dans cette position</h3><div class="exg">' + mine.games.slice(0, 8).map(x => '<button class="exc" data-xg="' + esc(x.G.id) + '" data-xp="' + x.ply + '"><span class="lc" title="' + esc(RP.lib.CLS_FR[x.G.cls] || '') + '">' + RP.lib.tcIcon(x.G.cls) + '<span class="sr">' + esc(RP.lib.CLS_FR[x.G.cls] || '') + '</span></span><span class="lr ' + x.G.res + '">' + (x.G.res === 'win' ? 'Gain' : x.G.res === 'draw' ? 'Nulle' : 'Perte') + '</span><span>' + esc((RP.lib.dateFr ? RP.lib.dateFr(x.G.end) : '')) + ', contre ' + esc((x.G.opp && x.G.opp.u) || '?') + '</span></button>').join('') + '</div>' +
         (mine.games.length > 8 ? '<p class="note">Et ' + (mine.games.length - 8) + ' autres : dans Parties, recherche par ouverture.</p>' : '');
       return h + probHtml();
     }
@@ -10502,7 +10649,7 @@ function initOpenings() {
     if (!r || r.loading || r.tab !== E.tab || !Array.isArray(r.moves)) return h + '<p class="note">Chargement...</p>';
     const tot = r.white + r.draws + r.black;
     if (!r.moves.length) return h + '<p class="note">' + (E.tab === 'masters' ? 'Aucune partie de maître dans cette position.' : 'Aucune partie Lichess dans cette position avec ces filtres.') + '</p>';
-    h += '<p class="exsum"><b>' + fmt(tot) + '</b> parties ' + (E.tab === 'masters' ? 'de maîtres (plus de 2200)' : 'Lichess (' + myBuckets().map(bucketLabel).join(', ') + ' ; ' + E.speeds.map(s => SPEEDS.find(x => x[0] === s)[1].toLowerCase()).join(', ') + ')') + '.</p>';
+    h += '<p class="exsum"><b>' + fmt(tot) + '</b> parties ' + (E.tab === 'masters' ? 'de maîtres (plus de 2200)' : 'Lichess') + '.</p>';
     h += '<table class="extab"><thead><tr><th>Coup</th><th>Parties</th><th>Blancs / nulles / Noirs</th><th title="Tes parties avec ce coup, ' + (E.color === 'w' ? 'avec les Blancs' : 'avec les Noirs') + '">Toi</th></tr></thead><tbody>' +
       r.moves.map(m => { const n = m.white + m.draws + m.black; return '<tr data-xm="' + m.uci + '"><td class="exm">' + esc(RP.fsan(m.san)) + '</td><td class="exn">' + fmt(n) + '<i>' + pct(n, tot) + ' %</i></td><td>' + bar(m.white, m.draws, m.black) + '</td>' + youCell(mine, m.uci) + '</tr>'; }).join('') + '</tbody></table>';
     if (E.tab === 'masters' && r.topGames && r.topGames.length) {
@@ -10561,7 +10708,7 @@ function initOpenings() {
     const mk = E.k >= 1 && E.tab !== 'fiches' && E.mode !== 'drill' && FI ? '<button class="btn sm exfi" data-xa="mkfiche">' + (FI.has(E.color, E.line.slice(0, E.k)) ? 'Voir la fiche' : 'Créer une fiche') + '</button>' : '';
     const notes = E.tab !== 'fiches' && FI ? FI.notesHtml(curFen(), E.color) : '';
     keepFocus(p, () => { p.innerHTML = '<nav class="tabs" role="tablist">' + TABS.map(t => '<button role="tab" data-xt="' + t[0] + '" aria-selected="' + (E.tab === t[0]) + '">' + t[1] + (t[0] === 'fiches' && due ? ' <b class="fdue" title="Fiches à réviser">' + due + '</b>' : '') + '</button>').join('') + '</nav>' +
-      '<div class="pane">' + (E.tab === 'learn' ? '' : '<div class="exhead"><div class="exop">' + (name ? esc(name) : (E.k ? 'Hors des ouvertures répertoriées' : 'Position de départ')) + '</div><div id="exEval">' + evalHtml() + '</div>' + mk + '</div>' +
+      '<div class="pane">' + (E.tab === 'learn' || (E.tab === 'fiches' && FI && FI.listing()) ? '' : (E.tab === 'fiches' && FI ? FI.navHtml() : '') + '<div class="exhead"><div class="exop">' + (name ? esc(name) : (E.k ? 'Hors des ouvertures répertoriées' : 'Position de départ')) + '</div><div id="exEval">' + evalHtml() + '</div>' + mk + '</div>' +
       '<div class="exline">' + lineHtml() + '</div>' + notes) + '<div id="exMoves">' + movesHtml() + '</div></div>'; });
     if (key === lastKey) { const nw = p.querySelector('.pane'); if (nw) nw.scrollTop = top; }
     lastKey = key;
@@ -10615,15 +10762,22 @@ function initOpenings() {
   view.addEventListener('change', e => { if (e.target.id === 'exCls') { E.cls = e.target.value; RP.store.set('ex.cls', E.cls); probCache = null; renderMoves(); } });
   view.addEventListener('keydown', e => { if (e.target.id === 'exTok' && e.key === 'Enter') { e.preventDefault(); const b = view.querySelector('[data-xa="savetok"]'); if (b) b.click(); } });
   $('#exFirst').addEventListener('click', () => go(0));
-  $('#exPrev').addEventListener('click', () => go(E.k - 1));
-  $('#exNext').addEventListener('click', () => go(E.k + 1));
-  $('#exLast').addEventListener('click', () => go(E.line.length));
-  $('#exFlip').addEventListener('click', () => setColor(E.color === 'w' ? 'b' : 'w'));
+  $('#exPrev').addEventListener('click', () => go(at() - 1));
+  $('#exNext').addEventListener('click', () => go(at() + 1));
+  $('#exLast').addEventListener('click', () => go(end()));
+  $('#exFlip').addEventListener('click', swap);
+  // liste des fiches : la fiche survolée (ou atteinte au clavier) se montre sur l'échiquier
+  let hov = 0;
+  const voir = (e, ms) => { const b = e.target.closest('.fr1'); clearTimeout(hov); if (b && FI) hov = setTimeout(() => FI.pick(b.dataset.fo), ms); };
+  view.addEventListener('pointerover', e => { if (e.pointerType === 'mouse') voir(e, 110); });
+  view.addEventListener('focusin', e => voir(e, 0));
   document.addEventListener('keydown', e => {
     if (RP.view !== 'ouvertures' || e.target.closest('input,textarea,select') || e.metaKey || e.ctrlKey || e.altKey) return;
-    if (e.key === 'ArrowLeft') { go(E.k - 1); e.preventDefault(); } else if (e.key === 'ArrowRight') { go(E.k + 1); e.preventDefault(); }
-    else if (e.key === 'Home') { go(0); e.preventDefault(); } else if (e.key === 'End') { go(E.line.length); e.preventDefault(); } else if (e.key === 'f') setColor(E.color === 'w' ? 'b' : 'w');
+    if (e.key === 'ArrowLeft') { go(at() - 1); e.preventDefault(); } else if (e.key === 'ArrowRight') { go(at() + 1); e.preventDefault(); }
+    else if (e.key === 'Home') { go(0); e.preventDefault(); } else if (e.key === 'End') { go(end()); e.preventDefault(); } else if (e.key === 'f') swap();
   });
+
+  RP.backLink = (k, act, t) => '<button class="linkbtn apback" data-' + k + '="' + act + '"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10.5 3 5.5 8l5 5"/></svg>' + t + '</button>';
 
   RP.onShow = RP.onShow || {}; RP.onHide = RP.onHide || {};
   RP.onShow.ouvertures = () => {
