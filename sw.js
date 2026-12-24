@@ -1,5 +1,5 @@
 /* Hors ligne : la page vient du réseau si elle répond vite, sinon de la copie gardée. Moteur, Maia et icônes : copie d'abord. */
-const V = 'revue-4ea784a4be', FIX = ['moteur/stockfish-19-lite-single.js', 'moteur/stockfish-19-lite-single.wasm', 'maia-1100.bin', 'maia-1900.bin', 'manifest.webmanifest', 'icones/icone-192.png', 'icones/icone-512.png'];
+const V = 'revue-2aec241f69', FIX = ['moteur/stockfish-19-lite-single.js', 'moteur/stockfish-19-lite-single.wasm', 'maia-1100.bin', 'maia-1900.bin', 'manifest.webmanifest', 'icones/icone-192.png', 'icones/icone-512.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(V).then(c => c.addAll(['./'].concat(FIX))).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith('revue-') && x !== V).map(x => caches.delete(x)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {

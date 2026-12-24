@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icones/icone-192.png">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-rp95B7ZQoHS5Vl6sGgJ5qFZsVzsuhzn0artaGJ7T79A=' 'sha256-ObTXDnCjpikEV/GzvxpwTLaT4oPonOSX9HVDxEIzPug=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src 'self' https://api.chess.com https://lichess.org https://explorer.lichess.ovh https://tablebase.lichess.ovh; worker-src 'self'; manifest-src 'self'; media-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-rp95B7ZQoHS5Vl6sGgJ5qFZsVzsuhzn0artaGJ7T79A=' 'sha256-KTdmrqb5vT/5vhMCDJjpVqCq+rYXqBx44GRaenJ/PXM=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src 'self' https://api.chess.com https://lichess.org https://explorer.lichess.ovh https://tablebase.lichess.ovh; worker-src 'self'; manifest-src 'self'; media-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Revue d'échecs</title>
 <link rel="icon" href="icones/icone-192.png">
 <style>
@@ -4280,10 +4280,13 @@ function cacheKey(g, depth) { return RC.cyrb53(g.fens[0] + '|' + g.moves.map(m =
 function cacheGet(k) { const c = store.get('rp.cache', {}); return c[k] ? c[k].e : null; }
 function cachePut(k, ev) { const c = store.get('rp.cache', {}); c[k] = { t: Date.now(), e: ev }; Object.keys(c).sort((a, b) => c[b].t - c[a].t).slice(12).forEach(x => delete c[x]); store.set('rp.cache', c); }
 
+// v59 : partie d'un ami ou collée, quittée avant la fin de l'analyse : les positions déjà calculées sont gardées (une de tes parties : RP_HOOKS.reviewPart)
+function partKeep() { if (S.game && S.progress && S.progress.done && !S.gid && !S.example) cachePut(S.key, S.evals); }
+if (NATIVE.onFlush) NATIVE.onFlush(partKeep);
 function loadGame(text, opt) {
   opt = opt || {};
   const g = parseGame(text);
-  S.token++; engine.drop(() => true); engine.stop(); stopLive();
+  partKeep(); S.token++; engine.drop(() => true); engine.stop(); stopLive();
   engine.drop(j => j.judge); S.vcache = new Map();
   S.game = g; S.pgn = text; S.example = !!opt.example; S.gid = opt.gid || null; S.who = S.gid ? null : whoIn(g, opt.who); S.mode = 'review'; S.vr = null; S.retry = null; S.calc = null; S.showBest = false; S.ai = {}; S.mlSig = ''; const kmE = kmState(S.gid); S.kmSeen = kmE.seen; S.kmDone = kmE.done; S.revealed = new Set(); S.kmHooked = null; S.q = opt.q ? JSON.parse(JSON.stringify(opt.q)) : {}; S.lesson = null; S.whyP = new Map(); S.whyRun = null;
   S.ply = opt.ply != null ? Math.max(0, Math.min(+opt.ply || 0, g.moves.length)) : 0;
@@ -4329,6 +4332,7 @@ async function runReviewInner(token) {
     if (token !== S.token) return;
     if (r.cancelled || r.stopped) { k--; continue; }
     S.evals[i] = toEval(r); S.progress.done = k + 1;
+    if (S.gid && k < todo.length - 1 && window.RP_HOOKS && RP_HOOKS.reviewPart) RP_HOOKS.reviewPart(S.gid, S.depthUsed, S.evals);
     if (Date.now() - (S.lastPaint || 0) > 600 || k === todo.length - 1) { S.lastPaint = Date.now(); recompute(); renderProgress(); }
   }
   S.progress = null; recompute(); renderAll();
@@ -5466,7 +5470,7 @@ function bindUI() {
     else if (a === 'aisum') askAI('sum');
     else if (a === 'load') { switchTab('load'); $('#pgnIn').focus(); }
     else if (a === 'copy') copyPgn();
-    else if (a === 'rerun') { try { loadGame(S.pgn, { depth: set.depth }); } catch (x) { toast(x.message); } }
+    else if (a === 'rerun') { try { const d = set.depth, k = S.gid; loadGame(S.pgn, k ? { gid: k, depth: d, q: S.q, evals: (window.RP_HOOKS && RP_HOOKS.partOf && RP_HOOKS.partOf(k, d)) || undefined } : { depth: d, who: S.who }); } catch (x) { toast(x.message); } }
   });
   $('#coach').addEventListener('click', e => {
     const vi = e.target.closest('[data-vi]'); if (vi) { S.vr.idx = +vi.dataset.vi; afterVar(); return; }
@@ -5628,6 +5632,21 @@ function initLibrary() {
     saveT = setTimeout(go, Math.max(0, Math.min(4000, firstPending + 12000 - Date.now()))); return Promise.resolve();
   }
   if (N && N.onFlush) N.onFlush(() => (saveT ? save(true) : null)); // fermeture de l'app : l'écriture groupée part tout de suite
+  /* v59 : analyses commencées et pas finies, gardées pour reprendre au même point. { partie: { d: réglage, e: positions, t } }, les 20 dernières,
+     écrites toutes les 4 s au plus et à la fermeture. La partie finie en sort (son analyse est dans analyses/). */
+  const PARTFILE = 'analyses-en-cours.json'; let PART = {}, partW = false;
+  const nEv = e => e.reduce((n, x) => n + (x ? 1 : 0), 0);
+  function partSave() { if (partW) return; partW = true; N.later('en-cours', 4000, () => { partW = false; return N.writeJSON(PARTFILE, PART); }); }
+  function partPut(id, d, evals) {
+    const G = byId.get(id), P = PART[id]; if (!G || G.an && G.an.d === d) return;
+    if (P && P.d === d && nEv(P.e) >= nEv(evals)) return; // jamais moins que ce qui est déjà gardé
+    PART[id] = { d, e: evals.slice(), t: Date.now() };
+    const k = Object.keys(PART); if (k.length > 20) k.sort((a, b) => PART[b].t - PART[a].t).slice(20).forEach(x => delete PART[x]);
+    partSave();
+  }
+  function partOf(id, d) { const P = PART[id]; return P && P.d === d ? P.e.slice() : null; }
+  function partFor(id, d) { const P = PART[id], k = Object.keys(RP.PRESETS); return P && k.indexOf(P.d) >= k.indexOf(d) ? { d: P.d, e: P.e.slice() } : null; } // réglage au moins aussi poussé que celui demandé
+  function partDrop(id) { if (PART[id]) { delete PART[id]; partSave(); } }
   // Analyses rangées sur le disque mais absentes de la bibliothèque (app quittée avant l'écriture) : résumés refaits.
   async function recoverSummaries() {
     let files = [];
@@ -5653,6 +5672,8 @@ function initLibrary() {
     L.bgOn = false; // l'analyse se fait à la demande : rien ne repart au lancement
     byId.clear(); L.games.forEach(G => byId.set(G.id, G));
     L.games.sort((a, b) => b.end - a.end);
+    const p = await N.readJSON(PARTFILE, null); PART = {};
+    if (p && typeof p === 'object') Object.keys(p).forEach(k => { const G = byId.get(k), x = p[k]; if (G && x && RP.PRESETS[x.d] && Array.isArray(x.e) && !(G.an && G.an.d === x.d)) PART[k] = x; });
     loaded = true;
   }
   async function getMonth(key) {
@@ -5987,7 +6008,7 @@ function initLibrary() {
   async function storeAnalysis(G, g, evals, depthKey) {
     const q = RP.S && RP.S.gid === G.id && RP.S.q && Object.keys(RP.S.q).length ? RP.S.q : undefined; // v57 : les réponses aux questions du coach suivent l'analyse
     await N.writeJSON('analyses/' + G.id + '.json', q ? { d: depthKey, e: evals, q } : { d: depthKey, e: evals });
-    G.an = engineSummary(G, g, evals, depthKey);
+    G.an = engineSummary(G, g, evals, depthKey); partDrop(G.id);
     if (!G.lt) G.lt = lightSummary(G, g);
     save(); notify();
   }
@@ -6089,7 +6110,7 @@ function initLibrary() {
     let g;
     try { const pgn = await getPgn(G); if (!pgn) { G.bad = 1; return false; } g = RP.parseGame(pgn); }
     catch (e) { G.bad = 1; save(); return false; }
-    const depthKey = RP.PRESETS[L.bgDepth] ? L.bgDepth : 'standard', P = RP.preset(depthKey), evals = [];
+    const depthKey = RP.PRESETS[L.bgDepth] ? L.bgDepth : 'standard', P = RP.preset(depthKey), evals = partOf(G.id, depthKey) || [];
     g.fens.forEach((f, i) => { const t = RP.terminal(f); if (t) evals[i] = t; });
     let nPos = 0;
     for (let i = 0; i < g.fens.length; i++) {
@@ -6097,7 +6118,7 @@ function initLibrary() {
       if (evals[i]) continue;
       const r = await RP.engine.analyse(g.fens[i], { depth: P.depth, time: P.time, multipv: 2, bg: true });
       if (r.cancelled || r.stopped || !r.lines.length) { if (RP.engine.failed) return false; if (!L.bgOn) return false; i--; await sleep(50); continue; }
-      evals[i] = RP.toEval(r); nPos++;
+      evals[i] = RP.toEval(r); nPos++; if (RP.S.gid !== G.id && nEv(evals) < g.fens.length) partPut(G.id, depthKey, evals);
     }
     await storeAnalysis(G, g, evals, depthKey);
     return { n: nPos, d: depthKey };
@@ -6108,9 +6129,9 @@ function initLibrary() {
     if (ply == null && RP.S && RP.S.game && RP.S.gid === G.id) { RP.showView('revue'); return; }
     const pgn = await getPgn(G);
     if (!pgn) { toast('PGN introuvable pour cette partie.'); return; }
-    const a = await N.readJSON('analyses/' + G.id + '.json', null);
+    const a = await N.readJSON('analyses/' + G.id + '.json', null), p = a && a.e ? null : partFor(G.id, RP.set.depth);
     RP.showView('revue');
-    try { RP.openGame(pgn, { gid: G.id, evals: a && a.e ? a.e : undefined, depth: a && a.d ? a.d : undefined, q: a && a.q ? a.q : undefined, ply: ply != null ? ply : undefined, tab: ply != null ? 'moves' : undefined }); }
+    try { RP.openGame(pgn, { gid: G.id, evals: a && a.e ? a.e : p ? p.e : undefined, depth: a && a.d ? a.d : p ? p.d : undefined, q: a && a.q ? a.q : undefined, ply: ply != null ? ply : undefined, tab: ply != null ? 'moves' : undefined }); }
     catch (e) { toast(e.message || String(e)); }
   }
 
@@ -6231,6 +6252,7 @@ function initLibrary() {
       const G = byId.get(gid); if (!G) return;
       getPgn(G).then(pgn => { if (pgn) return storeAnalysis(G, RP.parseGame(pgn), evals, depthKey); }).then(() => renderList(true)).catch(e => console.error(e));
     },
+    reviewPart: partPut, partOf, // v59
     whyDone(gid, q) { // v57 : réponses aux questions du coach, ajoutées au fichier d'analyse (une écriture à la fois)
       const G = byId.get(gid); if (!G) return;
       whyW = whyW.then(async () => { const a = await N.readJSON('analyses/' + G.id + '.json', null); if (a && Array.isArray(a.e)) await N.writeJSON('analyses/' + G.id + '.json', Object.assign(a, { q })); }).catch(e => console.error(e));
@@ -6261,8 +6283,8 @@ function initLibrary() {
   })();
   async function openGameSilently(G) {
     const pgn = await getPgn(G); if (!pgn) return;
-    const a = await N.readJSON('analyses/' + G.id + '.json', null);
-    try { RP.openGame(pgn, { gid: G.id, evals: a && a.e ? a.e : undefined, depth: a && a.d ? a.d : undefined, q: a && a.q ? a.q : undefined }); } catch (e) { /* partie illisible */ }
+    const a = await N.readJSON('analyses/' + G.id + '.json', null), p = a && a.e ? null : partFor(G.id, RP.set.depth);
+    try { RP.openGame(pgn, { gid: G.id, evals: a && a.e ? a.e : p ? p.e : undefined, depth: a && a.d ? a.d : p ? p.d : undefined, q: a && a.q ? a.q : undefined }); } catch (e) { /* partie illisible */ }
   }
 }
 
