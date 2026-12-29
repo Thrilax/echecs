@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icones/icone-192.png">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-rp95B7ZQoHS5Vl6sGgJ5qFZsVzsuhzn0artaGJ7T79A=' 'sha256-s86IkhRXn+svB9FiE5e4o5zzBvhnE/deuNtopu3WMVw=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src 'self' https://api.chess.com https://lichess.org https://explorer.lichess.ovh https://tablebase.lichess.ovh; worker-src 'self'; manifest-src 'self'; media-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-rp95B7ZQoHS5Vl6sGgJ5qFZsVzsuhzn0artaGJ7T79A=' 'sha256-j3qV5kzQoG+Hs+9RTlzyOxKuHCqikeVSAHQq0DzW+cg=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src 'self' https://api.chess.com https://lichess.org https://explorer.lichess.ovh https://tablebase.lichess.ovh; worker-src 'self'; manifest-src 'self'; media-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Revue d'échecs</title>
 <link rel="icon" href="icones/icone-192.png">
 <style>
@@ -469,7 +469,6 @@ body:not(.native) .native-only{display:none}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
 .card-h{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px}
 .card-h h2,.card-h h3{margin:0}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
 .kpi{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
 .kpi i{display:block;font-style:normal;font-size:13px;color:var(--mute)}
 .kpi b{display:block;font:700 28px/1.1 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums;margin-top:2px}
@@ -491,10 +490,6 @@ body:not(.native) .native-only{display:none}
 
 /* ---------- statistiques ---------- */
 :root{--s1:light-dark(#257de0,#338ced);--s2:light-dark(#f47230,#e76624);--s3:light-dark(#00b894,#00a888);--s4:light-dark(#f2a600,#d28e05);--grid:light-dark(#e9e2d8,rgba(255,255,255,.09));--axis:light-dark(#c9bfb3,#4a4036)}
-.stf{margin-bottom:2px}
-.stgridc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-@media(max-width:980px){.stgridc{grid-template-columns:minmax(0,1fr)}}
-.stc .card-h{margin-bottom:4px}
 .stsvg{display:block;overflow:visible}
 .stgrid{stroke:var(--grid);stroke-width:1}
 .stbase{stroke:var(--axis);stroke-width:1}
@@ -502,34 +497,11 @@ body:not(.native) .native-only{display:none}
 .stline{fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .stend{stroke:var(--panel);stroke-width:2}
 .stlab{fill:var(--ink);font-size:12px;font-weight:600}
-.stlab.sm{font-size:12px}
 .stcross{stroke:var(--mute);stroke-width:1}
 .sthit,.stbar{fill:transparent}
-.stleg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--mute);margin-top:6px}
-.stleg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
-.sthb{display:grid;gap:7px;margin:4px 0}
-.sthr{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 3em;gap:10px;align-items:center;font-size:14px}
-.sthl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.stht{height:14px;display:block}
-.stht i{display:block;height:100%;border-radius:0 4px 4px 0;min-width:0}
-.sthr b{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
 .wdl{display:flex;gap:2px;height:8px;margin-top:8px;min-width:80px}
 .wdl i{display:block;height:100%;border-radius:4px}
 .wdl i.w{background:var(--good)}.wdl i.d{background:light-dark(#b9b0a5,#5a5047)}.wdl i.l{background:var(--bad)}
-td .wdl{margin:0}
-.kpi .wdl{display:flex}
-.stfacts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:10px}
-.stfacts div{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
-.stfacts b{display:block;font:700 20px/1.15 "Barlow Condensed",sans-serif}
-.stfacts span{font-size:13px;color:var(--mute)}
-.sttab{width:100%;border-collapse:collapse;font-size:14px}
-.sttab th{text-align:left;font-size:13px;color:var(--mute);font-weight:600;padding:4px 6px;border-bottom:1px solid var(--line)}
-.sttab td{padding:7px 6px;border-bottom:1px solid var(--line)}
-.sttab td.n{text-align:right;font-variant-numeric:tabular-nums}
-.sttab th:nth-child(n+2){text-align:right}.sttab th:nth-child(3){text-align:left}
-.sttab tbody tr{cursor:pointer}.sttab tbody tr:hover{background:var(--panel2)}
-.stins{margin:0;padding:0;list-style:none;display:grid;gap:8px}
-.stins li{display:flex;gap:12px;align-items:center;justify-content:space-between;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-size:16px}
 .sttip{position:fixed;z-index:60;pointer-events:none;background:var(--ink);color:var(--bg);border-radius:9px;padding:7px 10px;font-size:13px;max-width:300px;box-shadow:0 6px 20px rgba(0,0,0,.2)}
 .sttip .tt-d{opacity:.75;font-size:12px;margin-bottom:2px}
 .sttip i{display:inline-block;width:12px;height:2px;margin-right:6px;vertical-align:3px}
@@ -697,9 +669,6 @@ div.f{font-size:14px;font-weight:600;margin-top:14px}
 .ftag.ko{background:transparent;border:1px solid var(--bad);color:var(--bad)}
 .fbtns{margin:10px 0 4px}
 .nw{white-space:nowrap}
-.stmot tbody tr{cursor:default}
-.stmot th:nth-child(n+2){text-align:right}
-.stmot td .btn{min-height:30px;padding:0 10px}
 
 /* Aujourd'hui : programme du jour */
 .td{max-width:900px}
@@ -789,17 +758,6 @@ div.f{font-size:14px;font-weight:600;margin-top:14px}
 /* ---------- ta pendule (statistiques) ---------- */
 .sttabs{margin:0 0 2px;justify-self:start}
 .sttabs button{min-height:34px}
-.pddiag li{justify-content:flex-start;border-left:4px solid var(--line);line-height:1.45}
-.pddiag li.bad{border-left-color:var(--bad)}
-.pddiag li.ok{border-left-color:var(--good)}
-.pddiag li.info{border-left-color:var(--accent)}
-.pdh4{margin:16px 0 8px;font-size:16px}
-.pdtrain{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
-.pdt{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:6px}
-.pdt b{font-size:16px}
-.pdt p{margin:0;font-size:14px;line-height:1.45}
-.pdt p.note{font-size:13px}
-.pdt .btn{align-self:flex-start;margin-top:auto}
 
 /* ---------- pendule dans la revue (bilan) ---------- */
 .ck{margin:4px 0 14px}
@@ -876,11 +834,7 @@ input[type=text],select,textarea{border-radius:5px!important}
 .kpi{border-radius:8px!important}
 .lcard{border-radius:8px!important}
 .dot{border-radius:50%!important}
-.stleg i{border-radius:3px!important}
-.stht i{border-radius:0 3px 3px 0!important}
 .wdl i{border-radius:3px!important}
-.stfacts div{border-radius:8px!important}
-.stins li{border-radius:8px!important}
 .sttip{border-radius:5px!important}
 .pzrate div{border-radius:8px!important}
 .chip{border-radius:5px!important}
@@ -918,7 +872,6 @@ input[type=text],select,textarea{border-radius:5px!important}
 .tdnew{border-radius:50%!important}
 .wkpt{border-radius:8px!important}
 .wkpt-n{border-radius:50%!important}
-.pdt{border-radius:8px!important}
 .cklg i.dot{border-radius:50%!important}
 .cklg i.ring{border-radius:50%!important}
 /* liste des parties : précision venue de chess.com, marquée pour ne pas la prendre pour une analyse de l'app */
@@ -1325,16 +1278,8 @@ details.more>summary.mtx{display:inline-flex;align-items:center;gap:6px;white-sp
 details.more>summary.mtx svg{opacity:.75}
 
 /* v31 (19 déc. 2026) : Statistiques, onglet Tournants */
-.trc+.trc{margin-top:16px}
-.trc .kpis{margin-bottom:6px}
 .trh4{margin:16px 0 8px;font-size:13px;font-weight:600;color:var(--mute)}
-.trl li{font-size:14px}
-.trl .trb{display:inline-flex;gap:6px;flex:none}
 .trbtns{margin-top:12px}
-.sttab.trt th:nth-child(3){text-align:right}
-.sttab.trt td .note{margin-left:4px}
-.sttab td.down{color:var(--bad)}
-.sttab td.up{color:var(--good)}
 .trhead{margin:0 0 12px}
 
 .lcard>.row+.row{margin-top:14px}
@@ -1349,10 +1294,6 @@ details.more>summary.mtx svg{opacity:.75}
 .kmnav{flex-wrap:wrap;row-gap:6px}
 .kmnav>span:first-child{flex:1 1 72px;min-width:72px;margin-right:0}
 .kmnav .kmbtns{display:flex;gap:6px;flex:none;margin:0 0 0 auto}
-.sttab.trt.trd th:nth-child(n){text-align:left}
-.sttab.trd td:last-child{text-align:right;width:1%;padding-top:4px;padding-bottom:4px}
-.sttab.trd .trp b{font-weight:600}
-.sttab.trd .trp i{font-style:normal;color:var(--mute);margin-left:8px;font-size:13px}
 
 /* v35 (19 déc. 2026) : trois tailles de contrôles (petit 30, normal 34, grand 38), onglets 40, boutons sous l'échiquier 40 */
 .btn{min-height:34px;padding:0 14px;font-size:14px}
@@ -1367,7 +1308,7 @@ input[type=text],input[type=search],select{min-height:34px;padding:0 10px;font-s
 .coach .btn.sm,:is(#coach,#jCoach) .coach .btn.sm{min-height:40px;font-size:15px;padding:0 16px}
 .btn.ib,.coach .btn.sm.ib{width:40px;min-height:40px;padding:0}
 /* cartes dans les cartes : fond creusé, pas de second cadre */
-.kpi,.pdt{border:0;background:light-dark(rgba(35,33,31,.045),rgba(255,255,255,.05))}
+.kpi{border:0;background:light-dark(rgba(35,33,31,.045),rgba(255,255,255,.05))}
 /* étiquettes de section : petites capitales grises */
 .trh4,.km h3{margin:16px 0 8px;font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--mute)}
 /* coach : l'idée et le problème se repèrent d'un coup d'oeil */
@@ -1672,6 +1613,111 @@ details.more.gauche .menu{right:auto;left:0}
 }
 .evalbar span.pt{font-size:9px}
 
+/* v62 (29 déc. 2026) : Statistiques. Une ligne par sujet (une phrase, un petit graphique, un bouton), qui s'ouvre en grand d'un clic.
+   Les colonnes sont les mêmes sur toutes les lignes (subgrid). Laiton pour toi, gris pour eux ; vert et rouge pour gagné et perdu. */
+:root{--toi:light-dark(#a06300,#e2b45e);--toi2:light-dark(#c2965a,#a87f36);--eux:light-dark(#918f8c,#8f8982)}
+#v-stats .vwrap{gap:14px;container:st/inline-size}
+#v-stats .nb{white-space:nowrap}
+.phead{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px}
+.phead .seg{margin:0}
+.phead .note{margin:0 0 0 auto;text-align:right;font-size:13px;line-height:17px;font-variant-numeric:tabular-nums}
+.phead .note span{display:block}
+.piste{display:grid;grid-template-columns:minmax(0,356px) minmax(0,1fr) auto 34px;gap:10px 26px}
+.prow{grid-column:1/-1;display:grid;grid-template-columns:subgrid;align-items:center;min-height:var(--ph,128px);padding:12px 20px;border:1px solid var(--line2);border-radius:10px;background:var(--panel)}
+.prow.nu{min-height:86px}
+.prow.clic{cursor:pointer}
+.prow.clic:not(.ouv):hover{border-color:color-mix(in srgb,var(--laiton) 60%,var(--line2))}
+.prow:has(.pq:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
+.pt h3{margin:0;font-size:19px;line-height:1.35;font-weight:600;text-wrap:pretty}
+.pt p{margin:4px 0 0;font-size:14px;line-height:1.4;color:var(--mute);text-wrap:pretty}
+.pq{display:inline;margin:0;padding:0;border:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.pq:focus-visible{outline:none}
+.pgr{min-width:0}
+.pac{justify-self:end}
+.pac .btn{white-space:nowrap}
+.pchev{justify-self:end;display:grid;place-items:center;color:var(--mute)}
+.prow.clic:hover .pchev{color:var(--ink)}
+/* la ligne ouverte : la phrase sur toute la largeur, puis ses chiffres et ses graphiques */
+.prow.ouv{grid-template-columns:minmax(0,1fr) auto 14px;column-gap:24px;align-items:start;padding:18px 20px 22px;box-shadow:inset 0 3px 0 var(--laiton)}
+.ouv .pchev{align-self:center}.ouv .pchev svg{transform:rotate(180deg)}
+.pdet{grid-column:1/-1;min-width:0;margin-top:20px;cursor:auto}
+@media(prefers-reduced-motion:no-preference){.pdet{animation:pdet .18s ease-out}@keyframes pdet{from{opacity:0}}}
+.pdet .cbtns{margin-top:14px}
+.pdet .note{margin:8px 0 0;font-size:14px}
+.pfacts{display:flex;flex-wrap:wrap;gap:14px 36px;margin:0 0 22px}
+.pfacts div{display:flex;flex-direction:column-reverse;justify-content:flex-end}
+.pfacts dt{font-size:13px;line-height:17px;color:var(--mute)}
+.pfacts dd{margin:0 0 3px;font:700 26px/1 "Barlow Condensed",Inter,sans-serif;font-variant-numeric:tabular-nums}
+.pduo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 34px}
+.pduo.large{grid-template-columns:minmax(0,1.94fr) minmax(0,1fr)}
+.pduo>div{min-width:0}
+.psep{height:22px}
+.pcap{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 16px;margin:0 0 5px;font-size:13px;line-height:17px;color:var(--mute)}
+.pdet .pcap{margin-bottom:10px}
+.pleg{display:inline-flex;flex-wrap:wrap;gap:2px 14px}
+.pleg i{display:inline-block;width:11px;height:11px;margin-right:6px;border-radius:3px;vertical-align:-1px;background:light-dark(rgba(35,33,31,.2),rgba(255,255,255,.2))}
+/* graphiques */
+#v-stats .stsvg text{font:500 12px Inter,-apple-system,sans-serif;fill:var(--mute)}
+#v-stats .stsvg .v{font-weight:600;fill:var(--ink)}
+#v-stats .stline{stroke-width:2.5}#v-stats .stline.fin{stroke-width:1.5}
+#v-stats .stgrid{stroke:light-dark(rgba(35,33,31,.12),rgba(255,255,255,.1))}
+.stbar:hover{fill:color-mix(in srgb,var(--ink) 6%,transparent)}
+.phb{display:grid;grid-template-columns:fit-content(230px) minmax(48px,1fr) auto;gap:9px 14px;font-size:14px;line-height:18px}
+.phb>div{grid-column:1/-1;display:grid;grid-template-columns:subgrid;align-items:center}
+.phb .l{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.phb .b{height:12px;border-radius:0 4px 4px 0;background:light-dark(rgba(35,33,31,.07),rgba(255,255,255,.07))}
+.phb .b i{display:block;height:100%;border-radius:0 4px 4px 0;background:var(--toi)}
+.phb b{font:600 18px/18px "Barlow Condensed",Inter,sans-serif;text-align:right;font-variant-numeric:tabular-nums}
+.z{position:relative;display:block;height:14px;min-width:120px}
+.z::before{content:"";position:absolute;left:calc(50% - 1px);top:-4px;bottom:-4px;width:2px;background:light-dark(rgba(35,33,31,.22),rgba(255,255,255,.2))}
+.z i{position:absolute;top:0;bottom:0}
+.z .p{left:calc(50% + 1px);border-radius:0 4px 4px 0;background:var(--good)}.z .m{right:calc(50% + 1px);border-radius:4px 0 0 4px;background:var(--bad)}
+.pstrip{display:flex;flex-wrap:wrap;gap:5px}
+.pstrip i{width:24px;height:24px;border-radius:5px;background:light-dark(rgba(35,33,31,.14),rgba(255,255,255,.13))}
+.pstrip .p{background:var(--bad)}.pstrip .g{background:var(--good)}
+/* tableaux : lire une ligne d'un coup, sans cadre */
+.ptab{width:100%;border-collapse:collapse;font-size:14px;line-height:20px}
+.ptab th{padding:0 14px 7px 0;font-size:13px;font-weight:500;text-align:left;vertical-align:bottom;color:var(--mute)}
+.ptab td{padding:7px 14px 7px 0;border-top:1px solid var(--line)}
+.ptab th:last-child,.ptab td:last-child{padding-right:0}
+.ptab .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ptab td i{margin-left:8px;font-style:normal;font-size:13px;color:var(--mute);white-space:nowrap}
+.ptab td .z i{margin:0}
+.ptab .up{color:var(--good)}.ptab .down{color:var(--bad)}
+.ptab .btn{margin:-3px 0;min-height:28px}
+.ptab .wdl{min-width:90px;margin:0}.ptab .wdl i{margin:0}
+.pgr .pcap{margin-bottom:3px}
+.pch .phb{gap:4px 14px}
+.pch .ptab th,.pch .ptab td{padding-right:10px}.pch .ptab td{padding-top:6px;padding-bottom:6px;white-space:nowrap}.pch .ptab td:first-child{max-width:0;width:40%;overflow:hidden;text-overflow:ellipsis}.pch .ptab .n{padding-right:0}
+.pcent td:nth-child(2){width:38%}
+.plien{margin:0;padding:0;border:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.plien:hover{text-decoration:underline}
+.pbrd{display:flex;align-items:center;gap:18px}
+.pbrd .note{margin:0;font-size:14px;line-height:1.45}
+.pmini{position:relative;flex:none}
+.pmini .cg-wrap,.pmini cg-container{cursor:inherit}
+.ppieges{display:grid;grid-template-columns:repeat(auto-fill,minmax(420px,1fr));gap:22px 34px}
+.pf{margin:0;font-size:15px}
+.ppieges .note{margin-top:3px}.ppieges .cbtns{margin-top:10px}
+@supports not (grid-template-columns:subgrid){.piste{display:block}.prow{grid-template-columns:minmax(0,336px) minmax(0,1fr) auto 14px;gap:26px;margin-bottom:10px}.phb>div{grid-template-columns:minmax(0,11em) minmax(40px,1fr) minmax(2.2em,auto);gap:14px}}
+@container st (max-width:980px){.piste{grid-template-columns:minmax(0,300px) minmax(0,1fr) auto 30px;column-gap:18px}.phead .note{margin-left:0;text-align:left}.phead .note span{display:inline}.phead .note span+span::before{content:", "}}
+@container st (max-width:760px){
+  .piste{--et:1;display:block}
+  .prow,.prow.ouv{grid-template-columns:minmax(0,1fr) 14px;gap:12px 14px;min-height:0;margin-bottom:10px;padding:14px}
+  .prow>.pt{grid-area:1/1}.prow>.pchev{grid-area:1/2;align-self:start;margin-top:7px}.prow>.pgr,.prow>.pac{grid-column:1/-1}
+  .pac{justify-self:start}.pgr:empty,.pac:empty,.prow>span:empty{display:none}
+  .pt h3{font-size:18px}
+  .pdet{margin-top:6px}
+  .pduo,.pduo.large{grid-template-columns:minmax(0,1fr)}
+  .pfacts{gap:14px 26px}
+  .phb{grid-template-columns:fit-content(56%) minmax(40px,1fr) auto}
+  .ppieges{grid-template-columns:minmax(0,1fr)}.ppieges .pbrd{align-items:flex-start}
+  .ptab th,.ptab td{padding-right:10px}
+  .ptab td i{display:block;margin:0}
+  .ptab .wcol{display:none}
+  .pcent td:nth-child(2){width:24%}.pcent .z{min-width:64px}
+}
+
 @media(prefers-reduced-motion:reduce){.evalbar .fill,.prog i{transition:none}}
 
 /* ---------- version téléphone ---------- */
@@ -1753,7 +1799,7 @@ body.saisie #mTab,body.saisie .nav{display:none!important}
   #v-aujourdhui .tdtitle h2{font-size:34px}
   .tdgrid{padding:16px 12px 24px!important}#v-aujourdhui .vwrap{padding:0!important}
   .tdtabs.tabs{gap:0}.tdtabs.tabs button{flex:0 0 auto!important;padding:0 8px!important;font-size:14px}
-  .sttab{table-layout:auto;font-size:14px}.sttab th,.sttab td{padding-left:3px!important;padding-right:3px!important;overflow-wrap:anywhere}.sttab th{font-size:12px;letter-spacing:0}
+  .phead .seg button{min-height:36px}.ptab .btn{min-height:34px}
   /* feuilles : depuis le bas */
   .sheet{padding:0!important;align-items:end!important;place-items:end stretch!important}
   .sheetbox{width:100%!important;max-width:none!important;max-height:88svh!important;border-radius:14px 14px 0 0!important;margin:0!important}
@@ -2455,7 +2501,7 @@ function initCore() {
      d'un joueur du même classement. Réglée sur 1 123 parties chess.com de 100 à 2 300 Elo (75 983 coups, Stockfish 19).
      1. accCC : précision façon chess.com. Pertes sur une courbe de gain deux fois plus plate que celle de Lichess, une grosse gaffe ne
         comptant pas sans limite. Contre 730 précisions publiées par chess.com : 2,8 points d'écart moyen (7,7 avec la formule de Lichess,
-        affichée jusqu'à la v51 : elle reste pour les phases).
+        affichée jusqu'à la v51 : elle reste pour les pastilles des phases du bilan ; v62 : les Statistiques passent à celle-ci).
         Partie déjà revue sur chess.com : ctx.cc donne leur précision, prise telle quelle. shownAcc : celle des deux qui s'affiche.
      2. perfElo : le classement, plus l'écart entre cette précision et celle des joueurs du même classement (usualCC), converti en Elo.
         v56 : réglée sur 16 notes relevées dans des bilans chess.com (8 parties rapides, 888 à 939 Elo) : 25 points d'écart
@@ -2463,10 +2509,10 @@ function initCore() {
         précision vaut 44 Elo, la note reste à 750 points au plus du classement (vu aussi à 1200, 1352, 1900 et 3000 Elo), et la
         précision gagnée dans une position déjà perdue compte peu (lostShare). Sous 10 coups, aucune note connue : écart réduit.
         Sur les 1 123 parties, la moyenne des notes tombe sur le classement à 70 points près selon le niveau et la cadence. */
-  function accCC(ctx, color) {
+  function accCC(ctx, color, de) { // de : une partie des coups seulement (une phase)
     var u = 0, n = 0, i, w = function (v) { var c = isMate(v) ? (v > 0 ? 3000 : -3000) : Math.max(-3000, Math.min(3000, v)); return 100 / (1 + Math.exp(-0.5 * K * c)); };
     for (i = 0; i < ctx.moves.length; i++) {
-      var m = ctx.moves[i], e0 = ctx.evals[i], e1 = ctx.evals[i + 1]; if (m.color !== color) continue; if (!e0 || !e1) return null;
+      var m = ctx.moves[i], e0 = ctx.evals[i], e1 = ctx.evals[i + 1]; if (m.color !== color || de && !de(i)) continue; if (!e0 || !e1) return null;
       u += e0.best === m.lan ? 1 : Math.exp(-0.06 * Math.max(0, w(e0.v) - w(-e1.v))); n++;
     }
     return n ? { acc: Math.min(100, Math.max(0, 125.1 * (u / n) * (u / n) - 24.4)), n: n } : null;
@@ -6174,15 +6220,16 @@ function initLibrary() {
     }
     return 'jeu';
   }
+  // précision de chaque phase, avec la formule de la précision de partie (v62)
+  function phasesOf(ctx, color, phaseOf) { return [0, 1, 2].map(k => { const x = RC.accCC(ctx, color, i => phaseOf[i] === k); return { acc: x ? round1(x.acc) : null, n: x ? x.n : 0 }; }); }
   function engineSummary(G, g, evals, depthKey) {
     const ctx = { moves: g.moves, evals, book: RP.book(), eloW: eloOf(g, 'w'), eloB: eloOf(g, 'b'), cc: { w: G.me === 'w' ? G.acc : G.accO, b: G.me === 'b' ? G.acc : G.accO }, standardStart: g.standardStart, startWhite: g.startWhite };
     const cls = RC.classify(ctx), accs = RC.accuracies(ctx), sum = RC.summarize(ctx, cls, accs);
-    const me = G.me, opp = me === 'w' ? 'b' : 'w', ph = [[], [], []], phO = [[], [], []], err = [];
+    const me = G.me, opp = me === 'w' ? 'b' : 'w', err = [];
     const timed = G.cls !== 'daily' && g.base > 0, low = c => timed && c != null && c < Math.max(10, g.base * 0.1);
     let nl = 0;
     g.moves.forEach((m, i) => {
-      if (m.color !== me) { if (accs.perMove[i] != null) phO[sum.phaseOf[i]].push(accs.perMove[i]); return; }
-      if (accs.perMove[i] != null) ph[sum.phaseOf[i]].push(accs.perMove[i]);
+      if (m.color !== me) return;
       const z = low(g.clocks[i + 1]); if (z) nl++;
       const r = cls[i];
       if (r && BAD.has(r.cls)) {
@@ -6190,19 +6237,18 @@ function initLibrary() {
         err.push(Object.assign({ i, c: r.cls, l: Math.round(r.loss * 1000) / 1000, t: errType(g, evals, r, i), p: sum.phaseOf[i], k: timed ? g.clocks[i + 1] : null, z: z ? 1 : 0, s: timed ? spentAt(g, i) : null, b: r.bestUci || (e0 && e0.best) || null, pv: e0 && e0.pv ? e0.pv.slice(0, 8) : null, vb: r.vBest, va: r.vAfter }, motifsOf(m, e0, evals[i + 1])));
       }
     });
-    // précision d'une phase : même esprit que la précision de partie (moyenne et moyenne harmonique, qui pèse les gaffes)
-    const avg = a => a.length ? round1((a.reduce((x, y) => x + y, 0) / a.length + a.length / a.reduce((x, y) => x + 1 / Math.max(1, y), 0)) / 2) : null;
+    const ph = phasesOf(ctx, me, sum.phaseOf), phO = phasesOf(ctx, opp, sum.phaseOf);
     const allT = g.moves.map((m, i) => m.color === me && timed ? spentAt(g, i) : null);
-    return { d: depthKey, acc: round1(sum.acc[me]), accO: round1(sum.acc[opp]), lo: RC.lostShare(ctx, me), av: 3, ph: ph.map(avg), phO: phO.map(avg), phn: ph.map(a => a.length), nl: timed ? nl : null, cnt: sum.counts[me], cntO: sum.counts[opp],
+    return { d: depthKey, acc: round1(sum.acc[me]), accO: round1(sum.acc[opp]), lo: RC.lostShare(ctx, me), av: 4, ph: ph.map(x => x.acc), phO: phO.map(x => x.acc), phn: ph.map(x => x.n), nl: timed ? nl : null, cnt: sum.counts[me], cntO: sum.counts[opp],
       op: sum.opening, err, fin: finOf(g, evals, me), ...turnOf(g, evals, me), n: g.moves.filter(m => m.color === me).length, ts: allT.filter(x => x != null).length ? round1(allT.filter(x => x != null).reduce((a, b) => a + b, 0) / allT.filter(x => x != null).length) : null, at: Date.now() };
   }
   // Elo estimé d'une partie, le même que dans son bilan. v56 : il faut l'analyse (part des coups joués en position perdue)
-  const toScale = G => !!G.an && (G.an.av === undefined || G.an.av === 2);
+  const toScale = G => !!G.an && (G.an.av === undefined || G.an.av === 2 || G.an.av === 3);
   function perfOf(G) {
-    const A = G.an, acc = A && A.av === 3 ? (G.acc > 0 ? G.acc : A.acc) : null;
+    const A = G.an, acc = A && A.av >= 3 ? (G.acc > 0 ? G.acc : A.acc) : null;
     return acc != null && A.n && G.r ? RC.perfFrom(G.r, acc, A.n, A.lo) : null;
   }
-  // Analyses faites avant la v56 : précisions à l'échelle de chess.com (v52) et part des coups joués en position perdue (v56), une fois,
+  // Analyses faites avant la v62 : précisions à l'échelle de chess.com (v52), part des coups joués en position perdue (v56), phases (v62), une fois,
   // en arrière-plan (les plus récentes d'abord).
   let accRun = null;
   function backfillAcc() {
@@ -6214,8 +6260,10 @@ function initLibrary() {
         try {
           const a = await N.readJSON('analyses/' + G.id + '.json', null), pgn = await getPgn(G), g = a && a.e && pgn ? RP.parseGame(pgn) : null;
           const cc = { w: G.me === 'w' ? G.acc : G.accO, b: G.me === 'b' ? G.acc : G.accO }, x = g && ['w', 'b'].map(c => RC.shownAcc({ moves: g.moves, evals: a.e, cc }, c));
-          if (x && x[0] && x[1]) { G.an.acc = x[G.me === 'w' ? 0 : 1].acc; G.an.accO = x[G.me === 'w' ? 1 : 0].acc; G.an.lo = RC.lostShare({ moves: g.moves, evals: a.e }, G.me); ok = 3; }
+          if (x && x[0] && x[1]) { G.an.acc = x[G.me === 'w' ? 0 : 1].acc; G.an.accO = x[G.me === 'w' ? 1 : 0].acc; G.an.lo = RC.lostShare({ moves: g.moves, evals: a.e }, G.me); ok = 4; }
+          if (ok) { const lb = G.lt && G.lt.lb != null ? G.lt.lb : -1, po = g.moves.map((m, i) => phaseOfMove(m, i, i <= lb)), cx = { moves: g.moves, evals: a.e }, p = phasesOf(cx, G.me, po); G.an.ph = p.map(x => x.acc); G.an.phn = p.map(x => x.n); G.an.phO = phasesOf(cx, G.me === 'w' ? 'b' : 'w', po).map(x => x.acc); }
         } catch (e) { /* analyse illisible : la valeur d'avant reste */ }
+        if (!ok && G.an.av === 3) { ok = 4; G.an.ph = G.an.phO = [null, null, null]; } // fichier illisible : la précision reste, les phases sont inconnues
         G.an.av = ok; delete G.an.perf;
         if (++n % 25 === 0) renderList(true);
         await sleep(n % 4 ? 0 : 10);
@@ -6651,10 +6699,13 @@ function initLibrary() {
   }
 }
 
-/* Statistiques sur toutes les parties de la bibliothèque. */
+/* Statistiques sur toutes les parties de la bibliothèque (v62, 29 déc. 2026 : piste 2, choisie sur maquette).
+   Trois pages bâties pareil (Vue d'ensemble, Ta pendule, Tournants) : une ligne par sujet, avec une phrase, un petit graphique
+   et un bouton s'il y a quelque chose à travailler. Un clic ouvre la ligne en grand, avec tous ses chiffres.
+   Une ligne : { k, dit, note, cap, leg, mini(w, h), grand(w), act: { t, d } }. pendule.js et tournants.js donnent les leurs ;
+   ici, la vue d'ensemble, les graphiques et le dessin des lignes. */
 function initStats() {
   'use strict';
-  const gnp = (w, d, l) => w + (w > 1 ? ' gains, ' : ' gain, ') + d + (d > 1 ? ' nulles, ' : ' nulle, ') + l + (l > 1 ? ' pertes' : ' perte');
   const RP = window.RP, RC = window.ReviewCore;
   const $ = (s, r) => (r || document).querySelector(s);
   const esc = RP.esc;
@@ -6662,7 +6713,7 @@ function initStats() {
   const CLS = ['rapid', 'blitz', 'bullet', 'daily'];
   const CLS_FR = { rapid: 'Rapide', blitz: 'Blitz', bullet: 'Bullet', daily: 'Différé', all: 'Toutes' };
   const SER = { rapid: 'var(--s1)', blitz: 'var(--s2)', bullet: 'var(--s3)', daily: 'var(--s4)' };
-  const PH = ['Ouverture', 'Milieu de partie', 'Finale'];
+  const PH = ['Ouverture', 'Milieu', 'Finale'];
   // motifs tactiques (codes de ReviewCore.tactic) : libellé et thème des puzzles Lichess pour s'entraîner
   const MOT = [['prise', 'Pièce en prise', 'hangingPiece'], ['fourchette', 'Fourchette, attaque double', 'fork'], ['clouage', 'Clouage', 'pin'], ['enfilade', 'Enfilade', 'skewer'],
     ['decouverte', 'Attaque à la découverte', 'discoveredAttack'], ['piegee', 'Pièce piégée', 'trappedPiece'], ['defenseur', 'Défenseur éliminé ou détourné', 'capturingDefender'],
@@ -6674,34 +6725,50 @@ function initStats() {
     if (motifProg || !RP.lib || !RP.lib.backfillMotifs || !RP.lib.motifsPending()) return;
     motifProg = { n: 0, of: RP.lib.motifsPending() };
     let last = 0;
-    RP.lib.backfillMotifs((n, of) => { // progression : seule la carte des motifs change, pas toute la page
+    RP.lib.backfillMotifs((n, of) => { // progression : seule la zone des motifs change, pas toute la page
       motifProg = { n, of };
       const box = $('#stMotif');
-      if (box && Date.now() - last > 400) { last = Date.now(); box.innerHTML = '<p class="note">Lecture des motifs de tes erreurs : ' + n + (n > 1 ? ' parties' : ' partie') + ' sur ' + of + '...</p>'; }
+      if (box && Date.now() - last > 400) { last = Date.now(); box.innerHTML = motifWait(); }
     })
       .finally(() => { motifProg = null; if (RP.view === 'stats') render(); });
   }
+  const motifWait = () => '<p class="note">Lecture des motifs de tes erreurs : ' + pl(motifProg.n, 'partie') + ' sur ' + motifProg.of + '...</p>';
   const TYPES = ['piece', 'tactique', 'mat-manque', 'mat-subi', 'occasion', 'jeu'];
-  const TYPE_TXT = { piece: 'Matériel laissé en prise', tactique: 'Coup gagnant manqué', 'mat-manque': 'Mat manqué', 'mat-subi': 'Mat concédé', occasion: 'Erreur adverse non punie', jeu: 'Mauvais plan, coup imprécis' };
+  const TYPE_TXT = { piece: 'Matériel laissé en prise', tactique: 'Coup gagnant manqué', 'mat-manque': 'Mat manqué', 'mat-subi': 'Mat concédé', occasion: 'Erreur adverse non punie', jeu: 'Coup imprécis' };
+  const TYPE_DIT = { piece: 'du matériel laissé en prise', tactique: 'un coup gagnant manqué', 'mat-manque': 'un mat manqué', 'mat-subi': 'un mat concédé', occasion: 'une erreur adverse non punie' };
   const TABS = ['vue', 'pendule', 'tour'];
-  const F = { cls: null, per: 'all', tab: TABS.includes(RP.store.get('st.tab', 'vue')) ? RP.store.get('st.tab', 'vue') : 'vue' };
-  let dirty = true, charts = new Map(), chartSeq = 0;
+  // ouv : la ligne ouverte de chaque page (une à la fois), gardée tant que l'app est ouverte
+  const F = { cls: null, per: 'all', tab: TABS.includes(RP.store.get('st.tab', 'vue')) ? RP.store.get('st.tab', 'vue') : 'vue', ouv: {} };
 
-  const fmt1 = x => x == null || isNaN(x) ? '-' : RP.fmtNum(x, 1);
-  const pct = x => x == null || isNaN(x) ? '-' : Math.round(x * 100) + ' %';
-  const sum = a => a.reduce((x, y) => x + y, 0);
-  const mean = a => a.length ? sum(a) / a.length : null;
+  /* ---------- petits outils ---------- */
+  const n1 = x => x == null || isNaN(x) ? '-' : RP.fmtNum(x, 1);
   const nfmt = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+  const pct = (a, b) => b ? Math.round(100 * a / b) + ' %' : '-';
+  const pl = (n, a, b) => nfmt(n) + ' ' + (n > 1 ? b || a + 's' : a);
+  const sg = n => (n > 0 ? '+' : '') + n;
+  const dot = t => /\.$/.test(t) ? t : t + '.'; // « depuis le 3 sept. » a déjà son point
+  const sum = a => a.reduce((x, y) => x + y, 0), mean = a => a.length ? sum(a) / a.length : null;
+  // au passage à la ligne, un nombre garde son unité (« 1 204 », « 52 % », « 6 min 47 ») et un mot garde ses deux-points
+  const nb = t => esc(t).replace(/(\d) (?=\d{3}(?!\d)|(?:%|min|s)(?![\wà-ÿ]))/g, '$1\u0001').replace(/\u0001min (?=\d\d)/g, '\u0001min\u0001').replace(/ (?=[:;!?»])/g, '\u0001').replace(/« /g, '«\u0001')
+    .replace(/[^ ]*\u0001[^ ]*/g, m => '<span class="nb">' + m.replace(/\u0001/g, ' ') + '</span>');
   const MOIS = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
-  const dateShort = t => { const d = new Date(t * 1000); return RC.premier(d.getDate() + ' ' + MOIS[d.getMonth()]) + ' ' + String(d.getFullYear()).slice(2); };
-  const monthShort = t => { const d = new Date(t * 1000); return MOIS[d.getMonth()] + ' ' + String(d.getFullYear()).slice(2); };
+  const jour = t => { const d = new Date(t * 1000); return RC.premier(d.getDate() + ' ' + MOIS[d.getMonth()]); };
+  const dateShort = t => jour(t) + ' ' + String(new Date(t * 1000).getFullYear()).slice(2);
   const family = op => op ? op[1].split(':')[0].trim() : null;
+  // « la défense française », « l'ouverture du fou », « le gambit dame » ; un nom sans genre connu garde ses guillemets
+  const LE = { défense: 'la ', partie: 'la ', formation: 'la ', gambit: 'le ', 'contre-gambit': 'le ', système: 'le ', ouverture: 'l\'', attaque: 'l\'', ancienne: 'l\'', 'orang-outan': 'l\'' };
+  const nomOuv = fam => { const f = RC.frOpening(fam), a = LE[f.split(' ')[0].toLowerCase()]; return a ? a + f.charAt(0).toLowerCase() + f.slice(1) : '« ' + f + ' »'; };
+  const COUL = { w: 'Blancs', b: 'Noirs' };
+  // l'écart entre deux parts, en écarts-types : sous 1,8, c'est peut-être le hasard
+  const net = (a, na, b, nbb) => { const p = (a * na + b * nbb) / (na + nbb), s = Math.sqrt(p * (1 - p) * (1 / na + 1 / nbb)); return s > 0 ? (a - b) / s : 0; };
+  // fourchette d'une part (Wilson) : 3 gains sur 3 ne valent pas 60 sur 70
+  const wil = (s, n) => { const p = s / n, q = 1 / n, m = (p + q / 2) / (1 + q), e = Math.sqrt(p * (1 - p) / n + q / (4 * n)) / (1 + q); return [m - e, m + e]; };
 
   view.innerHTML = '<div class="vwrap" id="stWrap"></div><div class="sttip" id="stTip" role="tooltip" hidden></div>';
-  RP.libListeners = (RP.libListeners || []).concat(() => { dirty = true; if (RP.view === 'stats') render(); });
+  RP.libListeners = (RP.libListeners || []).concat(() => { if (RP.view === 'stats') render(); });
   RP.onShow = RP.onShow || {};
   RP.onShow.stats = () => { fillMotifs(); render(); };
-  let rt = null; window.addEventListener('resize', () => { if (RP.view !== 'stats') return; clearTimeout(rt); rt = setTimeout(render, 150); });
+  let rt = null; window.addEventListener('resize', () => { if (RP.view !== 'stats') return; clearTimeout(rt); rt = setTimeout(dessiner, 150); });
 
   /* ---------- données ---------- */
   function scope(cls) { // cls : une autre cadence, même période (comparaison)
@@ -6714,251 +6781,280 @@ function initStats() {
     const list = all.filter(G => (c === 'all' || G.cls === c) && G.end >= t0).sort((a, b) => a.end - b.end);
     return { all, counts, list };
   }
+  const pts = G => G.res === 'win' ? 1 : G.res === 'draw' ? .5 : 0;
   function compute(list) {
-    const D = { n: list.length, w: 0, d: 0, l: 0, an: list.filter(G => G.an), timeouts: 0 };
-    list.forEach(G => { D[G.res === 'win' ? 'w' : G.res === 'draw' ? 'd' : 'l']++; if (G.res === 'loss' && G.how === 'timeout') D.timeouts++; });
+    const D = { n: list.length, w: 0, d: 0, l: 0, an: list.filter(G => G.an) };
+    list.forEach(G => { D[G.res === 'win' ? 'w' : G.res === 'draw' ? 'd' : 'l']++; });
+    D.col = ['w', 'b'].map(c => { const g = list.filter(G => G.me === c); return { c, n: g.length, s: sum(g.map(pts)) }; });
     // classement par cadence
     D.rating = {};
     list.forEach(G => { if (G.r) (D.rating[G.cls] = D.rating[G.cls] || []).push([G.end, G.r]); });
     // précision
-    D.acc = D.an.filter(G => G.an.acc != null).map(G => [G.end, G.an.acc, G]);
+    D.acc = D.an.filter(G => G.an.acc != null).map(G => [G.end, G.an.acc]);
     D.accMean = mean(D.acc.map(x => x[1]));
     D.accOpp = mean(D.an.filter(G => G.an.accO != null).map(G => G.an.accO));
-    // phases (moyenne des précisions par phase, pondérée par le nombre de coups)
+    // phases (moyenne des précisions par phase, pondérée par le nombre de coups ; av 4 : à l'échelle de la précision de partie)
     D.ph = [0, 1, 2].map(k => {
       let s = 0, n = 0, so = 0, no = 0;
-      D.an.forEach(G => { const a = G.an; if (a.ph && a.ph[k] != null) { const w = (a.phn && a.phn[k]) || 1; s += a.ph[k] * w; n += w; } if (a.phO && a.phO[k] != null) { so += a.phO[k] * ((a.phn && a.phn[k]) || 1); no += (a.phn && a.phn[k]) || 1; } });
-      return { me: n ? s / n : null, opp: no ? so / no : null, moves: n };
+      D.an.forEach(G => { const a = G.an; if (!(a.av >= 4)) return; if (a.ph && a.ph[k] != null) { const w = (a.phn && a.phn[k]) || 1; s += a.ph[k] * w; n += w; } if (a.phO && a.phO[k] != null) { so += a.phO[k] * ((a.phn && a.phn[k]) || 1); no += (a.phn && a.phn[k]) || 1; } });
+      return { k, me: n ? s / n : null, opp: no ? so / no : null, moves: n };
     });
+    D.phOk = D.an.filter(G => G.an.av >= 4).length >= D.an.length * .9; // sinon la reprise des anciennes analyses est en cours (library.js)
     // erreurs
-    D.errs = []; D.an.forEach(G => (G.an.err || []).forEach(e => D.errs.push(Object.assign({ G }, e))));
+    D.errs = []; D.an.forEach(G => (G.an.err || []).forEach(e => D.errs.push(e)));
     D.byType = {}; TYPES.forEach(t => { D.byType[t] = 0; });
     D.errs.forEach(e => { D.byType[e.t] = (D.byType[e.t] || 0) + 1; });
-    D.blunders = sum(D.an.map(G => (G.an.cnt && G.an.cnt.blunder) || 0));
-    D.mistakes = sum(D.an.map(G => (G.an.cnt && G.an.cnt.mistake) || 0));
-    D.misses = sum(D.an.map(G => (G.an.cnt && G.an.cnt.miss) || 0));
+    const cnt = k => sum(D.an.map(G => (G.an.cnt && G.an.cnt[k]) || 0));
+    D.blunders = cnt('blunder'); D.mistakes = cnt('mistake'); D.misses = cnt('miss');
     D.errPhase = [0, 1, 2].map(k => D.errs.filter(e => e.p === k).length);
     D.mot = {}; MOT.forEach(x => { D.mot[x[0]] = { sub: 0, miss: 0 }; });
     D.errs.forEach(e => { if (e.mo && D.mot[e.mo]) D.mot[e.mo].sub++; if (e.mb && D.mot[e.mb]) D.mot[e.mb].miss++; });
-    // temps (parties à la pendule)
-    const timed = list.filter(G => G.lt && G.lt.t);
-    D.timed = timed.length;
-    D.tPhase = [0, 1, 2].map(k => { let s = 0, n = 0; timed.forEach(G => { const v = G.lt.t[k], c = G.lt.tn[k]; if (v != null && c) { s += v * c; n += c; } }); return n ? s / n : null; });
-    D.tBase = mean(timed.map(G => G.lt.base).filter(Boolean));
-    D.trouble = timed.filter(G => G.lt.tr).length;
-    const anT = D.an.filter(G => G.an.nl != null);
-    const movesLow = sum(anT.map(G => G.an.nl)), movesAll = sum(anT.map(G => G.an.n || 0));
-    const errLow = D.errs.filter(e => e.z && e.G.an.nl != null).length, errAll = D.errs.filter(e => e.G.an.nl != null).length;
-    D.lowRate = movesLow ? errLow / movesLow * 100 : null;
-    D.normRate = movesAll - movesLow > 0 ? (errAll - errLow) / (movesAll - movesLow) * 100 : null;
-    D.movesLow = movesLow;
-    const sp = D.errs.filter(e => e.s != null && (e.c === 'blunder' || e.c === 'mistake')).map(e => e.s);
-    D.spentErr = mean(sp); D.spentAll = mean(D.an.filter(G => G.an.ts != null).map(G => G.an.ts)); D.spentN = sp.length;
     // ouvertures
     D.open = { w: new Map(), b: new Map() };
     list.forEach(G => {
       const op = (G.an && G.an.op) || (G.lt && G.lt.op), fam = family(op); if (!fam) return;
-      const m = D.open[G.me]; const o = m.get(fam) || { fam, n: 0, w: 0, d: 0, l: 0, acc: [] };
+      const m = D.open[G.me], o = m.get(fam) || { fam, c: G.me, n: 0, w: 0, d: 0, l: 0, acc: [] };
       o.n++; o[G.res === 'win' ? 'w' : G.res === 'draw' ? 'd' : 'l']++; if (G.an && G.an.acc != null) o.acc.push(G.an.acc); m.set(fam, o);
     });
     // moment de la journée
-    const B = [['Matin', 6, 12], ['Après-midi', 12, 18], ['Soirée', 18, 23], ['Nuit', 23, 6]];
-    D.hours = B.map(([name, a, b]) => {
+    D.hours = [['Matin', 6, 12, 'le matin'], ['Après-midi', 12, 18, 'l\'après-midi'], ['Soirée', 18, 23, 'le soir'], ['Nuit', 23, 6, 'la nuit']].map(([name, a, b, dit]) => {
       const gs = list.filter(G => { const h = new Date(G.end * 1000).getHours(); return a < b ? h >= a && h < b : h >= a || h < b; });
-      return { name, n: gs.length, score: gs.length ? (gs.filter(G => G.res === 'win').length + gs.filter(G => G.res === 'draw').length / 2) / gs.length : null };
+      return { name, dit, n: gs.length, s: sum(gs.map(pts)) };
     });
     return D;
   }
+  // temps de réflexion sur tes erreurs et sur tous tes coups (page Ta pendule)
+  function tempsDe(list) {
+    const an = list.filter(G => G.an), sp = an.flatMap(G => (G.an.err || []).filter(e => e.s != null && (e.c === 'blunder' || e.c === 'mistake')).map(e => e.s));
+    return { n: sp.length, err: mean(sp), tous: mean(an.filter(G => G.an.ts != null).map(G => G.an.ts)) };
+  }
 
-  /* ---------- graphiques (SVG) ---------- */
-  function niceTicks(lo, hi, count) {
-    if (lo === hi) { lo -= 1; hi += 1; }
-    const span = hi - lo, step0 = span / Math.max(1, count), mag = Math.pow(10, Math.floor(Math.log10(step0))), r = step0 / mag;
-    const step = (r >= 5 ? 10 : r >= 2 ? 5 : r >= 1 ? 2 : 1) * mag;
-    const a = Math.floor(lo / step) * step, b = Math.ceil(hi / step) * step, out = [];
-    for (let v = a; v <= b + step / 2; v += step) out.push(Math.round(v * 1000) / 1000);
+  /* ---------- graphiques : laiton pour toi, gris pour eux ; vert et rouge pour gagné et perdu, mieux et moins bien ---------- */
+  let charts = new Map(), seq = 0;
+  const RIEN = '<p class="note">Pas encore assez de parties.</p>';
+  const larg = t => String(t).length * 6.6; // largeur d'un libellé de 12 px
+  const svg = (w, h, s, a, id) => '<svg class="stsvg"' + (id ? ' data-chart="' + id + '"' : '') + ' viewBox="0 0 ' + w + ' ' + h + '" width="100%" height="' + h + '" role="img" aria-label="' + esc(a || '') + '">' + s + '</svg>';
+  function graduations(lo, hi, n) { // des repères ronds entre lo et hi, environ n
+    const m = Math.pow(10, Math.floor(Math.log10(Math.max(1e-6, hi - lo)))); let best = null;
+    [5, 4, 2.5, 2, 1, .5, .4, .25, .2, .1].forEach(q => { const p = q * m, T = []; for (let v = Math.ceil(lo / p - 1e-9) * p; v <= hi + p * 1e-9; v += p) T.push(Math.round(v * 1000) / 1000); if (T.length > 1 && (!best || Math.abs(T.length - n) < Math.abs(best.length - n))) best = T; });
+    return best || [Math.round(lo), Math.round(hi)];
+  }
+  function reperes(x0, x1, n) { // dates : des jours sur deux mois, sinon le début des mois ou des années, jamais deux fois le même nom
+    const out = [], met = (t, l) => { if (!out.length || out[out.length - 1][1] !== l) out.push([t, l]); }, mois = (x1 - x0) / 86400 / 30.4;
+    if (mois > 2) {
+      const pas = [1, 2, 3, 6, 12, 24].find(p => mois / p <= n) || 36, a = new Date(x0 * 1000);
+      for (let y = a.getFullYear(), m = a.getMonth() + 1; ; m++) { if (m > 11) { m = 0; y++; } const t = new Date(y, m, 1) / 1000; if (t > x1) break; if (pas < 12 ? m % pas === 0 : m === 0 && y % (pas / 12) === 0) met(t, m ? MOIS[m] : String(y)); }
+      if (out.length > 1) return out; out.length = 0;
+    }
+    n = Math.max(1, Math.min(n, Math.round((x1 - x0) / 86400))); for (let k = 0; k <= n; k++) { const t = x0 + (x1 - x0) * k / n; met(t, jour(t)); }
     return out;
   }
-  function chartBox(id, title, sub, body, extra) {
-    return '<section class="card stc"' + (extra || '') + '><div class="card-h"><h3>' + esc(title) + '</h3>' + (sub ? '<span class="note">' + sub + '</span>' : '') + '</div><div class="stbody" id="' + id + '">' + body + '</div></section>';
-  }
-  // Courbes datées : séries [{key,name,color,pts:[[t,y,label]]}], réticule et info-bulle au survol.
-  function lineChart(width, o) {
-    const W = Math.max(280, width), H = o.h || 210, P = { l: 40, r: o.endLabels ? 74 : 14, t: 12, b: 26 };
-    const pts = o.series.flatMap(s => s.pts);
-    if (!pts.length) return '<p class="note">Pas encore de données.</p>';
-    let x0 = Math.min(...pts.map(p => p[0])), x1 = Math.max(...pts.map(p => p[0])); if (x0 === x1) { x0 -= o.xNum ? 1 : 86400; x1 += o.xNum ? 1 : 86400; }
-    let y0 = o.yMin != null ? o.yMin : Math.min(...pts.map(p => p[1])), y1 = o.yMax != null ? o.yMax : Math.max(...pts.map(p => p[1]));
-    const ticks = niceTicks(y0, y1, 4); y0 = Math.min(y0, ticks[0]); y1 = Math.max(y1, ticks[ticks.length - 1]);
-    const X = t => P.l + (t - x0) / (x1 - x0) * (W - P.l - P.r), Y = v => P.t + (1 - (v - y0) / (y1 - y0)) * (H - P.t - P.b);
-    let s = '';
-    ticks.forEach(v => { s += '<line x1="' + P.l + '" x2="' + (W - P.r) + '" y1="' + Y(v).toFixed(1) + '" y2="' + Y(v).toFixed(1) + '" class="stgrid"/><text x="' + (P.l - 6) + '" y="' + (Y(v) + 4).toFixed(1) + '" text-anchor="end" class="stax">' + esc(o.yFmt ? o.yFmt(v) : v) + '</text>'; });
-    const nx = Math.max(2, Math.min(5, Math.floor((W - P.l - P.r) / 110)));
-    if (o.xNum) niceTicks(x0, x1, nx).filter(t => t >= x0 && t <= x1).forEach(t => { s += '<text x="' + X(t).toFixed(1) + '" y="' + (H - 6) + '" text-anchor="' + (t === x0 ? 'start' : t === x1 ? 'end' : 'middle') + '" class="stax">' + esc(o.xFmt ? o.xFmt(t) : t) + '</text>'; });
-    else for (let k = 0; k <= nx; k++) { const t = x0 + (x1 - x0) * k / nx; s += '<text x="' + X(t).toFixed(1) + '" y="' + (H - 6) + '" text-anchor="' + (k === 0 ? 'start' : k === nx ? 'end' : 'middle') + '" class="stax">' + esc((x1 - x0) > 120 * 86400 ? monthShort(t) : dateShort(t)) + '</text>'; }
-    o.series.forEach(se => {
-      if (se.dots) se.pts.forEach(p => { s += '<circle cx="' + X(p[0]).toFixed(1) + '" cy="' + Y(p[1]).toFixed(1) + '" r="3" style="fill:' + se.color + '" opacity=".32"/>'; });
-      if (se.line !== false && se.pts.length > 1) s += '<path d="' + se.pts.map((p, i) => (i ? 'L' : 'M') + X(p[0]).toFixed(1) + ' ' + Y(p[1]).toFixed(1)).join(' ') + '" style="stroke:' + se.color + '" class="stline"/>';
-      const last = se.pts[se.pts.length - 1];
-      if (last && se.line !== false) {
-        s += '<circle cx="' + X(last[0]).toFixed(1) + '" cy="' + Y(last[1]).toFixed(1) + '" r="4.5" style="fill:' + se.color + '" class="stend"/>';
-        if (o.endLabels) s += '<text x="' + (X(last[0]) + 9).toFixed(1) + '" y="' + (Y(last[1]) + 4).toFixed(1) + '" class="stlab">' + esc(se.label != null ? se.label : (o.yFmt ? o.yFmt(last[1]) : last[1])) + '</text>';
-      }
+  // Courbes : series [{ name, color, pts: [[x, y]], dots, line: false, lab }] ; le nom ou la valeur au bout de la ligne, réticule et info-bulle au survol
+  function ligne(w, h, o) {
+    const S = o.series.filter(s => s.pts.length), A = S.flatMap(s => s.pts); if (!A.length) return RIEN;
+    let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity; A.forEach(p => { x0 = Math.min(x0, p[0]); x1 = Math.max(x1, p[0]); y0 = Math.min(y0, p[1]); y1 = Math.max(y1, p[1]); });
+    if (x0 === x1) { x0 -= o.xt ? 1 : 86400; x1 += o.xt ? 1 : 86400; }
+    const mg = (y1 - y0 || 1) * .06; y0 = o.y0 != null ? o.y0 : y0 - mg; y1 = o.y1 != null ? o.y1 : y1 + mg;
+    const yf = o.yf || (v => v), T = o.ticks || graduations(y0, y1, h < 150 ? 2 : 4), fin = S.filter(s => s.lab);
+    const P = { l: Math.max(...T.map(t => larg(yf(t)))) + 9, r: fin.length ? Math.max(...fin.map(s => larg(s.lab))) + 18 : 8, t: 8, b: 22 };
+    const X = v => P.l + (v - x0) / (x1 - x0) * (w - P.l - P.r), Y = v => P.t + (1 - (v - y0) / (y1 - y0)) * (h - P.t - P.b);
+    let s = T.map(t => '<line x1="' + P.l + '" x2="' + (w - P.r) + '" y1="' + Y(t).toFixed(1) + '" y2="' + Y(t).toFixed(1) + '" class="stgrid"/><text x="' + (P.l - 8) + '" y="' + (Y(t) + 4).toFixed(1) + '" text-anchor="end">' + esc(yf(t)) + '</text>').join('');
+    (o.xt ? o.xt.filter(x => x[0] >= x0 && x[0] <= x1) : reperes(x0, x1, Math.max(1, Math.floor((w - P.l - P.r) / 84)))).forEach(([t, l]) => { s += '<text x="' + X(t).toFixed(1) + '" y="' + (h - 5) + '" text-anchor="middle">' + esc(l) + '</text>'; });
+    const E = [];
+    S.slice().sort((a, b) => (a.avant ? 1 : 0) - (b.avant ? 1 : 0)).forEach(q => { // avant : dessinée par-dessus les autres
+      if (q.dots) q.pts.forEach(p => { s += '<circle cx="' + X(p[0]).toFixed(1) + '" cy="' + Y(p[1]).toFixed(1) + '" r="' + (q.pts.length > 300 ? 2 : 3) + '" style="fill:' + q.color + '" opacity="' + (q.pts.length > 300 ? .2 : .34) + '"/>'; });
+      if (q.line === false) return;
+      if (q.pts.length > 1) s += '<path d="' + q.pts.map((p, i) => (i ? 'L' : 'M') + X(p[0]).toFixed(1) + ' ' + Y(p[1]).toFixed(1)).join('') + '" style="stroke:' + q.color + '" class="stline' + (q.pts.length > 400 ? ' fin' : '') + '"/>';
+      const z = q.pts[q.pts.length - 1]; s += '<circle cx="' + X(z[0]).toFixed(1) + '" cy="' + Y(z[1]).toFixed(1) + '" r="4.5" style="fill:' + q.color + '" class="stend"/>';
+      if (q.lab) E.push({ x: X(z[0]) + 10, y: Y(z[1]) + 4, t: q.lab });
     });
-    const id = 'c' + (++chartSeq);
-    charts.set(id, { kind: 'line', o, X, Y, P, W, H });
-    return '<svg class="stsvg" data-chart="' + id + '" viewBox="0 0 ' + W + ' ' + H + '" width="100%" height="' + H + '" role="img" aria-label="' + esc(o.aria || '') + '">' + s + '<line class="stcross" x1="0" x2="0" y1="' + P.t + '" y2="' + (H - P.b) + '" style="display:none"/><rect class="sthit" x="' + P.l + '" y="0" width="' + (W - P.l - P.r) + '" height="' + H + '"/></svg>';
+    E.sort((a, b) => a.y - b.y); for (let i = 1; i < E.length; i++) if (E[i].y - E[i - 1].y < 15) { const m = (E[i].y + E[i - 1].y) / 2; if (i === 1) E[0].y = m - 7.5; E[i].y = E[i - 1].y + 15; }
+    s += E.map(e => '<text class="v" x="' + e.x.toFixed(1) + '" y="' + e.y.toFixed(1) + '">' + esc(e.t) + '</text>').join('');
+    const id = 'c' + (++seq); charts.set(id, { S: o.series, o, X, w });
+    return svg(w, h, s + '<line class="stcross" x1="0" x2="0" y1="' + P.t + '" y2="' + (h - P.b) + '" style="display:none"/><rect class="sthit" x="' + P.l + '" y="0" width="' + Math.max(0, w - P.l - P.r) + '" height="' + h + '"/>', o.aria, id);
   }
-  // Barres verticales groupées : catégories × séries, une valeur par case (null = vide).
-  function barChart(width, o) {
-    const W = Math.max(260, width), H = o.h || 200, P = { l: 40, r: 10, t: 18, b: 30 };
-    const vals = o.cats.flatMap((c, i) => o.series.map(se => se.vals[i])).filter(v => v != null);
-    if (!vals.length) return '<p class="note">Pas encore de données.</p>';
-    const y0 = o.yMin != null ? o.yMin : 0, ticks = niceTicks(y0, o.yMax != null ? o.yMax : Math.max(...vals), 4), y1 = ticks[ticks.length - 1];
-    const Y = v => P.t + (1 - (v - y0) / (y1 - y0)) * (H - P.t - P.b);
-    const band = (W - P.l - P.r) / o.cats.length, bw = Math.min(24, (band * 0.7 - (o.series.length - 1) * 2) / o.series.length);
-    let s = '';
-    ticks.forEach(v => { s += '<line x1="' + P.l + '" x2="' + (W - P.r) + '" y1="' + Y(v).toFixed(1) + '" y2="' + Y(v).toFixed(1) + '" class="stgrid"/><text x="' + (P.l - 6) + '" y="' + (Y(v) + 4).toFixed(1) + '" text-anchor="end" class="stax">' + esc(o.yFmt ? o.yFmt(v) : v) + '</text>'; });
+  // un libellé trop large passe sur deux lignes
+  const deux = (t, max) => { if (larg(t) <= max) return [t]; const i = t.indexOf('-') + 1 || t.indexOf(' '); return i > 0 ? [t.slice(0, i).trim(), t.slice(i).trim()] : [t]; };
+  // Barres : { cats, sub, series: [{ name, color, vals }], f, tip(i), hi, max, bw } ; la valeur au-dessus, hi : la barre dont parle la phrase
+  function barres(w, h, o) {
+    const V = o.series.flatMap(s => s.vals).filter(v => v != null); if (!V.length) return RIEN;
+    const bd = w / o.cats.length, L = o.cats.map((c, i) => deux(c, bd - 4).concat(o.sub ? [o.sub[i]] : [])), P = { t: 18, b: 8 + 14 * Math.max(...L.map(l => l.length)) };
+    const m = o.max || Math.max(...V) || 1, ns = o.series.length, bw = Math.min(o.bw || 46, (bd * .74 - (ns - 1) * 3) / ns), Y = v => P.t + (1 - v / m) * (h - P.t - P.b), b0 = Y(0), f = o.f || (v => Math.round(v));
+    let s = '<line class="stbase" x1="0" x2="' + w + '" y1="' + b0 + '" y2="' + b0 + '"/>';
     o.cats.forEach((c, i) => {
-      const gx = P.l + band * i + band / 2, total = o.series.length * bw + (o.series.length - 1) * 2;
-      o.series.forEach((se, k) => {
-        const v = se.vals[i]; if (v == null) return;
-        const x = gx - total / 2 + k * (bw + 2), y = Y(Math.max(y0, v)), h = Y(y0) - y;
-        const rr = Math.max(0, Math.min(4, bw / 2, h));
-        s += '<path d="M' + x.toFixed(1) + ' ' + Y(y0).toFixed(1) + 'V' + (y + rr).toFixed(1) + 'q0 ' + (-rr) + ' ' + rr + ' ' + (-rr) + 'h' + (bw - 2 * rr).toFixed(1) + 'q' + rr + ' 0 ' + rr + ' ' + rr + 'V' + Y(y0).toFixed(1) + 'Z" style="fill:' + se.color + '"/>';
-        if (o.valueLabels) s += '<text x="' + (x + bw / 2).toFixed(1) + '" y="' + (y - 5).toFixed(1) + '" text-anchor="middle" class="stlab sm">' + esc(o.labFmt ? o.labFmt(v) : o.yFmt ? o.yFmt(v) : v) + '</text>';
-        s += '<rect class="stbar" x="' + (x - 2).toFixed(1) + '" y="' + P.t + '" width="' + (bw + 4).toFixed(1) + '" height="' + (H - P.t - P.b) + '" data-tip="' + esc(c + ' · ' + se.name + ' : ' + (o.tipFmt ? o.tipFmt(v, i, k) : (o.yFmt ? o.yFmt(v) : v))) + '"/>';
+      const g = bd * (i + .5), x0 = g - (ns * bw + (ns - 1) * 3) / 2;
+      o.series.forEach((q, k) => {
+        const v = q.vals[i]; if (v == null) return;
+        const x = x0 + k * (bw + 3), hh = v ? Math.max(1.5, b0 - Y(v)) : 0, r = Math.min(4, hh, bw / 2), t = String(f(v));
+        if (hh) s += '<path d="M' + x.toFixed(1) + ' ' + b0.toFixed(1) + 'v' + (r - hh).toFixed(1) + 'q0 ' + (-r) + ' ' + r + ' ' + (-r) + 'h' + (bw - 2 * r).toFixed(1) + 'q' + r + ' 0 ' + r + ' ' + r + 'v' + (hh - r).toFixed(1) + 'z" style="fill:' + (o.hi != null && i !== o.hi && !k ? 'var(--toi2)' : q.color) + '"/>';
+        if (larg(t) <= (ns > 1 ? bw + 6 : bd - 2)) s += '<text class="v" x="' + (x + bw / 2).toFixed(1) + '" y="' + (b0 - hh - 6).toFixed(1) + '" text-anchor="middle">' + esc(t) + '</text>';
       });
-      s += '<text x="' + gx.toFixed(1) + '" y="' + (H - 10) + '" text-anchor="middle" class="stax">' + esc(c) + '</text>';
+      L[i].forEach((t, k) => { s += '<text x="' + g.toFixed(1) + '" y="' + (b0 + 17 + 14 * k).toFixed(1) + '" text-anchor="middle">' + esc(t) + '</text>'; });
+      if (o.tip) s += '<rect class="stbar" x="' + (bd * i).toFixed(1) + '" y="0" width="' + bd.toFixed(1) + '" height="' + b0.toFixed(1) + '" data-tip="' + esc(o.tip(i) || '') + '"/>';
     });
-    s += '<line x1="' + P.l + '" x2="' + (W - P.r) + '" y1="' + Y(y0) + '" y2="' + Y(y0) + '" class="stbase"/>';
-    return '<svg class="stsvg" viewBox="0 0 ' + W + ' ' + H + '" width="100%" height="' + H + '" role="img" aria-label="' + esc(o.aria || '') + '">' + s + '</svg>' +
-      (o.series.length > 1 ? '<div class="stleg">' + o.series.map(se => '<span><i style="background:' + se.color + '"></i>' + esc(se.name) + '</span>').join('') + '</div>' : '');
+    return svg(w, h, s, o.aria);
   }
-  // Barres horizontales classées, valeur au bout.
-  function hbars(rows, o) {
-    const max = Math.max(...rows.map(r => r.v), 0) || 1;
-    return '<div class="sthb">' + rows.map(r => '<div class="sthr" data-tip="' + esc(r.tip || '') + '"><span class="sthl">' + esc(r.label) + '</span><span class="stht"><i style="width:' + Math.max(r.v ? 2 : 0, r.v / max * 100).toFixed(1) + '%;background:' + (o.color || 'var(--s1)') + '"></i></span><b>' + esc(o.fmt ? o.fmt(r.v) : r.v) + '</b></div>').join('') + '</div>';
+  // Barres couchées : rows [{ lab, v, txt, tip, col, d }] (d : attributs d'un bouton sur le nom)
+  const rangs = (rows, max) => { const m = max || Math.max(...rows.map(r => r.v), 0) || 1; return '<div class="phb">' + rows.map(r => '<div' + (r.tip ? ' data-tip="' + esc(r.tip) + '"' : '') + '><span class="l">' + (r.d ? '<button class="plien" ' + r.d + '>' + esc(r.lab) + '</button>' : esc(r.lab)) + '</span><span class="b"><i style="width:' + (r.v ? Math.max(1.5, r.v / m * 100) : 0).toFixed(1) + '%' + (r.col ? ';background:' + r.col : '') + '"></i></span><b>' + esc(r.txt != null ? r.txt : r.v) + '</b></div>').join('') + '</div>'; };
+  // Écarts autour de zéro : rows [{ lab, v, txt, tip }]
+  const ecarts = rows => { const m = Math.max(...rows.map(r => Math.abs(r.v)), 1.5); return '<div class="phb pec">' + rows.map(r => '<div' + (r.tip ? ' data-tip="' + esc(r.tip) + '"' : '') + '><span class="l">' + esc(r.lab) + '</span><span class="z"><i class="' + (r.v < 0 ? 'm' : 'p') + '" style="width:' + (Math.abs(r.v) / m * 50).toFixed(1) + '%"></i></span><b>' + esc(r.txt) + '</b></div>').join('') + '</div>'; };
+  const legende = L => '<span class="pleg">' + L.map(([c, t]) => '<span><i' + (c ? ' style="background:' + c + '"' : '') + '></i>' + esc(t) + '</span>').join('') + '</span>';
+  const TOIEUX = [['var(--toi)', 'Toi'], ['var(--eux)', 'Eux']];
+  const cap = (t, leg) => '<p class="pcap"><span>' + esc(t) + '</span>' + (leg ? legende(leg === true ? TOIEUX : leg) : '') + '</p>';
+  const faits = L => '<dl class="pfacts">' + L.filter(Boolean).map(([v, t]) => '<div><dt>' + nb(t) + '</dt><dd>' + esc(v) + '</dd></div>').join('') + '</dl>';
+  const duo = (a, b) => '<div class="pduo"><div>' + a + '</div><div>' + b + '</div></div>';
+  const demi = w => w > 700 ? (w - 34) / 2 : w; // largeur d'une moitié (les deux passent l'une sous l'autre en étroit)
+  const wdl = (w, d, l) => { const n = w + d + l, p = x => (x / n * 100).toFixed(1) + '%', t = [pl(w, 'gain'), pl(d, 'nulle'), pl(l, 'perte')].join(', '); return n ? '<span class="wdl" role="img" aria-label="' + t + '" data-tip="' + t + '">' + (w ? '<i class="w" style="width:' + p(w) + '"></i>' : '') + (d ? '<i class="d" style="width:' + p(d) + '"></i>' : '') + (l ? '<i class="l" style="width:' + p(l) + '"></i>' : '') + '</span>' : ''; };
+  const fenetre = n => n > 400 ? 50 : n > 150 ? 25 : 10; // moyenne glissante : plus longue quand il y a beaucoup de parties
+  const rolling = (p, k) => p.map((x, i) => [x[0], mean(p.slice(Math.max(0, i - k + 1), i + 1).map(z => z[1]))]);
+  const act = (t, o, a) => ({ t, d: 'data-' + (a || 'ins') + '=\'' + esc(JSON.stringify(o)) + '\'' });
+  const bouton = (x, cls) => '<button class="btn' + (cls ? ' ' + cls : '') + '" ' + x.d + '>' + esc(x.t) + '</button>';
+  // petit échiquier : position, dernier coup, flèche de la réponse (posé après coup par monter)
+  const plateau = (o, px) => '<div class="pmini" style="width:' + px + 'px;height:' + px + 'px" role="img" aria-label="' + esc(o.aria || 'Position') + '" data-pos="' + esc(JSON.stringify({ fen: o.fen, sens: o.sens, sq: o.sq, fl: o.fl })) + '"></div>';
+  function monter(box) {
+    box.querySelectorAll('.pmini[data-pos]').forEach(e => {
+      const p = JSON.parse(e.dataset.pos); e.removeAttribute('data-pos'); if (!window.Chessground) return;
+      window.Chessground(e, { fen: p.fen, orientation: p.sens, viewOnly: true, coordinates: false, lastMove: p.sq || undefined, animation: { enabled: false }, drawable: { enabled: false, autoShapes: p.fl ? [{ orig: p.fl[0], dest: p.fl[1], brush: 'red' }] : [] } });
+    });
   }
-  function wdlBar(w, d, l) {
-    const n = w + d + l; if (!n) return '';
-    const p = x => (x / n * 100).toFixed(1) + '%';
-    return '<span class="wdl" title="' + gnp(w, d, l) + '">' + (w ? '<i class="w" style="width:' + p(w) + '"></i>' : '') + (d ? '<i class="d" style="width:' + p(d) + '"></i>' : '') + (l ? '<i class="l" style="width:' + p(l) + '"></i>' : '') + '</span>';
+
+  /* ---------- vue d'ensemble : cinq lignes ---------- */
+  // la tendance : sur trois mois quand la période est longue, sinon depuis la première partie
+  function tendance(R) {
+    const z = R[R.length - 1], t0 = z[0] - 91 * 86400, long = R[0][0] < t0 - 30 * 86400, a = long ? R.filter(p => p[0] <= t0).pop() : R[0];
+    return { d: z[1] - a[1], long, dit: long ? 'en trois mois' : 'depuis le ' + jour(a[0]), n: R.filter(p => p[0] >= a[0]).length };
   }
-  function rolling(pts, k) { return pts.map((p, i) => { const a = pts.slice(Math.max(0, i - k + 1), i + 1); return [p[0], mean(a.map(x => x[1]))]; }); }
+  function lElo(D) {
+    const cs = CLS.filter(c => D.rating[c]), der = c => D.rating[c][D.rating[c].length - 1][1], tout = F.cls === 'all' && cs.length > 1;
+    if (!cs.length) return { k: 'elo', dit: 'Pas de classement sur cette sélection.', note: 'Seules les parties classées comptent.' };
+    const S = cs.map(c => ({ name: CLS_FR[c], color: tout ? SER[c] : 'var(--toi)', pts: D.rating[c], lab: (tout ? CLS_FR[c] + ' ' : '') + der(c) }));
+    const g = (w, h) => ligne(w, h, { series: S, tip: v => String(Math.round(v)), aria: 'Classement après chaque partie : ' + cs.map(c => CLS_FR[c].toLowerCase() + ' ' + der(c)).join(', ') });
+    if (tout) {
+      const T = cs.map(c => [c, tendance(D.rating[c])]).filter(x => x[1].n > 4 && Math.abs(x[1].d) >= 25), t3 = T.filter(x => x[1].long).map(([c, t]) => CLS_FR[c].toLowerCase() + ' ' + sg(t.d)).join(', ');
+      return { k: 'elo', dit: cs.map((c, i) => (i ? CLS_FR[c].toLowerCase() : CLS_FR[c]) + ' ' + der(c)).join(', ') + '.', note: T.length ? (t3 ? ['En trois mois : ' + t3 + '.'] : []).concat(T.filter(x => !x[1].long).map(([c, t]) => dot(CLS_FR[c] + ' ' + sg(t.d) + ' ' + t.dit))).join(' ') : 'Tes classements sont stables.', cap: 'Tes classements, partie après partie', mini: g,
+        grand: w => faits(cs.map(c => { const r = D.rating[c].map(x => x[1]); return [der(c), CLS_FR[c].toLowerCase() + ', au plus haut ' + Math.max(...r)]; })) + g(w, 230) };
+    }
+    const R = D.rating[cs[0]], r1 = der(cs[0]), hi = R.reduce((a, p) => p[1] >= a[1] ? p : a), lo = R.reduce((a, p) => p[1] <= a[1] ? p : a), t = tendance(R), rec = F.per === 'all' ? ', pour un record à ' + hi[1] : ', après un pic à ' + hi[1];
+    const dit = R.length < 5 ? 'Classement : ' + r1 + '.' : r1 === hi[1] && t.d > 0 ? (F.per === 'all' ? 'Tu es à ton record : ' : 'Tu es au plus haut de la période : ') + r1 + '.'
+      : Math.abs(t.d) < 25 ? 'Ton classement est stable : ' + r1 + rec + '.' : 'Ton classement ' + (t.d > 0 ? 'monte' : 'baisse') + ' : ' + r1 + rec + '.';
+    return { k: 'elo', dit, note: R.length < 2 ? 'Après une seule partie classée.' : dot(sg(t.d) + ' ' + (Math.abs(t.d) > 1 ? 'points' : 'point') + ' ' + t.dit), cap: 'Ton classement, partie après partie', mini: R.length > 1 ? g : null,
+      grand: R.length > 1 ? w => faits([[r1, 'aujourd\'hui'], [hi[1], 'au plus haut, le ' + dateShort(hi[0])], [lo[1], 'au plus bas, le ' + dateShort(lo[0])], [sg(r1 - R[0][1]), 'sur la période']]) + g(w, 230) : null };
+  }
+  function lScore(D) {
+    const s = D.w + D.d / 2, res = [pl(D.w, 'gain'), D.d ? pl(D.d, 'nulle') : '', pl(D.l, 'perte')].filter(Boolean).join(', ') + '.';
+    // un moment de la journée ne se dit que s'il s'écarte vraiment des autres
+    const H = D.hours.map((x, i) => ({ x, i, z: x.n >= 5 && D.n - x.n >= 5 ? net(x.s / x.n, x.n, (s - x.s) / (D.n - x.n), D.n - x.n) : 0 })), up = H.reduce((a, y) => y.z > a.z ? y : a), dn = H.reduce((a, y) => y.z < a.z ? y : a);
+    const hi = up.z >= 1.8 && up.z >= -dn.z ? up : dn.z <= -1.8 ? dn : null, assez = H.filter(y => y.x.n >= 5).length > 1;
+    const g = (w, h, big) => barres(w, h, { cats: D.hours.map(x => x.name), sub: big ? D.hours.map(x => pl(x.n, 'partie')) : null, series: [{ name: 'Score', color: 'var(--toi)', vals: D.hours.map(x => x.n >= 3 ? 100 * x.s / x.n : null) }], hi: hi ? hi.i : null, max: 100, f: v => Math.round(v) + ' %', bw: big ? 60 : 44,
+      tip: i => D.hours[i].name + ' : ' + pct(D.hours[i].s, D.hours[i].n) + ' des points, ' + pl(D.hours[i].n, 'partie'), aria: 'Part des points selon l\'heure : ' + D.hours.filter(x => x.n >= 3).map(x => x.dit + ' ' + pct(x.s, x.n)).join(', ') });
+    const col = c => ({ lab: 'Avec les ' + COUL[c.c], v: 100 * c.s / c.n, txt: pct(c.s, c.n), tip: pl(c.n, 'partie') }), part = (lab, v, c) => ({ lab, v, txt: nfmt(v) + ' (' + pct(v, D.n) + ')', col: c }), vifs = D.hours.filter(x => x.n >= 3).length > 1;
+    const bilan = () => rangs([part('Gains', D.w, 'var(--good)'), part('Nulles', D.d, 'var(--eux)'), part('Pertes', D.l, 'var(--bad)')]);
+    return { k: 'score', dit: D.n < 5 ? pl(D.n, 'partie') + ' : ' + res : 'Tu prends ' + pct(s, D.n) + ' des points' + (hi ? (hi.z > 0 ? ', davantage ' : ', moins ') + hi.x.dit : '') + '.', note: D.n < 5 ? '' : res + (!hi && assez ? ' L\'heure ne change rien de net.' : ''),
+      cap: vifs ? 'Part des points selon l\'heure' : 'Résultats', mini: (w, h) => vifs ? g(w, h) : bilan(),
+      grand: w => duo(cap('Résultats') + bilan() + '<div class="psep"></div>' + cap('Part des points selon ta couleur') + rangs(D.col.filter(c => c.n).map(col), 100), D.hours.some(x => x.n >= 3) ? cap('Part des points selon l\'heure') + g(demi(w), 200, 1) : '') };
+  }
+  // il manque des parties analysées : une ligne, avec le bouton qui lance l'analyse des plus récentes
+  function sansAnalyse(k, dit, list) {
+    const ids = list.filter(G => !G.an && !G.bad).slice(-20).reverse().map(G => G.id);
+    return { k, dit, note: list.some(G => G.an) ? '' : 'Aucune partie analysée sur cette sélection.', act: ids.length ? act('Analyser ' + pl(ids.length, 'partie'), { v: 'an', ids }) : null };
+  }
+  function lPrec(D, list) {
+    if (D.accMean == null) return sansAnalyse('acc', 'Analyse des parties pour voir ta précision et tes erreurs.', list);
+    const d = D.accOpp != null ? D.accMean - D.accOpp : null, ad = Math.abs(d), P = D.phOk ? D.ph.filter(p => p.me != null && p.opp != null && p.moves >= 15) : [], pire = D.an.length >= 5 && P.length > 1 ? P.slice().sort((a, b) => (a.me - a.opp) - (b.me - b.opp))[0] : null, bas = pire && pire.me - pire.opp <= -1.5 ? pire : null;
+    const NOM = ['l\'ouverture', 'le milieu de partie', 'la finale'], A = D.acc, kf = fenetre(A.length), M = rolling(A, kf), z = M[M.length - 1][1], z10 = mean(A.slice(-10).map(x => x[1]));
+    const g = (w, h, big) => barres(w, h, { cats: PH, series: [{ name: 'Toi', color: 'var(--toi)', vals: D.ph.map(p => p.me) }, { name: 'Eux', color: 'var(--eux)', vals: D.ph.map(p => p.opp) }], max: 100, bw: 40, f: big ? n1 : null, tip: i => PH[i] + ' : toi ' + n1(D.ph[i].me) + ', eux ' + n1(D.ph[i].opp), aria: 'Précision par phase : ' + D.ph.filter(p => p.me != null).map(p => PH[p.k].toLowerCase() + ' ' + n1(p.me) + ' contre ' + n1(p.opp)).join(', ') });
+    return { k: 'acc', dit: d == null ? 'Ta précision moyenne : ' + n1(D.accMean) + '.' : 'Tu joues ' + (ad < 1 ? 'aussi' : (ad < 4 ? 'un peu ' : '') + (d > 0 ? 'plus' : 'moins')) + ' juste que tes adversaires : ' + n1(D.accMean) + ' contre ' + n1(D.accOpp) + '.',
+      note: bas ? 'Ta phase la plus fragile : ' + NOM[bas.k] + ', ' + n1(bas.me) + ' contre ' + n1(bas.opp) + '.' : P.length > 1 ? 'Aucune phase ne te coûte plus que les autres.' : D.phOk ? '' : 'Lecture de la précision par phase...', cap: 'Précision par phase', leg: true, mini: D.phOk && D.ph.some(p => p.me != null) ? (w, h) => g(w, h) : null,
+      act: bas ? act('Puzzles : ' + ['l\'ouverture', 'le milieu', 'la finale'][bas.k], { v: 'puzzles', phase: bas.k }) : null,
+      grand: w => faits([[n1(D.accMean), 'ta précision moyenne'], D.accOpp != null ? [n1(D.accOpp), 'celle de tes adversaires'] : null, A.length > 12 ? [n1(z10), 'sur tes 10 dernières parties'] : null]) +
+        duo(cap(A.length > 12 ? 'Chaque partie, et la moyenne des ' + kf + ' dernières' : 'Chaque partie') + '<div id="stAcc">' + ligne(demi(w), 200, { series: [{ name: 'Partie', color: 'var(--toi)', pts: A, dots: true, line: false }, { name: 'Moyenne des ' + kf + ' dernières', color: 'var(--toi)', pts: A.length > 1 ? M : [], lab: n1(z) }], y0: Math.max(0, Math.min(...A.map(p => p[1])) - 5), y1: 100, tip: n1, aria: 'Précision partie après partie, ' + n1(z) + ' sur les dernières' }) + '</div>', cap('Précision par phase', true) + '<div id="stPhase">' + g(demi(w), 200, 1) + '</div>') };
+  }
+  function lErr(D) {
+    const nA = D.an.length; if (!nA) return null; // la ligne d'au-dessus le dit déjà
+    const T = TYPES.map(t => ({ t, lab: TYPE_TXT[t], v: D.byType[t] })).sort((a, b) => b.v - a.v), top = T.filter(x => x.t !== 'jeu')[0], net3 = top.v >= 3;
+    const mt = MOT.filter(x => x[0] !== 'prise').map(x => [x, D.mot[x[0]].sub + D.mot[x[0]].miss]).sort((a, b) => b[1] - a[1])[0], par = (n, a, b) => [n1(n / nA), n / nA >= 1.95 ? b : a];
+    const ligneT = x => ({ lab: x.lab, v: x.v, txt: nfmt(x.v), tip: pl(x.v, 'fois', 'fois') + ' en ' + pl(nA, 'partie') });
+    const motifs = () => { // les motifs que tu as permis ou manqués, avec leurs puzzles
+      if (motifProg) return motifWait();
+      const L = MOT.filter(x => D.mot[x[0]].sub + D.mot[x[0]].miss > 0).sort((a, b) => D.mot[b[0]].sub + D.mot[b[0]].miss - D.mot[a[0]].sub - D.mot[a[0]].miss), c = v => v ? nfmt(v) : '-';
+      return L.length ? '<table class="ptab"><thead><tr><th>Motif tactique</th><th class="n" title="L\'adversaire pouvait en profiter">Permis</th><th class="n" title="Tu pouvais le jouer">Manqué</th><th><span class="sr">S\'entraîner</span></th></tr></thead><tbody>' + L.map(x => '<tr><td>' + esc(x[1]) + '</td><td class="n">' + c(D.mot[x[0]].sub) + '</td><td class="n">' + c(D.mot[x[0]].miss) + '</td><td class="n">' + (x[2] ? '<button class="btn sm" data-mth="' + x[2] + '" aria-label="Puzzles : ' + esc(x[1].toLowerCase()) + '">Puzzles</button>' : '') + '</td></tr>').join('') + '</tbody></table>'
+        : '<p class="note">Aucun motif tactique dans tes erreurs sur cette sélection.</p>';
+    };
+    const piece = D.an.map(G => [G.end, (G.an.err || []).filter(e => e.t === 'piece').length]), kp = fenetre(piece.length), Mp = rolling(piece, kp);
+    return { k: 'err', dit: net3 ? 'Ton erreur la plus fréquente : ' + TYPE_DIT[top.t] + '.' : D.errs.length ? 'Peu d\'erreurs : ' + D.errs.length + ' en ' + pl(nA, 'partie analysée', 'parties analysées') + '.' : 'Aucune erreur relevée en ' + pl(nA, 'partie analysée', 'parties analysées') + '.',
+      note: net3 ? nfmt(top.v) + ' fois en ' + pl(nA, 'partie') + '.' + (mt && mt[1] >= 3 ? ' Le motif qui revient : ' + MOT_ART[mt[0][0]] + '.' : '') : '', cap: 'Tes erreurs par type', mini: D.errs.length ? () => rangs(T.filter(x => x.t !== 'jeu').slice(0, 4).map(ligneT)) : null,
+      act: net3 ? top.t === 'piece' ? act('Puzzles : la punition', { v: 'puzzles', type: 'piece', ex: 'punish' }) : act('Revoir ces positions', { v: 'puzzles', type: top.t }) : null,
+      grand: D.errs.length ? w => faits([par(D.blunders, 'gaffe par partie', 'gaffes par partie'), par(D.mistakes, 'erreur par partie', 'erreurs par partie'), par(D.misses, 'coup manqué par partie', 'coups manqués par partie')]) +
+        duo(cap('Erreurs, gaffes et coups manqués, par type') + '<div id="stErr">' + rangs(T.map(ligneT)) + '</div><div class="psep"></div>' + cap('Selon la phase') + rangs(PH.map((p, k) => ({ lab: p, v: D.errPhase[k], txt: nfmt(D.errPhase[k]) }))), '<div id="stMotif">' + motifs() + '</div>') +
+        (piece.length >= 10 ? '<div class="psep"></div>' + cap('Matériel laissé en prise par partie, moyenne des ' + kp + ' dernières') + '<div id="stPiece">' + ligne(w, 150, { series: [{ name: 'par partie', color: 'var(--toi)', pts: Mp, lab: n1(Mp[Mp.length - 1][1]) }], y0: 0, yf: v => String(v).replace('.', ','), tip: n1, aria: 'Matériel laissé en prise par partie' }) + '</div>' : '') : null };
+  }
+  function lOuv(D) {
+    const A = ['w', 'b'].flatMap(c => [...D.open[c].values()]).map(o => { const s = o.w + o.d / 2, f = wil(s, o.n); return Object.assign({ s, lo: f[0], hi: f[1] }, o); }), min = D.n < 60 ? 3 : D.n < 300 ? 5 : Math.max(8, Math.round(D.n * .01)), B = A.filter(o => o.n >= min);
+    const nf = RP.explorer && RP.explorer.dueSaved ? RP.explorer.dueSaved() : 0, dues = nf ? pl(nf, 'fiche') + ' à réviser aujourd\'hui.' : '', fiches = nf ? act('Réviser mes fiches', { v: 'fiches' }) : null;
+    if (!A.length) return { k: 'ouv', dit: 'Aucune ouverture reconnue sur cette sélection.', note: dues, act: fiches };
+    const best = B.slice().sort((a, b) => b.lo - a.lo || b.n - a.n)[0], pire = B.filter(o => o !== best).sort((a, b) => a.hi - b.hi || b.n - a.n)[0], ec = pire && best.s / best.n - pire.s / pire.n > .05;
+    const jouees = (B.length > 1 ? B : A).slice().sort((a, b) => b.n - a.n).filter(o => o !== best && o !== pire), four = [best].concat(jouees.slice(0, ec ? 2 : 3), ec ? [pire] : []).filter(Boolean).sort((a, b) => b.s / b.n - a.s / a.n), rg = o => ({ lab: RC.frOpening(o.fam) + ', ' + COUL[o.c], v: 100 * o.s / o.n, txt: pct(o.s, o.n), tip: pl(o.n, 'partie') + ' : ' + [pl(o.w, 'gain'), pl(o.d, 'nulle'), pl(o.l, 'perte')].join(', '), col: ec && o !== best && o !== pire ? 'var(--toi2)' : null });
+    const tab = c => { const L = [...D.open[c].values()].sort((a, b) => b.n - a.n).slice(0, 10); return L.length ? '<table class="ptab"><thead><tr><th>Avec les ' + COUL[c] + '</th><th class="n">Parties</th><th class="wcol">Résultats</th><th class="n">Score</th><th class="n">Précision</th></tr></thead><tbody>' + L.map(o => '<tr><td><button class="plien" data-op="' + esc(o.fam) + '" data-col="' + c + '">' + esc(RC.frOpening(o.fam)) + '</button></td><td class="n">' + nfmt(o.n) + '</td><td class="wcol">' + wdl(o.w, o.d, o.l) + '</td><td class="n">' + pct(o.w + o.d / 2, o.n) + '</td><td class="n">' + (o.acc.length ? n1(mean(o.acc)) : '-') + '</td></tr>').join('') + '</tbody></table>' : '<p class="note">Pas encore d\'ouverture reconnue avec les ' + COUL[c] + '.</p>'; };
+    return { k: 'ouv', dit: !best ? 'Pas encore ' + min + ' parties dans une même ouverture.' : ec ? 'Ta meilleure ouverture : ' + nomOuv(best.fam) + ', avec les ' + COUL[best.c] + '.' : 'Ton ouverture la plus jouée : ' + nomOuv(best.fam) + ', ' + pct(best.s, best.n) + ' en ' + pl(best.n, 'partie') + '.',
+      note: ((ec ? 'La plus difficile : ' + nomOuv(pire.fam) + ', avec les ' + COUL[pire.c] + '. ' : '') + dues).trim(), cap: 'Part des points par ouverture', mini: () => rangs(four.map(rg), 100),
+      act: fiches || (ec && pire.s / pire.n < .5 ? act('Voir ces parties', { v: 'parties', q: pire.fam, col: pire.c }) : null), grand: () => duo(tab('w'), tab('b')) };
+  }
+  const vue = list => { const D = compute(list); return { items: [lElo(D), lScore(D), lPrec(D, list), lErr(D), lOuv(D)].filter(Boolean) }; };
+
+  /* ---------- les lignes ---------- */
+  let LG = null; // page affichée : { items } ou { msg, id }
+  const CHEV = '<span class="pchev" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4.5l3 3 3-3"/></svg></span>';
+  function rangee(x, on, or) {
+    const t = x.grand ? '<button class="pq" aria-expanded="' + on + '" aria-controls="pr-' + x.k + '">' + nb(x.dit) + '</button>' : nb(x.dit);
+    return '<section class="prow' + (on ? ' ouv' : '') + (x.grand ? ' clic' : '') + (x.mini ? '' : ' nu') + '" data-row="' + x.k + '"><div class="pt"><h3>' + t + '</h3>' + (x.note ? '<p' + (x.nid ? ' id="' + x.nid + '"' : '') + '>' + nb(x.note) + '</p>' : '') + '</div>' +
+      (on ? '' : '<div class="pgr">' + (x.mini ? (x.cap ? cap(x.cap, x.leg) : '') + '<div class="pch"></div>' : '') + '</div>') + '<div class="pac">' + (x.act ? bouton(x.act, or ? 'pri' : '') : '') + '</div>' + (x.grand ? CHEV : '<span></span>') + (on ? '<div class="pdet" id="pr-' + x.k + '"></div>' : '') + '</section>';
+  }
+  function dessiner() {
+    const box = $('#stRows'); if (!box || !LG || !LG.items || !box.clientWidth) return;
+    charts = new Map();
+    const it = LG.items, ouv = it.find(x => x.grand && x.k === F.ouv[F.tab]) || null, or = ouv && ouv.act ? ouv : it.find(x => x.act), n = it.length;
+    const etroit = getComputedStyle(box).getPropertyValue('--et').trim() === '1', haut = window.innerHeight - (box.getBoundingClientRect().top + window.scrollY) - (parseFloat(getComputedStyle(box.parentNode).paddingBottom) || 0);
+    const H = Math.max(124, Math.min(196, Math.floor((haut - (n - 1) * 10) / n))); // une page tient sur un écran
+    box.style.setProperty('--ph', H + 'px');
+    box.innerHTML = it.map(x => rangee(x, x === ouv, x === or)).join('');
+    it.forEach(x => {
+      const z = box.querySelector('[data-row="' + x.k + '"] ' + (x === ouv ? '.pdet' : '.pch')); if (!z) return;
+      const c = z.previousElementSibling, t = x !== ouv && c ? c.offsetHeight + 3 : 0; // la légende peut prendre deux lignes en petite fenêtre
+      z.innerHTML = x === ouv ? x.grand(z.clientWidth) : x.mini(z.clientWidth, etroit ? 124 : Math.max(box.clientWidth < 980 ? 94 : 0, H - 26 - t));
+    });
+    monter(box);
+  }
+  // ouvrir ou fermer une ligne : elle ne bouge pas à l'écran, puis la page descend si le détail dépasse
+  function basculer(k) {
+    const sel = '[data-row="' + k + '"]', a = view.querySelector(sel); if (!a) return;
+    const y0 = a.getBoundingClientRect().top, foc = document.activeElement && document.activeElement.classList.contains('pq'), on = F.ouv[F.tab] !== k;
+    F.ouv[F.tab] = on ? k : null; cacherTip(); dessiner();
+    const b = view.querySelector(sel); if (!b) return;
+    if (foc) { const q = b.querySelector('.pq'); if (q) q.focus({ preventScroll: true }); }
+    window.scrollBy(0, b.getBoundingClientRect().top - y0);
+    if (!on) return;
+    const r = b.getBoundingClientRect(), bas = r.bottom + 14 + (parseFloat(getComputedStyle(document.body).paddingBottom) || 0) - window.innerHeight, d = Math.min(bas, r.top - 12);
+    if (d > 0) window.scrollBy({ top: d, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
+  }
 
   /* ---------- rendu ---------- */
+  const cleDe = e => !e || !e.dataset ? null : e.dataset.sttab ? '[data-sttab="' + e.dataset.sttab + '"]' : e.dataset.v && e.parentNode.dataset.sf ? '[data-sf="' + e.parentNode.dataset.sf + '"] [data-v="' + e.dataset.v + '"]' : e.classList.contains('pq') ? '[data-row="' + e.closest('[data-row]').dataset.row + '"] .pq' : null;
   function render() {
-    dirty = false; charts = new Map();
     const wrap = $('#stWrap'); if (!wrap) return;
     const L = RP.lib && RP.lib.L;
-    if (!L || !L.games.length) { wrap.innerHTML = '<div class="card"><h2>Statistiques</h2><p>Récupère d\'abord tes parties dans Parties : les statistiques portent sur toute ta bibliothèque.</p><button class="btn pri" data-go="parties">Aller aux parties</button></div>'; return; }
-    const { counts, list } = scope(), D = compute(list);
-    const cw = Math.max(320, (wrap.clientWidth || 1100) / (wrap.clientWidth > 900 ? 2 : 1) - 34);
-    let h = '<div class="lfilters stf"><div class="seg" data-sf="cls">' + CLS.filter(c => counts[c]).concat(Object.keys(counts).length > 1 ? ['all'] : []).map(c => '<button data-v="' + c + '" aria-pressed="' + (F.cls === c) + '">' + CLS_FR[c] + '</button>').join('') + '</div>' +
-      '<div class="seg" data-sf="per">' + [['30j', '30 jours'], ['3m', '3 mois'], ['12m', '12 mois'], ['all', 'Tout']].map(([v, l]) => '<button data-v="' + v + '" aria-pressed="' + (F.per === v) + '">' + l + '</button>').join('') + '</div>' +
-      '<span class="note">' + nfmt(D.n) + ' parties, dont ' + nfmt(D.an.length) + ' analysées' + '' + '</span></div>';
-    h += '<div class="seg sttabs" role="tablist">' + [['vue', 'Vue d\'ensemble'], ['pendule', 'Ta pendule'], ['tour', 'Tournants']].map(([k, l]) => '<button role="tab" data-sttab="' + k + '" aria-selected="' + (F.tab === k) + '">' + l + '</button>').join('') + '</div>';
-    if (!D.n) { wrap.innerHTML = h + '<div class="card"><p class="note">Aucune partie sur cette période.</p></div>'; bindFilters(); return; }
-    if (F.tab === 'pendule') {
-      const oc = F.cls === 'rapid' ? 'blitz' : F.cls === 'blitz' || F.cls === 'bullet' ? 'rapid' : null;
-      const other = oc ? { fr: CLS_FR[oc].toLowerCase(), list: scope(oc).list } : null;
-      wrap.innerHTML = h + PD.section(list, { cls: F.cls, clsFr: (CLS_FR[F.cls] || '').toLowerCase(), other, cw });
-      return;
-    }
-    if (F.tab === 'tour') { wrap.innerHTML = h + TR.section(list, { cls: F.cls, cw }); return; } // v31 : Tournants (tournants.js)
-    // tuiles
-    const rat = F.cls !== 'all' ? D.rating[F.cls] : null, r0 = rat && rat.length ? rat[0][1] : null, r1 = rat && rat.length ? rat[rat.length - 1][1] : null;
-    const score = (D.w + D.d / 2) / D.n;
-    h += '<div class="kpis">' +
-      '<div class="kpi"><i>Parties</i><b>' + nfmt(D.n) + '</b><span>' + gnp(D.w, D.d, D.l) + '</span>' + wdlBar(D.w, D.d, D.l) + '</div>' +
-      '<div class="kpi"><i>Score</i><b>' + pct(score) + '</b><span>gains + moitié des nulles</span></div>' +
-      (r1 != null ? '<div class="kpi"><i>Classement ' + CLS_FR[F.cls].toLowerCase() + '</i><b>' + r1 + '</b><span class="' + (r1 - r0 > 0 ? 'up' : r1 - r0 < 0 ? 'down' : '') + '">' + (r1 - r0 > 0 ? '+' : '') + (r1 - r0) + ' sur la période</span></div>' : '') +
-      '<div class="kpi"><i>Précision moyenne</i><b>' + fmt1(D.accMean) + '</b><span>' + (D.accOpp != null ? 'adversaires ' + fmt1(D.accOpp) : 'aucune partie analysée') + '</span></div>' +
-      '<div class="kpi"><i>Gaffes par partie</i><b>' + (D.an.length ? RP.fmtNum(D.blunders / D.an.length, 1) : '-') + '</b><span>' + (D.an.length ? 'et ' + RP.fmtNum(D.mistakes / D.an.length, 1) + (D.mistakes / D.an.length >= 1.95 ? ' erreurs, ' : ' erreur, ') + RP.fmtNum(D.misses / D.an.length, 1) + (D.misses / D.an.length >= 1.95 ? ' coups manqués' : ' coup manqué') : '') + '</span></div></div>';
-    // ce qui ressort
-    const ins = insights(D);
-    if (ins.length) h += '<section class="card"><div class="card-h"><h3>Ce qui ressort</h3><span class="note">calculé sur la période et la cadence choisies</span></div><ul class="stins">' + ins.map(x => '<li><span>' + x.html + '</span>' + (x.btn ? '<button class="btn sm" data-ins="' + esc(JSON.stringify(x.act)) + '">' + esc(x.btn) + '</button>' : '') + '</li>').join('') + '</ul></section>';
-    // graphiques
-    h += '<div class="stgridc">';
-    const rs = Object.keys(D.rating).filter(c => D.rating[c].length > 1).map(c => ({ key: c, name: CLS_FR[c], color: SER[c], pts: D.rating[c], label: CLS_FR[c] + ' ' + D.rating[c][D.rating[c].length - 1][1] }));
-    h += chartBox('stRating', 'Classement', rs.length > 1 ? '' : 'après chaque partie', lineChart(cw, { series: rs, endLabels: true, tipFmt: v => String(Math.round(v)), aria: 'Évolution du classement', h: 210 }) + (rs.length > 1 ? '<div class="stleg">' + rs.map(se => '<span><i style="background:' + se.color + '"></i>' + esc(se.name) + '</span>').join('') + '</div>' : ''));
-    const accPts = D.acc.map(x => [x[0], x[1]]);
-    h += chartBox('stAcc', 'Précision', accPts.length ? 'moyenne sur 10 parties' : '', lineChart(cw, { series: [{ key: 'g', name: 'Partie', color: 'var(--s1)', pts: accPts, dots: true, line: false }, { key: 'm', name: 'Moyenne sur 10 parties', color: 'var(--s1)', pts: rolling(accPts, 10), label: accPts.length ? fmt1(rolling(accPts, 10).slice(-1)[0][1]) : '' }], yMin: 0, yMax: 100, endLabels: true, yFmt: v => v, tipFmt: v => fmt1(v), aria: 'Précision par partie', h: 210 }));
-    // matériel laissé en prise : l'erreur la plus coûteuse aux petits niveaux, suivie dans le temps
-    const piecePts = D.an.map(G => [G.end, (G.an.err || []).filter(e => e.t === 'piece').length]);
-    if (piecePts.length >= 5) {
-      const roll = rolling(piecePts, 10), last = roll[roll.length - 1][1];
-      h += chartBox('stPiece', 'Matériel laissé en prise', 'par partie, moyenne glissante sur 10 parties', lineChart(cw, { series: [{ key: 'm', name: 'Moyenne sur 10 parties', color: 'var(--s1)', pts: roll, label: RP.fmtNum(last, 1) + ' / partie' }], yMin: 0, endLabels: true, yFmt: v => RP.fmtNum(v, Number.isInteger(v) ? 0 : 1), tipFmt: v => RP.fmtNum(v, 1) + ' par partie', aria: 'Matériel laissé en prise par partie, moyenne sur 10 parties', h: 190 }));
-    }
-    h += chartBox('stPhase', 'Précision par phase', D.an.length ? 'toi et tes adversaires, sur les mêmes parties' : '', barChart(cw, { cats: PH, series: [{ name: 'Toi', color: 'var(--s1)', vals: D.ph.map(p => p.me) }, { name: 'Adversaires', color: 'var(--s2)', vals: D.ph.map(p => p.opp) }], yMin: 0, yMax: 100, valueLabels: true, yFmt: v => Math.round(v), tipFmt: v => fmt1(v), aria: 'Précision par phase' }));
-    const nA = D.an.length, typeRows = TYPES.map(t => ({ label: TYPE_TXT[t], v: nA ? D.byType[t] / nA * 10 : 0, tip: D.byType[t] + ' fois sur ' + nA + ' parties analysées', t })).sort((a, b) => b.v - a.v);
-    h += chartBox('stErr', 'Tes erreurs, par type', nA ? 'erreurs, gaffes et coups manqués pour 10 parties' : '', nA ? hbars(typeRows, { fmt: v => RP.fmtNum(v, 1), color: 'var(--s1)' }) + '<p class="note">Par phase : ' + PH.map((p, k) => p.toLowerCase() + ' ' + D.errPhase[k]).join(', ') + ' (sur ' + nfmt(D.errs.length) + ').</p>' : '<p class="note">Pas encore de partie analysée.</p>');
-    // motifs tactiques
-    let mb = '';
-    if (!nA) mb = '<p class="note">Pas encore de partie analysée.</p>';
-    else if (motifProg) mb = '<p class="note">Lecture des motifs de tes erreurs : ' + motifProg.n + (motifProg.n > 1 ? ' parties' : ' partie') + ' sur ' + motifProg.of + '...</p>';
-    else {
-      const rows = MOT.filter(x => D.mot[x[0]].sub + D.mot[x[0]].miss > 0).sort((a, b) => (D.mot[b[0]].sub + D.mot[b[0]].miss) - (D.mot[a[0]].sub + D.mot[a[0]].miss));
-      mb = rows.length ? '<table class="sttab stmot"><thead><tr><th>Motif</th><th title="Le motif que ton coup permettait à l\'adversaire">Tu l\'as permis</th><th title="Le motif que le meilleur coup jouait">Tu l\'as manqué</th><th></th></tr></thead><tbody>' +
-        rows.map(x => { const v = D.mot[x[0]]; return '<tr><td>' + esc(x[1]) + '</td><td class="n" title="' + v.sub + ' fois">' + (v.sub ? RP.fmtNum(v.sub / nA * 10, 1) : '-') + '</td><td class="n" title="' + v.miss + ' fois">' + (v.miss ? RP.fmtNum(v.miss / nA * 10, 1) : '-') + '</td><td class="n">' + (x[2] ? '<button class="btn sm" data-mth="' + x[2] + '">Puzzles</button>' : '') + '</td></tr>'; }).join('') + '</tbody></table>' +
-        '<p class="note">Permis : l\'adversaire pouvait en profiter. Manqué : tu pouvais le jouer.</p>'
-        : '<p class="note">Aucun motif tactique repéré dans tes erreurs sur cette sélection.</p>';
-    }
-    h += chartBox('stMotif', 'Motifs tactiques de tes erreurs', nA ? 'pour 10 parties analysées' : '', mb);
-    // temps
-    let tb = '';
-    if (D.timed) {
-      tb += barChart(cw, { cats: PH, series: [{ name: 'Temps par coup', color: 'var(--s3)', vals: D.tPhase }], valueLabels: true, yFmt: v => (Number.isInteger(v) ? v : RP.fmtNum(v, 1)) + ' s', labFmt: v => RP.fmtNum(v, v < 10 ? 1 : 0) + ' s', tipFmt: v => RP.fmtNum(v, 1) + ' s', aria: 'Temps moyen par coup selon la phase', h: 170 });
-      tb += '<div class="stfacts"><div><b>' + pct(D.trouble / D.timed) + '</b><span>des parties finissent avec moins de 10 % du temps</span></div><div><b>' + D.timeouts + '</b><span>défaite' + (D.timeouts > 1 ? 's' : '') + ' au temps</span></div>' +
-        (D.lowRate != null && D.movesLow >= 15 ? '<div><b>' + RP.fmtNum(D.lowRate, 1) + '</b><span>erreurs pour 100 coups joués en manque de temps, contre ' + RP.fmtNum(D.normRate, 1) + ' le reste du temps</span></div>' : '') +
-        (D.spentErr != null && D.spentN >= 5 ? '<div><b>' + RP.fmtNum(D.spentErr, 1) + ' s</b><span>de réflexion sur tes erreurs, contre ' + RP.fmtNum(D.spentAll, 1) + ' s sur tous tes coups</span></div>' : '') + '</div>';
-      tb += '<div class="cbtns" style="margin-top:10px"><button class="btn sm" data-sttab="pendule">Diagnostic de ta pendule</button></div>';
-    } else tb = '<p class="note">Pas de partie à la pendule sur cette sélection.</p>';
-    h += chartBox('stTime', 'Gestion du temps', D.timed ? 'temps moyen par coup, selon la phase' : '', tb);
-    h += chartBox('stHours', 'Score selon le moment', 'part des points gagnés, heure de fin de partie', barChart(cw, { cats: D.hours.map(x => x.name), series: [{ name: 'Score', color: 'var(--s1)', vals: D.hours.map(x => x.n >= 3 ? x.score * 100 : null) }], yMin: 0, yMax: 100, valueLabels: true, yFmt: v => Math.round(v) + ' %', tipFmt: (v, i) => Math.round(v) + ' % sur ' + D.hours[i].n + ' parties', aria: 'Score selon le moment de la journée', h: 190 }) + '<p class="note">' + D.hours.map(x => x.name + ' : ' + x.n + ' partie' + (x.n > 1 ? 's' : '')).join(', ') + '.</p>');
-    h += '</div>';
-    // ouvertures
-    h += '<div class="stgridc">' + ['w', 'b'].map(c => {
-      const rows = [...D.open[c].values()].sort((a, b) => b.n - a.n).slice(0, 10);
-      return '<section class="card"><div class="card-h"><h3>Ouvertures avec les ' + (c === 'w' ? 'Blancs' : 'Noirs') + '</h3><span class="note">clique une ligne pour voir les parties</span></div>' +
-        (rows.length ? '<table class="sttab"><thead><tr><th>Ouverture</th><th>Parties</th><th>Résultats</th><th>Score</th><th>Précision</th></tr></thead><tbody>' + rows.map(o => '<tr data-op="' + esc(o.fam) + '" data-col="' + c + '"><td>' + esc(RC.frOpening(o.fam)) + '</td><td class="n">' + o.n + '</td><td>' + wdlBar(o.w, o.d, o.l) + '</td><td class="n">' + pct((o.w + o.d / 2) / o.n) + '</td><td class="n">' + (o.acc.length ? fmt1(mean(o.acc)) : '-') + '</td></tr>').join('') + '</tbody></table>' : '<p class="note">Pas encore d\'ouverture reconnue.</p>') + '</section>';
-    }).join('') + '</div>';
-    wrap.innerHTML = h;
-    bindFilters();
+    if (!L || !L.games.length) { LG = null; wrap.innerHTML = '<div class="card"><h2>Statistiques</h2><p>Récupère d\'abord tes parties dans Parties : les statistiques portent sur toute ta bibliothèque.</p><button class="btn pri" data-go="parties">Aller aux parties</button></div>'; return; }
+    const { counts, list } = scope(), y = window.scrollY, foc = wrap.contains(document.activeElement) ? cleDe(document.activeElement) : null, an = list.filter(G => G.an).length;
+    const oc = F.cls === 'rapid' ? 'blitz' : F.cls === 'blitz' || F.cls === 'bullet' ? 'rapid' : null;
+    LG = !list.length ? { msg: 'Aucune partie sur cette période.' } : F.tab === 'pendule' ? PD.lignes(list, { cls: F.cls, clsFr: (CLS_FR[F.cls] || '').toLowerCase(), other: oc ? { fr: CLS_FR[oc].toLowerCase(), list: scope(oc).list } : null }) : F.tab === 'tour' ? TR.lignes(list) : vue(list);
+    const seg = (sf, nom, L2, on) => '<div class="seg" data-sf="' + sf + '" role="group" aria-label="' + nom + '">' + L2.map(([v, l]) => '<button data-v="' + v + '" aria-pressed="' + (on === v) + '">' + l + '</button>').join('') + '</div>';
+    const info = LG.info || [pl(list.length, 'partie'), an ? pl(an, 'analysée') : 'aucune analysée'];
+    wrap.innerHTML = '<div class="phead"><div class="seg sttabs" role="tablist" aria-label="Statistiques">' + [['vue', 'Vue d\'ensemble'], ['pendule', 'Ta pendule'], ['tour', 'Tournants']].map(([k, l]) => '<button role="tab" data-sttab="' + k + '" aria-selected="' + (F.tab === k) + '">' + l + '</button>').join('') + '</div>' +
+      seg('cls', 'Cadence', CLS.filter(c => counts[c]).concat(Object.keys(counts).length > 1 ? ['all'] : []).map(c => [c, CLS_FR[c]]), F.cls) + seg('per', 'Période', [['30j', '30 jours'], ['3m', '3 mois'], ['12m', '12 mois'], ['all', 'Tout']], F.per) +
+      '<p class="note">' + info.map(t => '<span>' + esc(t) + '</span>').join('') + '</p></div>' + (LG.items ? '<div class="piste" id="stRows"></div>' : '<div class="card"><p class="note"' + (LG.id ? ' id="' + LG.id + '"' : '') + '>' + esc(LG.msg) + '</p></div>');
+    dessiner();
+    if (foc) { const f = wrap.querySelector(foc); if (f) f.focus({ preventScroll: true }); }
+    if (window.scrollY !== y) window.scrollTo(0, y);
   }
-  function insights(D) {
-    const out = [], nA = D.an.length;
-    if (nA >= 5) {
-      const ph = D.ph.map((p, k) => ({ k, me: p.me, opp: p.opp, moves: p.moves })).filter(p => p.me != null && p.moves >= 15);
-      if (ph.length >= 2) {
-        const worst = ph.slice().sort((a, b) => (a.me - (a.opp || a.me)) - (b.me - (b.opp || b.me)) || a.me - b.me)[0];
-        const gap = worst.opp != null ? worst.me - worst.opp : null, lowest = Math.min(...ph.map(p => p.me));
-        if ((gap != null && gap <= -1.5) || (gap == null && worst.me <= lowest && Math.max(...ph.map(p => p.me)) - worst.me >= 3)) out.push({ html: 'Ta phase la plus fragile : <b>' + PH[worst.k].toLowerCase() + '</b>, précision ' + fmt1(worst.me) + (worst.opp != null ? ' contre ' + fmt1(worst.opp) + ' pour tes adversaires' + (gap < 0 ? ' (' + fmt1(gap) + ')' : '') : '') + '.', btn: 'Puzzles de cette phase', act: { v: 'puzzles', phase: worst.k } });
-      }
-      const top = TYPES.map(t => [t, D.byType[t]]).filter(x => x[0] !== 'jeu').sort((a, b) => b[1] - a[1])[0];
-      if (top && top[1] >= 3) out.push({ html: 'Erreur la plus fréquente : <b>' + TYPE_TXT[top[0]].toLowerCase() + '</b>, ' + top[1] + ' fois en ' + nA + ' parties.', btn: top[0] === 'piece' ? 'Voir la punition en puzzles' : 'Retravailler ces positions', act: top[0] === 'piece' ? { v: 'puzzles', type: 'piece', ex: 'punish' } : { v: 'puzzles', type: top[0] } });
-      // finales gagnantes (au moins 2 pions d'avance au début de la finale) qui n'ont pas été gagnées
-      const fw = D.an.filter(G => G.an.fin && G.an.fin.v != null && (RC.isMate(G.an.fin.v) ? G.an.fin.v > 0 : G.an.fin.v >= 200));
-      if (fw.length >= 5) { const w = fw.filter(G => G.res === 'win').length; if (w / fw.length < 0.8) out.push({ html: 'Finales gagnantes : tu en convertis <b>' + pct(w / fw.length) + '</b> (' + w + ' sur ' + fw.length + ').', btn: 'Travailler les finales', act: { v: 'finales' } }); }
-    }
-    const ops = ['w', 'b'].flatMap(c => [...D.open[c].values()].filter(o => o.n >= 5).map(o => Object.assign({ c }, o)));
-    if (ops.length >= 2) {
-      const worst = ops.sort((a, b) => (a.w + a.d / 2) / a.n - (b.w + b.d / 2) / b.n)[0];
-      out.push({ html: 'Ouverture la plus difficile : <b>' + esc(RC.frOpening(worst.fam)) + '</b> avec les ' + (worst.c === 'w' ? 'Blancs' : 'Noirs') + ', ' + pct((worst.w + worst.d / 2) / worst.n) + ' de score sur ' + worst.n + ' parties.', btn: 'Voir ces parties', act: { v: 'parties', q: worst.fam, col: worst.c } });
-    }
-    if (D.lowRate != null && D.normRate != null && D.movesLow >= 20 && D.lowRate > D.normRate * 1.5) out.push({ html: 'En manque de temps, tu fais <b>' + RP.fmtNum(D.lowRate / Math.max(0.1, D.normRate), 1) + ' fois plus</b> d\'erreurs par coup. Garder du temps pour la fin de partie rapporterait des points.' });
-    if (D.spentErr != null && D.spentAll != null && D.spentN >= 8 && D.spentErr < D.spentAll * 0.8) out.push({ html: 'Tes erreurs sont jouées <b>vite</b> : ' + RP.fmtNum(D.spentErr, 1) + ' s en moyenne contre ' + RP.fmtNum(D.spentAll, 1) + ' s pour tes coups en général. Le mode Calcul à l\'aveugle de la revue sert justement à travailler ces moments.' });
-    if (D.timeouts >= 3 && D.timeouts / Math.max(1, D.l) >= 0.2) out.push({ html: '<b>' + D.timeouts + ' défaites au temps</b>, soit ' + pct(D.timeouts / D.l) + ' de tes défaites.', btn: 'Ta pendule', act: { v: 'pendule' } });
-    if (nA >= 5 && D.mot) { // motif qui coûte le plus (hors pièce en prise, déjà suivie par le type d'erreur)
-      const top = MOT.filter(x => x[0] !== 'prise' && x[2]).map(x => [x, D.mot[x[0]].sub + D.mot[x[0]].miss]).sort((a, b) => b[1] - a[1])[0];
-      if (top && top[1] >= 3) out.push({ html: 'Motif tactique qui revient le plus : <b>' + esc(MOT_ART[top[0][0]]) + '</b> (permis ' + D.mot[top[0][0]].sub + ' fois, manqué ' + D.mot[top[0][0]].miss + ' fois, en ' + nA + ' parties).', btn: 'Puzzles : ' + top[0][1].split(',')[0].toLowerCase(), act: { v: 'theme', t: top[0][2] } });
-    }
-    const nf = RP.explorer && RP.explorer.dueSaved ? RP.explorer.dueSaved() : 0;
-    if (nf) out.unshift({ html: 'Ouvertures : <b>' + nf + (nf > 1 ? ' fiches' : ' fiche') + ' à réviser</b> aujourd\'hui.', btn: 'Réviser mes fiches', act: { v: 'fiches' } });
-    return out.slice(0, 5);
-  }
-  function bindFilters() { /* délégation posée une fois plus bas */ }
 
   /* ---------- événements ---------- */
   view.addEventListener('click', e => {
@@ -6970,59 +7066,56 @@ function initStats() {
     const ins = e.target.closest('[data-ins]');
     if (ins) {
       const a = JSON.parse(ins.dataset.ins);
-      if (a.v === 'parties' && RP.lib && RP.lib.filter) RP.lib.filter({ q: a.q, col: a.col, cls: F.cls === 'all' ? 'all' : F.cls });
+      if (a.v === 'parties' && RP.lib && RP.lib.filter) RP.lib.filter({ q: a.q, col: a.col, cls: F.cls });
       else if (a.v === 'puzzles') { RP.showView('puzzles'); if (RP.puzzles && RP.puzzles.startMine) RP.puzzles.startMine({ type: a.type, phase: a.phase, ex: a.ex }); }
-      else if (a.v === 'finales') { RP.showView('finales'); if (RP.finales && RP.finales.showMine) RP.finales.showMine(); }
       else if (a.v === 'fiches' && RP.explorer && RP.explorer.showFiches) RP.explorer.showFiches();
-      else if (a.v === 'theme') themePuzzles(a.t);
-      else if (a.v === 'pendule') setTab('pendule');
+      else if (a.v === 'an') analyser(a.ids);
       return;
     }
-    const mt = e.target.closest('[data-mth]'); if (mt) { themePuzzles(mt.dataset.mth); return; }
-    const tr = e.target.closest('tr[data-op]'); if (tr && RP.lib && RP.lib.filter) RP.lib.filter({ q: tr.dataset.op, col: tr.dataset.col, cls: F.cls === 'all' ? 'all' : F.cls });
+    const mt = e.target.closest('[data-mth]'); if (mt) { RP.showView('puzzles'); if (RP.puzzles && RP.puzzles.startTheme) RP.puzzles.startTheme(mt.dataset.mth); return; }
+    const op = e.target.closest('[data-op]'); if (op && RP.lib && RP.lib.filter) { RP.lib.filter({ q: op.dataset.op, col: op.dataset.col, cls: F.cls }); return; }
+    // toute la ligne s'ouvre et se ferme, sauf son détail et ses boutons
+    const r = e.target.closest('.prow.clic'); if (r && !e.target.closest('.pdet,button:not(.pq)') && !String(window.getSelection() || '')) basculer(r.dataset.row);
   });
+  function analyser(ids) { if (RP.lib && RP.lib.startIds) { RP.lib.startIds(ids); RP.toast('Analyse lancée : ' + pl(ids.length, 'partie') + ', suivie dans Parties.'); } }
   function setTab(t) { F.tab = TABS.includes(t) ? t : 'vue'; RP.store.set('st.tab', F.tab); render(); window.scrollTo(0, 0); }
-  // Ta pendule : diagnostic du temps (pendule.js), avec les graphiques de cette page
-  const PD = initPendule({ lineChart, barChart, chartBox, refresh: () => { if (RP.view === 'stats' && F.tab === 'pendule') render(); } });
+  // Ta pendule (pendule.js) et Tournants (tournants.js) donnent leurs lignes, avec les graphiques d'ici
+  const X = { ligne, barres, rangs, ecarts, faits, duo, demi, cap, act, bouton, plateau, family, nomOuv, jour, dateShort, tempsDe, sansAnalyse, analyser, n1, nfmt, pct, pl, sum, mean, COUL, MOIS };
+  const PD = initPendule(Object.assign({ refresh: () => { if (RP.view === 'stats' && F.tab === 'pendule') render(); } }, X));
   RP.pendule = PD; // seuils et durées, repris par la pendule de la revue (app.js)
-  // v31 : Tournants (avantages gâchés, défaites express, après l'ouverture, première gaffe)
-  const TR = initTournants({ barChart, hbars, family, refresh: () => { if (RP.view === 'stats' && F.tab === 'tour') render(); } });
-  RP.stats = { pendule: cls => { if (cls) F.cls = cls; F.tab = 'pendule'; RP.store.set('st.tab', 'pendule'); RP.showView('stats'); }, _test: { PD, F, TR } };
-  function themePuzzles(t) { RP.showView('puzzles'); if (RP.puzzles && RP.puzzles.startTheme) RP.puzzles.startTheme(t); }
+  const TR = initTournants(Object.assign({ refresh: () => { if (RP.view === 'stats' && F.tab === 'tour') render(); } }, X));
+  RP.stats = { pendule: cls => { if (cls) F.cls = cls; F.tab = 'pendule'; RP.store.set('st.tab', 'pendule'); RP.showView('stats'); }, _test: { PD, F, TR, compute, scope, render, lignes: () => LG, vue } };
   const tip = $('#stTip');
-  function showTip(html, x, y) { tip.innerHTML = html; tip.hidden = false; const r = tip.getBoundingClientRect(); tip.style.left = Math.min(window.innerWidth - r.width - 8, x + 14) + 'px'; tip.style.top = Math.max(8, y - r.height - 10) + 'px'; }
+  function cacherTip() { tip.hidden = true; view.querySelectorAll('.stcross').forEach(l => { l.style.display = 'none'; }); }
+  function showTip(html, x, y) { tip.innerHTML = html; tip.hidden = false; const r = tip.getBoundingClientRect(); tip.style.left = Math.max(8, Math.min(window.innerWidth - r.width - 8, x + 14)) + 'px'; tip.style.top = Math.max(8, y - r.height - 10) + 'px'; }
   view.addEventListener('pointermove', e => {
     const hb = e.target.closest('[data-tip]');
     if (hb && hb.dataset.tip) { showTip(esc(hb.dataset.tip), e.clientX, e.clientY); return; }
-    const svg = e.target.closest('svg[data-chart]'); const c = svg && charts.get(svg.dataset.chart);
-    if (!c) { tip.hidden = true; view.querySelectorAll('.stcross').forEach(l => { l.style.display = 'none'; }); return; }
-    const r = svg.getBoundingClientRect(), sx = (e.clientX - r.left) * c.W / r.width;
+    const g = e.target.closest('svg[data-chart]'), c = g && charts.get(g.dataset.chart);
+    if (!c) { if (!tip.hidden) cacherTip(); return; }
+    const r = g.getBoundingClientRect(), sx = (e.clientX - r.left) * c.w / r.width;
     let best = null;
-    c.o.series.forEach(se => se.pts.forEach(p => { const d = Math.abs(c.X(p[0]) - sx); if (!best || d < best.d) best = { d, t: p[0] }; }));
+    c.S.forEach(q => q.pts.forEach(p => { const d = Math.abs(c.X(p[0]) - sx); if (!best || d < best.d) best = { d, t: p[0] }; }));
     if (!best) return;
-    const line = svg.querySelector('.stcross'); line.style.display = ''; line.setAttribute('x1', c.X(best.t)); line.setAttribute('x2', c.X(best.t));
-    const rows = c.o.series.map(se => { let q = null; se.pts.forEach(p => { if (!q || Math.abs(p[0] - best.t) < Math.abs(q[0] - best.t)) q = p; }); return q && Math.abs(c.X(q[0]) - c.X(best.t)) < 30 ? '<div><i style="background:' + se.color + '"></i><b>' + esc(c.o.tipFmt ? c.o.tipFmt(q[1]) : c.o.yFmt ? c.o.yFmt(q[1]) : Math.round(q[1] * 10) / 10) + '</b> ' + esc(se.name) + '</div>' : ''; }).join('');
+    const l = g.querySelector('.stcross'); l.style.display = ''; l.setAttribute('x1', c.X(best.t)); l.setAttribute('x2', c.X(best.t));
+    const rows = c.S.map(q => { let z = null; q.pts.forEach(p => { if (!z || Math.abs(p[0] - best.t) < Math.abs(z[0] - best.t)) z = p; }); return z && Math.abs(c.X(z[0]) - c.X(best.t)) < 30 ? '<div><i style="background:' + q.color + '"></i><b>' + esc(c.o.tip ? c.o.tip(z[1]) : Math.round(z[1] * 10) / 10) + '</b> ' + esc(q.name) + '</div>' : ''; }).join('');
     showTip('<div class="tt-d">' + esc(c.o.xTip ? c.o.xTip(best.t) : dateShort(best.t)) + '</div>' + rows, e.clientX, e.clientY);
   });
-  view.addEventListener('pointerleave', () => { tip.hidden = true; view.querySelectorAll('.stcross').forEach(l => { l.style.display = 'none'; }); });
+  view.addEventListener('pointerleave', cacherTip);
 }
 
-/* Ta pendule (Statistiques, onglet « Ta pendule ») : diagnostic de ta gestion du temps, cadence par cadence.
-   Pendules lues dans les PGN de la bibliothèque (une fois par session) : ta pendule et celle de ton adversaire coup après
-   coup, la vitesse de tes coups, les parties perdues au temps (et le matériel qu'il te restait), ton score quand ta pendule
-   passe sous le seuil, puis, sur les parties analysées, tes erreurs selon ton temps de réflexion et selon ta pendule, et
-   comparées à l'autre cadence. Ensuite l'entraînement adapté : réflexes au rythme blitz (5 s par position), parties
-   contre Maia à ta cadence, fiches d'ouvertures si l'ouverture te coûte du temps, analyse des parties qui manquent.
-   Branché dans stats.js : X donne les graphiques et la navigation. */
+/* Ta pendule (page de Statistiques) : ta gestion du temps, à une cadence à la fois.
+   Pendules lues dans les PGN de la bibliothèque (une fois par session). Quatre lignes (v62) : les parties perdues au temps,
+   ta pendule et la leur coup après coup, tes débuts, tes erreurs selon ton temps de réflexion et selon ta pendule. Chaque
+   ligne a son bouton quand il y a quelque chose à travailler : Maia à ta cadence avec un objectif, fiches d'ouvertures,
+   réflexes à 5 s par position, analyse des parties qui manquent. X (stats.js) donne les graphiques et les outils. */
 function initPendule(X) {
   'use strict';
-  const RP = window.RP, esc = RP.esc;
-  const sum = a => a.reduce((x, y) => x + y, 0), mean = a => a.length ? sum(a) / a.length : null;
-  const n1 = x => RP.fmtNum(x, 1), r0 = x => String(Math.round(x));
-  const pl = (n, a, b) => n + ' ' + (n > 1 ? (b || a + 's') : a);
-  const pct = (a, b) => b ? Math.round(100 * a / b) + ' %' : '-';
+  const RP = window.RP, esc = RP.esc, { sum, mean, n1, pl, pct, nfmt } = X;
+  const r0 = x => String(Math.round(x));
   const ERRC = new Set(['blunder', 'mistake', 'miss']);
   const MIN_AN = 8; // parties analysées à cette cadence pour parler de tes erreurs
+  const PACE = ['1-10', '11-20', '21-30', '31-40', '41+']; // temps par coup, par tranche de dix coups
 
   /* ---------- seuils, à l'échelle de la cadence (repères donnés pour 3 min) ---------- */
   const NICE = [0.5, 1, 2, 3, 5, 7, 10, 15, 20, 30, 45, 60, 90, 120, 180, 240, 300, 600, 900, 1200, 1800];
@@ -7054,7 +7147,7 @@ function initPendule(X) {
   function compute(games, base, inc) {
     const SE = edges(base, [1, 2, 5, 10, 20]), CE = edges(base, [10, 20, 30, 60]), lowT = CE[1];
     const R = { base, inc, SE, CE, lowT, n: 0, an: 0, lostT: 0, wonT: 0, lostTmat: 0, lostTknown: 0, w: 0, d: 0, l: 0,
-      curve: [], first: { me: [], op: [] }, hist: { me: SE.map(() => 0).concat(0), op: SE.map(() => 0).concat(0) }, long: { me: 0, op: 0 },
+      curve: [], first: { me: [], op: [] }, pace: { me: PACE.map(() => [0, 0]), op: PACE.map(() => [0, 0]) }, hist: { me: SE.map(() => 0).concat(0), op: SE.map(() => 0).concat(0) }, long: { me: 0, op: 0 },
       low: { n: 0, pts: 0 }, high: { n: 0, pts: 0 }, lowMoves: 0, allMoves: 0,
       es: SE.map(() => [0, 0]).concat([[0, 0]]), ec: CE.map(() => [0, 0]).concat([[0, 0]]), anMoves: 0, anErr: 0 };
     const cur = []; // cur[N] = [[toi], [lui]] : pendules après le coup N, sur les mêmes parties
@@ -7076,6 +7169,7 @@ function initPendule(X) {
         if (p < 2 || prev == null) continue; // premier coup : pas de temps de réflexion lisible
         const spent = Math.max(0, prev - v + inc), b = bucket(spent, SE);
         R.hist[mine ? 'me' : 'op'][b]++;
+        const pc = R.pace[mine ? 'me' : 'op'][Math.min(PACE.length - 1, Math.floor((N - 1) / 10))]; pc[0] += spent; pc[1]++;
         if (spent >= SE[SE.length - 1]) R.long[mine ? 'me' : 'op']++;
         if (mine && errs) {
           const bc = bucket(prev, CE), er = errs.has(p) ? 1 : 0;
@@ -7098,9 +7192,8 @@ function initPendule(X) {
     R.errLow = { e: sum(lowB.map(x => x[0])), m: sum(lowB.map(x => x[1])) };
     R.errHigh = { e: sum(highB.map(x => x[0])), m: sum(highB.map(x => x[1])) };
     // coups rapides (sous le 2e seuil : 2 s en 3 min) : part de tes coups et part de tes erreurs
-    const fastB = R.es.slice(0, 2), slowB = R.es.slice(2);
+    const fastB = R.es.slice(0, 2);
     R.fast = { e: sum(fastB.map(x => x[0])), m: sum(fastB.map(x => x[1])) };
-    R.slow = { e: sum(slowB.map(x => x[0])), m: sum(slowB.map(x => x[1])) };
     return R;
   }
   // erreurs pour 100 coups sur les parties analysées d'une liste (tous types d'erreurs, comme la carte des erreurs)
@@ -7110,192 +7203,155 @@ function initPendule(X) {
     return m ? { r: 100 * e / m, n: A.length, acc: mean(A.map(G => G.an.acc)) } : null;
   }
 
-  /* ---------- diagnostic : ce qui ressort, du plus coûteux au moins coûteux ---------- */
-  function findings(R, ctx) {
-    const out = [], low = dur(R.lowT);
-    // au temps
-    if (R.n >= 10) {
-      const p = R.lostT / R.n, mat = R.lostTknown ? (R.lostTmat ? ', dont ' + (R.lostTmat === R.lostT ? 'toutes' : R.lostTmat) + ' sans retard de matériel' : ', toujours avec moins de matériel') : '';
-      if (R.lostT >= 3 && p >= 0.08) out.push({ w: 3 + p * 10, tone: 'bad', k: 'temps', html: '<b>' + pl(R.lostT, 'partie perdue', 'parties perdues') + ' au temps</b> sur ' + R.n + ' (' + pct(R.lostT, R.n) + ')' + mat + '.' + (R.wonT ? ' ' + R.wonT + ' gagnée' + (R.wonT > 1 ? 's' : '') + ' au temps.' : '') });
-      else if (R.lostT) out.push({ w: 0.5, tone: 'ok', k: 'temps', html: 'Au temps, peu de pertes : ' + R.lostT + ' sur ' + R.n + ' parties' + (R.wonT ? ', et ' + R.wonT + ' gagnée' + (R.wonT > 1 ? 's' : '') + ' au temps' : '') + '.' });
-    }
-    // rythme : écart au coup 20 (ou au dernier coup suivi avant)
-    const at = R.at(20) || R.at(15) || R.at(10);
-    if (at) {
-      const N = R.at(20) ? 20 : R.at(15) ? 15 : 10, gap = at.op - at.me, f10 = R.first10;
-      const slow = f10 && f10.me - f10.op >= Math.max(3, R.base * 0.02), open = slow ? 'tes 10 premiers coups te coûtent ' + durLong(f10.me) + ', ' + durLong(f10.me - f10.op) + ' de plus qu\'à eux' : '';
-      if (gap >= R.base * 0.05) out.push({ w: 2 + gap / R.base * 10, tone: 'bad', k: 'rythme', html: '<b>Tu prends du retard à la pendule</b> : au coup ' + N + ', il te reste ' + durLong(at.me) + ', à tes adversaires ' + durLong(at.op) + '.' + (slow ? ' Et ' + open + '.' : '') });
-      else if (gap <= -R.base * 0.05) out.push({ w: 1, tone: 'ok', k: 'rythme', html: 'Tu joues <b>plus vite</b> que tes adversaires : au coup ' + N + ', il te reste ' + durLong(at.me) + ', à eux ' + durLong(at.op) + '.' + (slow ? ' Mais ' + open + '.' : '') });
-      else out.push({ w: slow ? 1.5 : 0.8, tone: slow ? 'bad' : 'ok', k: 'rythme', html: 'Même rythme que tes adversaires au coup ' + N + ' (' + durLong(at.me) + ' pour toi, ' + durLong(at.op) + ' pour eux)' + (slow ? ', mais <b>' + open + '</b>.' : '.') });
-    }
-    // pendule basse : score
-    if (R.low.n >= 5 && R.high.n >= 5) {
-      const sl = R.low.pts / R.low.n, sh = R.high.pts / R.high.n, d = sh - sl;
-      if (d >= 0.15) out.push({ w: 2 + d * 5, tone: 'bad', k: 'basse', html: 'Quand ta pendule passe sous ' + low + ' (' + R.low.n + ' parties sur ' + R.n + '), <b>ton score tombe à ' + pct(R.low.pts, R.low.n) + '</b>, contre ' + pct(R.high.pts, R.high.n) + ' quand tu restes au-dessus.' });
-      else out.push({ w: 0.6, tone: 'ok', k: 'basse', html: 'Sous ' + low + ' à la pendule (' + R.low.n + ' parties sur ' + R.n + '), ton score tient : ' + pct(R.low.pts, R.low.n) + ', contre ' + pct(R.high.pts, R.high.n) + ' au-dessus.' });
-    }
-    // erreurs et pendule basse (coups analysés)
-    if (R.an >= MIN_AN && R.errLow.m >= 30 && R.errHigh.m >= 100) {
-      const a = 100 * R.errLow.e / R.errLow.m, b = 100 * R.errHigh.e / R.errHigh.m, ratio = a / Math.max(0.1, b);
-      if (ratio >= 1.4) out.push({ w: 2 + ratio, tone: 'bad', k: 'err-basse', html: 'Sous ' + low + ', <b>tu fais ' + n1(ratio) + ' fois plus d\'erreurs</b> : ' + n1(a) + ' pour 100 coups (sur ' + R.errLow.m + ' coups), contre ' + n1(b) + ' avec plus de temps.' });
-      else out.push({ w: 1.6, tone: 'info', k: 'err-basse', html: '<b>Tes erreurs ne viennent pas du manque de temps</b> : ' + n1(a) + ' pour 100 coups sous ' + low + ' (sur ' + R.errLow.m + ' coups), ' + n1(b) + ' avec plus de temps (sur ' + R.errHigh.m + '). Elles tombent même quand tu as de quoi réfléchir.' });
-    }
-    // coups rapides : part des coups, part des erreurs
-    if (R.an >= MIN_AN && R.anErr >= 15 && R.fast.m >= 40) {
-      const fe = R.fast.e / R.anErr, fm = R.fast.m / R.anMoves, lim = dur(R.SE[1]);
-      if (fe >= fm * 1.25 && fe >= 0.25) out.push({ w: 2 + fe * 3, tone: 'bad', k: 'rapide', html: '<b>Tes coups joués en moins de ' + lim + ' te coûtent cher</b> : ' + pct(R.fast.e, R.anErr) + ' de tes erreurs, pour ' + pct(R.fast.m, R.anMoves) + ' de tes coups.' });
-      else {
-        const sb = R.es.map((x, k) => ({ k, r: x[1] >= 25 ? x[0] / x[1] : -1 })).sort((x, y) => y.r - x.r)[0], L = bucketLabels(R.SE);
-        const where = sb && sb.r > 0 && sb.k >= 2 ? 'tes erreurs tombent surtout <b>quand tu réfléchis ' + L[sb.k].replace('> ', 'plus de ').replace('-', ' à ') + '</b> : ' + n1(100 * sb.r) + ' pour 100 coups, dans les positions où il y a quelque chose à voir.' : '';
-        if (fe <= fm * 0.8) out.push({ w: 1.2, tone: 'info', k: 'rapide', html: 'Tes coups joués en moins de ' + lim + ' (' + pct(R.fast.m, R.anMoves) + ' de tes coups) sont tes plus sûrs : ' + pct(R.fast.e, R.anErr) + ' de tes erreurs' + (where ? ' ; ' + where : '.') });
-        else if (where) out.push({ w: 1, tone: 'info', k: 'rapide', html: where.charAt(0).toUpperCase() + where.slice(1) });
-      }
-    }
-    // la vitesse : comparaison avec l'autre cadence
-    if (ctx.me && ctx.other && ctx.me.r != null && ctx.other.r != null) {
-      const a = ctx.me.r, b = ctx.other.r;
-      if (a >= b * 1.2) out.push({ w: 1.8 + a / b, tone: 'bad', k: 'cadence', html: 'En ' + ctx.clsFr + ', <b>' + n1(a) + ' erreurs pour 100 coups</b>, contre ' + n1(b) + ' en ' + ctx.otherFr + ' (précision ' + n1(ctx.me.acc) + ' contre ' + n1(ctx.other.acc) + ').' });
-      else if (a <= b * 0.85) out.push({ w: 0.7, tone: 'ok', k: 'cadence', html: 'En ' + ctx.clsFr + ', moins d\'erreurs qu\'en ' + ctx.otherFr + ' : ' + n1(a) + ' pour 100 coups, contre ' + n1(b) + '.' });
-      else out.push({ w: 0.9, tone: 'info', k: 'cadence', html: 'En ' + ctx.clsFr + ', autant d\'erreurs qu\'en ' + ctx.otherFr + ' : ' + n1(a) + ' pour 100 coups, contre ' + n1(b) + '.' });
-    }
-    return out.sort((x, y) => (x.tone === 'ok') - (y.tone === 'ok') || y.w - x.w);
+
+  /* ---------- ce qui coûte du temps ou des points ---------- */
+  function retard(R) { // écart à la pendule au coup 20 (ou au dernier repère atteint avant)
+    const N = [20, 15, 10].find(n => R.at(n)); if (!N) return null;
+    const a = R.at(N), g = a.op - a.me; return { N, me: a.me, op: a.op, mal: g >= R.base * .05, bien: -g >= R.base * .05 };
+  }
+  const debut = R => { const f = R.first10, s = Math.max(3, R.base * .02); return !f ? null : { me: f.me, op: f.op, lent: f.me - f.op >= s, vite: f.op - f.me >= s }; };
+  const basse = R => R.low.n >= 5 && R.high.n >= 5 ? { sous: R.low.pts / R.low.n, sur: R.high.pts / R.high.n, mal: R.high.pts / R.high.n - R.low.pts / R.low.n >= .15 } : null;
+  function pression(R) { // erreurs pendule basse, comparées au reste (coups analysés)
+    if (R.an < MIN_AN || R.errLow.m < 30 || R.errHigh.m < 100) return null;
+    const a = 100 * R.errLow.e / R.errLow.m, b = 100 * R.errHigh.e / R.errHigh.m; return { a, b, f: a / Math.max(.1, b), mal: a / Math.max(.1, b) >= 1.4 };
+  }
+  const maia = (R, lab) => X.act(lab + ' contre Maia', { v: 'maia', tc: R.base + (R.inc ? '+' + R.inc : '') }, 'pd');
+
+  /* ---------- 1. parties perdues au temps ---------- */
+  // les parties par mois, ou par semaine sur une courte période : part perdue et part gagnée au temps
+  function tranches(games, nb) {
+    const mois = t => { const d = new Date(t * 1000); return new Date(d.getFullYear(), d.getMonth(), 1) / 1000; }, lundi = t => { const d = new Date(t * 1000); return new Date(d.getFullYear(), d.getMonth(), d.getDate() - (d.getDay() + 6) % 7) / 1000; };
+    const M = new Map(), par = new Set(games.map(G => mois(G.end))).size > 2 ? mois : lundi;
+    games.forEach(G => { const k = par(G.end), o = M.get(k) || { k, n: 0, p: 0, g: 0 }; o.n++; if (G.how === 'timeout') { if (G.res === 'loss') o.p++; else if (G.res === 'win') o.g++; } M.set(k, o); });
+    return [...M.values()].sort((a, b) => a.k - b.k).slice(-nb).map(o => { const d = new Date(o.k * 1000); return Object.assign(o, par === mois ? { lab: X.MOIS[d.getMonth()], dit: X.MOIS[d.getMonth()] + ' ' + d.getFullYear() } : { lab: X.jour(o.k), dit: 'Semaine du ' + X.jour(o.k) }); });
+  }
+  const FINS = [['var(--bad)', 'perdue au temps'], ['var(--good)', 'gagnée au temps'], ['', 'autre fin']];
+  function fins(R, games, w, h, big) {
+    if (R.n <= 40) return X.cap(big ? 'Tes parties, dans l\'ordre' : 'Tes ' + R.n + ' parties', FINS) + '<div class="pstrip" role="img" aria-label="' + esc(pl(R.lostT, 'perdue', 'perdues') + ' et ' + pl(R.wonT, 'gagnée', 'gagnées') + ' au temps sur ' + R.n) + '">' + games.map(G => '<i' + (G.how !== 'timeout' ? '' : G.res === 'loss' ? ' class="p"' : G.res === 'win' ? ' class="g"' : '') + ' data-tip="' + esc((G.opp && G.opp.u ? G.opp.u + ', ' : '') + X.jour(G.end) + (G.how === 'timeout' ? G.res === 'loss' ? ' : perdue au temps' : G.res === 'win' ? ' : gagnée au temps' : '' : '')) + '"></i>').join('') + '</div>';
+    const T = tranches(games, Math.min(12, Math.max(4, Math.floor(w / 42)))), S = [{ name: 'Perdues', color: 'var(--bad)', vals: T.map(o => 100 * o.p / o.n) }].concat(big ? [{ name: 'Gagnées', color: 'var(--good)', vals: T.map(o => 100 * o.g / o.n) }] : []);
+    return X.cap(big ? 'Fins au temps, sur 100 parties' : 'Parties perdues au temps, sur 100', big ? [['var(--bad)', 'perdues'], ['var(--good)', 'gagnées']] : null) + X.barres(w, h - 22, { cats: T.map(o => o.lab), series: S, tip: i => T[i].dit + ' : ' + T[i].p + ' ' + (T[i].p > 1 ? 'perdues' : 'perdue') + ' et ' + T[i].g + ' ' + (T[i].g > 1 ? 'gagnées' : 'gagnée') + ' au temps, sur ' + pl(T[i].n, 'partie'), aria: 'Parties perdues au temps, par période' });
+  }
+  function lTemps(R, games, lab) {
+    const L = R.lostT, p = L / R.n, m = R.lostTmat, low = dur(R.lowT), b = basse(R), petit = R.n <= 40, t = R.at(30) || R.at(20), mal = (L >= 3 && p >= .08) || (retard(R) || {}).mal || (b || {}).mal || (pression(R) || {}).mal;
+    const mat = !L || !R.lostTknown ? '' : m === 0 ? 'toujours avec moins de matériel' : m === L ? (m > 1 ? 'toutes ' : '') + 'sans retard de matériel' : 'dont ' + nfmt(m) + ' sans retard de matériel';
+    const but = mal && t ? 'Objectif : arriver au coup ' + (R.at(30) ? 30 : 20) + ' avec ' + durLong(Math.max(10, Math.round((Math.max(t.op, t.me) + 3) / 10) * 10)) + '. Tu y es à ' + durLong(t.me) + '.' : R.wonT ? pl(R.wonT, 'gagnée', 'gagnées') + ' au temps.' : ''; // au moins autant que tes adversaires
+    const D = games.filter(G => G.res === 'loss' && G.how === 'timeout').slice(-5).reverse(), dm = v => v == null ? '-' : v === 0 ? 'égal' : (v > 0 ? '+' : '') + v;
+    const tab = D.length ? '<table class="ptab"><thead><tr><th>Perdues au temps</th><th class="n">Coups</th><th class="n" title="En points, de ton côté">Matériel</th><th><span class="sr">Ouvrir</span></th></tr></thead><tbody>' + D.map(G => { const s = RP.lib.clocksOf(G), v = s ? s.mat : null; return '<tr><td>' + esc(G.opp && G.opp.u ? G.opp.u : '?') + '<i>' + X.dateShort(G.end) + '</i></td><td class="n">' + (G.lt && G.lt.ply ? Math.ceil(G.lt.ply / 2) : '-') + '</td><td class="n' + (v > 0 ? ' up' : v < 0 ? ' down' : '') + '">' + dm(v) + '</td><td class="n">' + X.bouton(X.act('Revoir', { v: 'open', id: G.id }, 'pd'), 'sm') + '</td></tr>'; }).join('') + '</tbody></table>' : '<p class="note">Aucune défaite au temps sur cette sélection.</p>';
+    return { k: 'temps', dit: !L ? 'Aucune partie perdue au temps.' : petit ? pl(L, 'partie perdue', 'parties perdues') + ' au temps' + (mat ? ', ' + mat : ' sur ' + R.n) + '.' : p < .05 ? 'Peu de défaites au temps : ' + nfmt(L) + ' sur ' + nfmt(R.n) + ' parties.' : 'Tu perds ' + pct(L, R.n) + ' de tes parties au temps : ' + nfmt(L) + ' sur ' + nfmt(R.n) + '.',
+      note: [petit || !mat ? '' : mat.charAt(0).toUpperCase() + mat.slice(1) + '.', but].filter(Boolean).join(' '), mini: L || petit && R.wonT ? (w, h) => fins(R, games, w, h) : null, act: mal ? maia(R, lab) : null,
+      grand: w => X.faits([[pct(L, R.n), 'perdues au temps'], [pct(R.wonT, R.n), 'gagnées au temps'], R.low.n ? [pct(R.low.n, R.n), 'passées sous ' + low] : null, b ? [pct(b.sous, 1), 'des points sous ' + low] : null, b ? [pct(b.sur, 1), 'des points au-dessus'] : null]) +
+        X.duo('<div id="pdFins">' + fins(R, games, X.demi(w), 220, true) + '</div>' + (mal ? '' : '<div class="cbtns">' + X.bouton(maia(R, lab)) + '</div>'), tab) };
   }
 
-  /* ---------- entraînement adapté ---------- */
+  /* ---------- 2. ta pendule et la leur ---------- */
+  function pas(base, lo, hi) { // un repère rond qui coupe la pendule en lo à hi parts, en minutes entières si possible
+    const T = [1800, 1200, 900, 600, 300, 240, 180, 120, 60, 150, 90, 30, 20, 15, 10, 5]; return T.find(s => base % s === 0 && base / s >= lo && base / s <= hi) || base / lo;
+  }
+  function courbe(R, w, h, big) {
+    const C = R.curve, y1 = Math.max(R.base, ...C.map(p => Math.max(p[1], p[2]))), s = big ? pas(R.base, 3, 5) : pas(R.base, 2, 3), n = C.length ? C[C.length - 1][0] : 1, T = [], xt = [[1, 'coup 1']];
+    for (let v = 0; v <= y1 + .1; v += s) T.push(v); for (let v = n > 60 ? 20 : 10; v <= n; v += n > 60 ? 20 : 10) xt.push([v, String(v)]);
+    return X.ligne(w, h, { series: [{ name: 'Toi', color: 'var(--toi)', pts: C.map(p => [p[0], p[1]]), avant: true }, { name: 'Eux', color: 'var(--eux)', pts: C.map(p => [p[0], p[2]]) }], y0: 0, y1, ticks: T, yf: dur, xt, tip: durLong, xTip: v => 'Coup ' + v, aria: 'Temps restant coup après coup, toi et tes adversaires' });
+  }
+  function lRythme(R) {
+    const r = retard(R); if (!r || R.curve.length < 2) return { k: 'rythme', dit: 'Tes parties sont trop courtes pour comparer les pendules.', note: '' };
+    const P = [10, 20, 30, 40, 50].filter(n => R.at(n));
+    return { k: 'rythme', dit: r.mal ? 'Tu prends du retard à la pendule.' : r.bien ? 'Tu joues plus vite que tes adversaires.' : 'Tu joues au même rythme que tes adversaires.', note: 'Au coup ' + r.N + ' : ' + durLong(r.me) + ' pour toi, ' + durLong(r.op) + ' pour eux.', cap: 'Temps restant, coup après coup', leg: true, mini: (w, h) => courbe(R, w, h),
+      grand: w => '<div class="pduo large"><div>' + X.cap('Temps restant, en moyenne', true) + '<div id="pdCurve">' + courbe(R, w > 700 ? (w - 34) * .66 : w, 240, true) + '</div></div><div><table class="ptab"><thead><tr><th>Au coup</th><th class="n">Toi</th><th class="n">Eux</th><th class="n">Parties</th></tr></thead><tbody>' + P.map(n => { const a = R.at(n); return '<tr><td>' + n + '</td><td class="n">' + durLong(a.me) + '</td><td class="n">' + durLong(a.op) + '</td><td class="n">' + nfmt(a.n) + '</td></tr>'; }).join('') + '</tbody></table></div></div>' };
+  }
+
+  /* ---------- 3. tes débuts, et où passe ton temps ---------- */
+  function lDebut(R) {
+    const d = debut(R), v = w => R.pace[w].map(x => x[1] >= 25 ? x[0] / x[1] : null), me = v('me'), op = v('op'), i = me.reduce((a, x, k) => x != null && (a < 0 || x > me[a]) ? k : a, -1), s1 = x => x < 9.95 ? n1(x) : r0(x), nf = RP.explorer && RP.explorer.dueSaved ? RP.explorer.dueSaved() : 0, SL = bucketLabels(R.SE);
+    const ou = i < 0 ? '' : 'Tu réfléchis le plus ' + (i === 0 ? 'dans tes dix premiers coups' : i === PACE.length - 1 ? 'après le coup 40' : 'entre les coups ' + PACE[i].replace('-', ' et ')) + ' : ' + s1(me[i]) + ' s par coup.';
+    const g = (w, h) => X.barres(w, h, { cats: PACE, series: [{ name: 'Toi', color: 'var(--toi)', vals: me }, { name: 'Eux', color: 'var(--eux)', vals: op }], f: s1, bw: 34, tip: k => me[k] == null ? 'Moins de 25 coups' : 'Coups ' + (k === PACE.length - 1 ? '41 et plus' : PACE[k].replace('-', ' à ')) + ' : toi ' + s1(me[k]) + ' s, eux ' + (op[k] == null ? '-' : s1(op[k]) + ' s') + ' par coup', aria: 'Secondes par coup selon le moment de la partie' });
+    const lg = SL.length - 1, long = n1(R.long.me / R.n) !== n1(0) || n1(R.long.op / R.n) !== n1(0) ? '<p class="note">Coups de plus de ' + dur(R.SE[lg - 1]) + ' : ' + n1(R.long.me / R.n) + ' par partie pour toi, ' + n1(R.long.op / R.n) + ' pour eux.</p>' : '';
+    return { k: 'debut', dit: !d ? 'Pas encore 5 parties de dix coups à comparer.' : d.lent ? 'Tes débuts te coûtent du temps : ' + durLong(d.me) + ' pour 10 coups, ' + durLong(d.op) + ' pour eux.' : d.vite ? 'Tes débuts vont vite : ' + durLong(d.me) + ' pour 10 coups, ' + durLong(d.op) + ' pour eux.' : 'Tes débuts vont au même rythme que les leurs : ' + durLong(d.me) + ' pour 10 coups.',
+      note: d && d.lent ? 'Une ouverture sue par coeur se joue sans réfléchir.' + (nf ? ' ' + pl(nf, 'fiche') + ' à réviser.' : '') : ou, cap: 'Secondes par coup, par tranche de coups', leg: true, mini: i < 0 ? null : g, act: d && d.lent ? X.act('Réviser mes fiches', { v: 'fiches' }, 'pd') : null,
+      grand: w => X.duo(X.cap('Secondes par coup, par tranche de coups', true) + '<div id="pdPace">' + g(X.demi(w), 210) + '</div>' + (d && d.lent && ou ? '<p class="note">' + esc(ou) + '</p>' : ''), X.cap('Part des coups selon le temps de réflexion (%)', true) + '<div id="pdSpeed">' + X.barres(X.demi(w), 210, { cats: SL, series: [{ name: 'Toi', color: 'var(--toi)', vals: R.share.me }, { name: 'Eux', color: 'var(--eux)', vals: R.share.op }], bw: 34, tip: k => SL[k] + ' : toi ' + Math.round(R.share.me[k]) + ' %, eux ' + Math.round(R.share.op[k]) + ' % des coups', aria: 'Part des coups selon le temps de réflexion' }) + '</div>' + long) };
+  }
+
+  /* ---------- 4. tes erreurs et la pendule ---------- */
   function rxRecent(kind) { // séries à 5 s de ce réflexe : dernières 5
-    const M = RP.puzzles && RP.puzzles[kind]; const H = M && M.hist ? M.hist().filter(h => h.sec === 5) : [];
-    if (!H.length) return '';
-    const last = H.slice(-5), a = sum(last.map(h => (kind === 'reflexe' ? h.hit : h.fnd))), b = sum(last.map(h => h.nu));
-    return kind === 'reflexe' ? 'À 5 s : ' + pl(H.length, 'série') + ', gaffes repérées ' + pct(a, b) + ' sur les dernières.' : 'À 5 s : ' + pl(H.length, 'série') + ', occasions punies ' + pct(a, b) + ' sur les dernières.';
+    const M = RP.puzzles && RP.puzzles[kind], H = M && M.hist ? M.hist().filter(h => h.sec === 5) : []; if (!H.length) return '';
+    const D = H.slice(-5), a = sum(D.map(h => kind === 'reflexe' ? h.hit : h.fnd)), b = sum(D.map(h => h.nu));
+    return pl(H.length, 'série') + ' à 5 s, ' + (kind === 'reflexe' ? 'gaffes repérées ' : 'occasions punies ') + pct(a, b) + ' sur les dernières.';
   }
-  function training(R, F, ctx) {
-    const K = new Set(F.filter(f => f.tone === 'bad').map(f => f.k)), out = [], blitz = R.base <= 300;
-    const fichesDue = RP.explorer && RP.explorer.dueSaved ? RP.explorer.dueSaved() : 0;
-    const errNotClock = F.some(f => f.k === 'err-basse' && f.tone === 'info');
-    // réflexes au rythme blitz
-    const why = errNotClock ? 'Tes erreurs tombent quel que soit ton temps : la vérification doit devenir automatique, à la vitesse de tes parties.'
-      : K.has('rapide') ? 'Tes erreurs partent sur des coups joués vite : prendre 2 secondes pour vérifier ce que ton coup laisse.'
-        : 'La vérification de chaque coup, à la vitesse de tes parties.';
-    out.push({ k: 'rx', title: 'Réflexe anti-gaffe à 5 s', why: why, btn: 'Commencer', act: { v: 'rx', kind: 'gaffe', sec: 5 }, note: rxRecent('reflexe') });
-    out.push({ k: 'oc', title: 'Réflexe occasion à 5 s', why: 'L\'adversaire a-t-il laissé quelque chose ?', btn: 'Commencer', act: { v: 'rx', kind: 'occasion', sec: 5 }, note: rxRecent('occasion') });
-    // pendule : parties contre Maia à ta cadence
-    const t = R.at(30) || R.at(20), N = R.at(30) ? 30 : 20;
-    if (K.has('temps') || K.has('rythme') || K.has('basse') || K.has('err-basse')) {
-      const goal = t ? Math.max(10, Math.round((Math.max(t.op, t.me) + 3) / 10) * 10) : null; // au moins autant que tes adversaires
-      out.push({ k: 'maia', title: 'Ta cadence contre Maia, avec un objectif de pendule', why: (goal ? 'Objectif : coup ' + N + ' avec au moins ' + durLong(goal) + ' (toi : ' + durLong(t.me) + ').' : 'Maia joue et prend son temps comme les joueurs de ton niveau.'), btn: 'Jouer en ' + tcLabel(R.base, R.inc) + ' contre Maia', act: { v: 'maia', tc: R.base + (R.inc ? '+' + R.inc : '') } });
-    } else out.push({ k: 'maia', title: 'Ta cadence contre Maia', why: 'Tes parties à ' + tcLabel(R.base, R.inc) + ', contre un adversaire de ton niveau, avec le garde-fou si tu veux.', btn: 'Jouer en ' + tcLabel(R.base, R.inc) + ' contre Maia', act: { v: 'maia', tc: R.base + (R.inc ? '+' + R.inc : '') } });
-    // ouverture lente : fiches
-    const f10 = R.first10;
-    if (f10 && f10.me - f10.op >= Math.max(3, R.base * 0.02)) out.push({ k: 'fiches', title: 'Tes ouvertures de mémoire', why: 'Tes 10 premiers coups te coûtent ' + durLong(f10.me) + ' (tes adversaires : ' + durLong(f10.op) + '). Les lignes que tu connais par cœur se jouent sans réfléchir.' + (fichesDue ? ' ' + pl(fichesDue, 'fiche') + ' à réviser aujourd\'hui.' : ''), btn: 'Réviser mes fiches', act: { v: 'fiches' } });
-    // trop peu de parties analysées pour parler des erreurs
-    if (ctx.unanalysed.length && R.an < 20) {
-      const k = Math.min(20, ctx.unanalysed.length);
-      out.push({ k: 'an', title: 'Analyser tes dernières parties à cette cadence', why: R.an < MIN_AN ? 'Sans analyse, impossible de dire si tes erreurs viennent de la pendule : il en faut au moins ' + MIN_AN + ' (' + R.an + ' pour l\'instant).' : 'Plus de parties analysées, des chiffres plus sûrs sur tes erreurs (' + R.an + ' pour l\'instant).', btn: 'Analyser les ' + pl(k, 'dernière', 'dernières') + (blitz ? ' de blitz' : ''), act: { v: 'an', ids: ctx.unanalysed.slice(0, k).map(G => G.id) } });
-    }
-    return out;
+  function lErreurs(R, ctx) {
+    const N = Math.min(20, ctx.reste.length), plus = N ? X.act('Analyser ' + pl(N, 'partie'), { v: 'an', ids: ctx.reste.slice(0, N).map(G => G.id) }, 'pd') : null;
+    if (R.an < MIN_AN) return { k: 'err', dit: 'Il faut ' + MIN_AN + ' parties analysées pour situer tes erreurs.', note: R.an ? 'Tu en as ' + R.an + ' à cette cadence.' : 'Aucune à cette cadence pour l\'instant.', act: plus };
+    const SL = bucketLabels(R.SE), CL = bucketLabels(R.CE), rs = R.rate(R.es), rc = R.rate(R.ec), moy = R.anMoves ? 100 * R.anErr / R.anMoves : 0, k = rs.reduce((a, v, i) => v != null && (a < 0 || v > rs[a]) ? i : a, -1), net = k >= 0 && moy > 0 && rs[k] >= moy * 1.2 && R.es[k][0] >= 5, p = pression(R), low = dur(R.lowT), T = X.tempsDe(ctx.games);
+    const seul = rs.filter(v => v != null).length < 2; // tout au même rythme : rien à comparer
+    const g = (w, h, big) => X.barres(w, h, { cats: SL, series: [{ name: 'Erreurs', color: 'var(--toi)', vals: rs }], hi: net ? k : null, f: n1, bw: 42, tip: i => rs[i] == null ? SL[i] + ' : moins de 25 coups' : SL[i] + ' : ' + pl(R.es[i][0], 'erreur') + ' en ' + pl(R.es[i][1], 'coup'), aria: 'Erreurs pour 100 coups selon le temps de réflexion' });
+    const rapide = R.fast.m >= 40 && R.anErr >= 15 ? 'Joués en moins de ' + dur(R.SE[1]) + ' : ' + pct(R.fast.m, R.anMoves) + ' de tes coups, ' + pct(R.fast.e, R.anErr) + ' de tes erreurs.' : '', sous = !p ? '' : p.mal ? 'Sous ' + low + ', ' + n1(p.f) + ' fois plus d\'erreurs : ' + n1(p.a) + ' pour 100 coups, ' + n1(p.b) + ' avec plus de temps.' : 'Elles ne viennent pas du manque de temps : ' + n1(p.a) + ' pour 100 coups sous ' + low + ', ' + n1(p.b) + ' avec plus.';
+    const nt = t => t ? '<p class="note">' + esc(t) + '</p>' : '', vide = rs.concat(rc).some(v => v == null) ? 'Sans barre : moins de 25 coups.' : '', a = rxRecent('reflexe'), b = rxRecent('occasion');
+    return { k: 'err', dit: !R.anErr ? 'Aucune erreur relevée à cette cadence.' : seul ? 'Tu fais ' + n1(moy) + ' erreurs pour 100 coups.' : !net ? 'Tes erreurs ne dépendent pas de ton temps de réflexion.' : k === 0 ? 'Tu te trompes surtout sur tes coups joués en moins de ' + dur(R.SE[0]) + '.' : k === SL.length - 1 ? 'Tu te trompes surtout quand tu réfléchis plus de ' + dur(R.SE[k - 1]) + '.' : 'Tu te trompes surtout entre ' + SL[k].replace('-', ' et ') + ' de réflexion.',
+      note: !R.anErr ? '' : seul ? 'Pas assez de coups pour comparer selon ton temps de réflexion.' : net ? n1(rs[k]) + ' erreurs pour 100 coups, contre ' + n1(moy) + ' en moyenne.' : n1(moy) + ' pour 100 coups, que tu joues vite ou non.', cap: 'Erreurs pour 100 coups, selon ton temps de réflexion', mini: (w, h) => g(w, h), act: R.anErr ? X.act('Réflexe anti-gaffe', { v: 'rx', kind: 'gaffe', sec: 5 }, 'pd') : null,
+      grand: w => X.faits([[n1(moy), 'erreurs pour 100 coups'], ctx.other ? [n1(ctx.other.r), 'en ' + ctx.otherFr] : null, T.n >= 5 ? [n1(T.err) + ' s', 'de réflexion sur tes erreurs'] : null, T.n >= 5 ? [n1(T.tous) + ' s', 'sur tous tes coups'] : null]) +
+        X.duo(X.cap('Pour 100 coups, selon ton temps de réflexion') + '<div id="pdErrS">' + g(X.demi(w), 190, 1) + '</div>' + nt([rapide, vide].filter(Boolean).join(' ')), X.cap('Pour 100 coups, selon ta pendule') + '<div id="pdErrC">' + X.barres(X.demi(w), 190, { cats: CL, series: [{ name: 'Erreurs', color: 'var(--toi)', vals: rc }], f: n1, bw: 42, tip: i => rc[i] == null ? CL[i] + ' : moins de 25 coups' : CL[i] + ' : ' + pl(R.ec[i][0], 'erreur') + ' en ' + pl(R.ec[i][1], 'coup'), aria: 'Erreurs pour 100 coups selon le temps restant' }) + '</div>' + nt(sous)) +
+        '<div class="cbtns">' + X.bouton(X.act('Réflexe occasion', { v: 'rx', kind: 'occasion', sec: 5 }, 'pd')) + (R.an < 20 && plus ? X.bouton(plus) : '') + '</div>' + (a || b ? '<p class="note" id="pdRx">' + [a ? 'Anti-gaffe : ' + a : '', b ? 'Occasion : ' + b : ''].filter(Boolean).map(esc).join(' ') + '</p>' : '') };
   }
 
-  /* ---------- rendu ---------- */
+  /* ---------- la page ---------- */
   let prog = null;
-  function section(list, opts) {
+  const lecture = () => 'Lecture de tes pendules : ' + nfmt(prog.n) + ' parties sur ' + nfmt(prog.of) + '...';
+  function lignes(list, o) { // o : { cls, other: { fr, list } }
     const L = RP.lib;
-    if (!L || !L.loadClocks) return '<div class="card"><p class="note">Bibliothèque indisponible.</p></div>';
-    if (opts.cls === 'all') return '<div class="card"><h3>Ta pendule</h3><p class="note">Choisis une cadence (rapide, blitz...) : la gestion du temps se lit à pendule égale.</p></div>';
-    if (opts.cls === 'daily') return '<div class="card"><h3>Ta pendule</h3><p class="note">Pas de pendule à suivre en différé : choisis une autre cadence.</p></div>';
-    const T = mainTc(list);
-    if (!T) return '<div class="card"><h3>Ta pendule</h3><p class="note">Aucune partie à la pendule sur cette sélection.</p></div>';
-    const games = list.filter(G => tcKey(G) === T.key);
+    if (!L || !L.loadClocks) return { msg: 'Bibliothèque indisponible.' };
+    if (o.cls === 'all') return { msg: 'Choisis une cadence (rapide, blitz...) : la gestion du temps se lit à pendule égale.' };
+    if (o.cls === 'daily') return { msg: 'Pas de pendule à suivre en différé : choisis une autre cadence.' };
+    const T = mainTc(list); if (!T) return { msg: 'Aucune partie à la pendule sur cette sélection.' };
+    const games = list.filter(G => tcKey(G) === T.key), lab = tcLabel(T.base, T.inc);
     if (!L.clocksLoaded(games)) {
       if (!prog) {
         prog = { n: 0, of: games.filter(G => L.clocksOf(G) === undefined).length };
-        L.loadClocks(games, (n, of) => { prog = { n, of }; const el = document.querySelector('#pdProg'); if (el) el.textContent = 'Lecture de tes pendules : ' + n + ' parties sur ' + of + '...'; })
-          .finally(() => { prog = null; X.refresh(); });
+        L.loadClocks(games, (n, of) => { prog = { n, of }; const el = document.querySelector('#pdProg'); if (el) el.textContent = lecture(); }).finally(() => { prog = null; X.refresh(); });
       }
-      return '<div class="card"><h3>Ta pendule en ' + esc(tcLabel(T.base, T.inc)) + '</h3><p class="note" id="pdProg">Lecture de tes pendules : ' + prog.n + ' parties sur ' + prog.of + '...</p></div>';
+      return { msg: lecture(), id: 'pdProg' };
     }
     const R = compute(games.map(G => ({ G, s: L.clocksOf(G) })), T.base, T.inc);
-    if (R.n < 5) return '<div class="card"><h3>Ta pendule en ' + esc(tcLabel(T.base, T.inc)) + '</h3><p class="note">Pas assez de parties avec pendule (' + R.n + ') : il en faut au moins 5.</p></div>';
-    const ctx = { clsFr: opts.clsFr, me: errRate(games), other: opts.other ? errRate(opts.other.list) : null, otherFr: opts.other ? opts.other.fr : '',
-      unanalysed: games.filter(G => !G.an && !G.bad).sort((a, b) => b.end - a.end) };
-    const F = findings(R, ctx), TR = training(R, F, ctx);
-    const low = dur(R.lowT), lab = esc(tcLabel(T.base, T.inc));
-    let h = '<section class="card pdhead"><div class="card-h"><h3>Ta pendule en ' + lab + '</h3><span class="note">' + pl(R.n, 'partie') + (T.others ? ' à cette cadence (' + T.others + ' à une autre, mises de côté)' : '') + ', dont ' + R.an + ' analysée' + (R.an > 1 ? 's' : '') + '</span></div>';
-    h += F.length ? '<ul class="stins pddiag">' + F.map(f => '<li class="' + f.tone + '"><span>' + f.html + '</span></li>').join('') + '</ul>' : '<p class="note">Rien de marquant sur cette sélection.</p>';
-    h += '<h4 class="pdh4">Ton entraînement</h4><div class="pdtrain">' + TR.map(t => '<div class="pdt"><b>' + esc(t.title) + '</b><p>' + esc(t.why) + '</p>' + (t.note ? '<p class="note">' + esc(t.note) + '</p>' : '') + '<button class="btn sm" data-pd=\'' + esc(JSON.stringify(t.act)) + '\'>' + esc(t.btn) + '</button></div>').join('') + '</div></section>';
-    // tuiles
-    const at20 = R.at(20), f10 = R.first10;
-    h += '<div class="kpis pdkpis">' +
-      '<div class="kpi"><i>Perdues au temps</i><b>' + R.lostT + '</b><span>' + pct(R.lostT, R.n) + ' de tes parties ; ' + (R.wonT ? pl(R.wonT, 'gagnée', 'gagnées') : 'aucune gagnée') + ' au temps</span></div>' +
-      '<div class="kpi"><i>Pendule sous ' + low + '</i><b>' + pct(R.low.n, R.n) + '</b><span>' + pl(R.low.n, 'partie') + (R.low.n ? ', score ' + pct(R.low.pts, R.low.n) : '') + '</span></div>' +
-      (at20 ? '<div class="kpi"><i>Au coup 20</i><b>' + durLong(at20.me) + '</b><span>ton adversaire : ' + durLong(at20.op) + '</span></div>' : '') +
-      (f10 ? '<div class="kpi"><i>10 premiers coups</i><b>' + durLong(f10.me) + '</b><span>ton adversaire : ' + durLong(f10.op) + '</span></div>' : '') +
-      (ctx.me ? '<div class="kpi"><i>Erreurs pour 100 coups</i><b>' + n1(ctx.me.r) + '</b><span>' + (ctx.other ? 'en ' + esc(ctx.otherFr) + ' : ' + n1(ctx.other.r) : pl(ctx.me.n, 'partie analysée', 'parties analysées')) + '</span></div>' : '') + '</div>';
-    // graphiques
-    const cw = opts.cw, SL = bucketLabels(R.SE), CL = bucketLabels(R.CE);
-    h += '<div class="stgridc">';
-    const uM = R.base >= 300 ? 60 : 1; // courbe en minutes à partir de 5 min
-    h += X.chartBox('pdCurve', 'Ta pendule et celle de ton adversaire', 'temps restant, en moyenne',
-      X.lineChart(cw, { xNum: true, xFmt: v => 'coup ' + v, xTip: v => 'Coup ' + v, yMin: 0, h: 220, tipFmt: v => durLong(v * uM), yFmt: v => (uM > 1 ? n1(v).replace(',0', '') + ' min' : r0(v) + ' s'), aria: 'Temps restant selon le numéro du coup, toi et ton adversaire',
-        series: [{ key: 'me', name: 'Toi', color: 'var(--s1)', pts: R.curve.map(p => [p[0], p[1] / uM]) }, { key: 'op', name: 'Ton adversaire', color: 'var(--s2)', pts: R.curve.map(p => [p[0], p[2] / uM]) }] }) +
-      '<div class="stleg"><span><i style="background:var(--s1)"></i>Toi</span><span><i style="background:var(--s2)"></i>Ton adversaire</span></div>');
-    h += X.chartBox('pdSpeed', 'Vitesse de tes coups', 'part des coups selon le temps de réflexion',
-      X.barChart(cw, { cats: SL, series: [{ name: 'Toi', color: 'var(--s1)', vals: R.share.me }, { name: 'Ton adversaire', color: 'var(--s2)', vals: R.share.op }], yMin: 0, yFmt: v => Math.round(v) + ' %', tipFmt: v => Math.round(v) + ' % des coups', aria: 'Part des coups selon le temps de réflexion', h: 200 }) +
-      (n1(R.long.me / R.n) !== n1(0) || n1(R.long.op / R.n) !== n1(0) ? '<p class="note">Coups de plus de ' + dur(R.SE[R.SE.length - 1]) + ' : ' + n1(R.long.me / R.n) + ' par partie pour toi, ' + n1(R.long.op / R.n) + ' pour ton adversaire.</p>' : ''));
-    if (R.an >= MIN_AN) {
-      const rs = R.rate(R.es), rc = R.rate(R.ec);
-      h += X.chartBox('pdErrS', 'Tes erreurs selon ton temps de réflexion', 'erreurs pour 100 coups',
-        X.barChart(cw, { cats: SL, series: [{ name: 'Erreurs', color: 'var(--s3)', vals: rs }], yMin: 0, valueLabels: true, labFmt: v => n1(v), yFmt: v => r0(v), tipFmt: (v, i) => n1(v) + ' pour 100 coups (' + R.es[i][0] + ' sur ' + R.es[i][1] + ')', aria: 'Erreurs pour 100 coups selon le temps de réflexion', h: 190 }) +
-        (rs.some(v => v == null) ? '<p class="note">Vide : moins de 25 coups.</p>' : ''));
-      h += X.chartBox('pdErrC', 'Tes erreurs selon ta pendule', 'erreurs pour 100 coups',
-        X.barChart(cw, { cats: CL, series: [{ name: 'Erreurs', color: 'var(--s3)', vals: rc }], yMin: 0, valueLabels: true, labFmt: v => n1(v), yFmt: v => r0(v), tipFmt: (v, i) => n1(v) + ' pour 100 coups (' + R.ec[i][0] + ' sur ' + R.ec[i][1] + ')', aria: 'Erreurs pour 100 coups selon le temps restant', h: 190 }) +
-        (rc.some(v => v == null) ? '<p class="note">Vide : moins de 25 coups.</p>' : ''));
-    } else h += X.chartBox('pdErr', 'Tes erreurs et la pendule', '', '<p class="note">Il faut au moins ' + MIN_AN + ' parties analysées à cette cadence pour voir où tombent tes erreurs (' + R.an + ' pour l\'instant).</p>');
-    h += '</div>';
-    return h;
+    if (R.n < 5) return { msg: 'Pas assez de parties en ' + lab + ' avec leur pendule (' + R.n + ') : il en faut au moins 5.' };
+    const ctx = { games, other: o.other ? errRate(o.other.list) : null, otherFr: o.other ? o.other.fr : '', reste: games.filter(G => !G.an && !G.bad).sort((a, b) => b.end - a.end) };
+    return { info: [pl(R.n, 'partie') + ' en ' + lab, (R.an ? pl(R.an, 'analysée') : 'aucune analysée') + (T.others ? ', ' + pl(T.others, 'autre') + ' à part' : '')], items: [lTemps(R, games, lab), lRythme(R), lDebut(R), lErreurs(R, ctx)] };
   }
   function click(el) {
     const a = JSON.parse(el.dataset.pd);
     if (a.v === 'rx' && RP.puzzles && RP.puzzles.goReflexe) { RP.showView('puzzles'); RP.puzzles.goReflexe(a.kind, { sec: a.sec }); }
     else if (a.v === 'maia' && RP.play && RP.play.prepare) RP.play.prepare({ tc: a.tc });
     else if (a.v === 'fiches' && RP.explorer && RP.explorer.showFiches) RP.explorer.showFiches();
-    else if (a.v === 'an' && RP.lib && RP.lib.startIds) { RP.lib.startIds(a.ids); RP.toast('Analyse lancée : ' + pl(a.ids.length, 'partie') + ', suivie dans Parties.'); }
+    else if (a.v === 'an') X.analyser(a.ids);
+    else if (a.v === 'open') { const G = RP.lib.byId.get(a.id); if (G) RP.lib.openGame(G, G.lt && G.lt.ply ? G.lt.ply : null); }
   }
-  return { section, click, mainTc, edges, dur, durLong, tcLabel, _test: { compute, edges, bucketLabels, findings, training, errRate } };
+  return { lignes, click, mainTc, edges, dur, durLong, tcLabel, _test: { compute, edges, bucketLabels, retard, debut, basse, pression, errRate, tranches } };
 }
 
-/* Tournants (Statistiques, onglet « Tournants ») : les moments où tes parties basculent.
-   1. Avantages gâchés : parties où tu as été nettement gagnant (3 pions ou mieux) sans gagner, et ce qui a fait basculer.
-   2. Défaites express : défaites en moins de 20 coups, par ouverture, et les débuts perdus à l'identique.
-   3. Après l'ouverture : ta position moyenne au coup 12, par ouverture et par couleur.
-   4. Première gaffe : à quel coup elle arrive, et combien de parties n'en ont aucune.
-   Les deux premières et la dernière lisent le résumé des parties analysées (avantage maximal, position au coup 12 : library.js,
-   v31) ; les défaites express portent sur toutes les parties (PGN lus une fois par session).
-   Branché dans stats.js comme Ta pendule : X donne les graphiques, le nom de famille des ouvertures et le rafraîchissement. */
+/* Tournants (page de Statistiques) : les moments où tes parties basculent. Quatre lignes (v62) :
+   1. les avantages convertis ou gâchés (tu as été à 3 pions d'avance ou mieux), et ce qui a fait basculer ;
+   2. les défaites express (moins de 20 coups), par ouverture, et les débuts perdus à l'identique ;
+   3. ta position moyenne au coup 12, par couleur et par ouverture ;
+   4. ta première gaffe : à quel coup elle arrive, et combien de parties n'en ont aucune.
+   Les lignes 1, 3 et 4 lisent le résumé des parties analysées (avantage maximal, position au coup 12 : library.js, v31) ;
+   les défaites express portent sur toutes les parties (PGN lus une fois par session). X (stats.js) donne les graphiques et les outils. */
 function initTournants(X) {
   'use strict';
-  const RP = window.RP, RC = window.ReviewCore, esc = RP.esc;
-  const sum = a => a.reduce((x, y) => x + y, 0), mean = a => a.length ? sum(a) / a.length : null;
+  const RP = window.RP, RC = window.ReviewCore, esc = RP.esc, { mean, nfmt, pct, pl, COUL } = X;
   const median = a => { if (!a.length) return null; const s = a.slice().sort((x, y) => x - y), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
-  const nfmt = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
-  const pct = (a, b) => b ? Math.round(100 * a / b) + ' %' : '-';
-  const pl = (n, a, b) => nfmt(n) + ' ' + (n > 1 ? (b || a + 's') : a);
   const p1 = v => { const x = Math.round(v / 10) / 10; return (x > 0 ? '+' : '') + x.toFixed(1).replace('.', ','); }; // centièmes de pion -> « +0,8 »
-  const PH = ['Ouverture', 'Milieu de partie', 'Finale'];
-  const COL = { w: 'Blancs', b: 'Noirs' };
+  const PH = ['dans l\'ouverture', 'en milieu de partie', 'en finale'];
   const WIN = 300; // nettement gagnant : 3 pions ou mieux, de ton point de vue
   const EXP = 40; // défaite express : moins de 20 coups (40 demi-coups)
   const MIN_AN = 5;
-  const famName = fam => RC.frOpening(fam);
   const opOf = G => X.family((G.an && G.an.op) || (G.lt && G.lt.op));
   const advErr = e => e && e.vb != null && (RC.isMate(e.vb) ? e.vb > 0 : e.vb >= WIN);
-  const dateOf = t => { const d = new Date(t * 1000); return RC.premier(d.getDate() + ' ' + ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'][d.getMonth()]) + ' ' + String(d.getFullYear()).slice(2); };
-  const card = (title, sub, body) => '<section class="card trc"><div class="card-h"><h3>' + esc(title) + '</h3>' + (sub ? '<span class="note">' + sub + '</span>' : '') + '</div>' + body + '</section>';
-  const kpi = (label, val, sub) => '<div class="kpi"><i>' + esc(label) + '</i><b>' + val + '</b><span>' + sub + '</span></div>';
-  const act = (o, label, cls) => '<button class="btn sm' + (cls ? ' ' + cls : '') + '" data-tr=\'' + esc(JSON.stringify(o)) + '\'>' + esc(label) + '</button>';
+  const act = (t, o) => X.act(t, o, 'tr');
+  const ouvBtn = o => '<button class="plien" data-op="' + esc(o.fam) + '" data-col="' + o.c + '">' + esc(RC.frOpening(o.fam)) + '</button><i>' + COUL[o.c] + '</i>';
+  const coup = i => Math.floor(i / 2) + 1; // demi-coup joué -> numéro du coup
+  function parOuv(list, neuf, ajoute) { // une fiche par ouverture et par couleur
+    const M = new Map(); list.forEach(G => { const fam = opOf(G); if (!fam) return; const k = G.me + '|' + fam, o = M.get(k) || Object.assign({ fam, c: G.me, n: 0 }, neuf()); o.n++; ajoute(o, G); M.set(k, o); }); return [...M.values()];
+  }
   let prog = null, sanProg = null;
   const sanCache = new Map(); // id -> coups (SAN), défaites express seulement
 
-  /* ---------- 1. avantages gâchés ---------- */
+  /* ---------- 1. avantages convertis, avantages gâchés ---------- */
   function advantage(an) {
     const base = an.filter(G => G.an.pk && G.an.pk.v >= WIN);
     const lost = base.filter(G => G.res !== 'win').map(G => {
@@ -7306,30 +7362,26 @@ function initTournants(X) {
     }).sort((a, b) => b.G.end - a.G.end);
     return { base, lost };
   }
-  function advCard(an) {
-    if (an.length < MIN_AN) return card('Avantages gâchés', '', '<p class="note">Il faut au moins ' + MIN_AN + ' parties analysées sur cette sélection.</p>');
-    const A = advantage(an), nB = A.base.length, nL = A.lost.length;
-    if (!nB) return card('Avantages gâchés', '', '<p class="note">Aucune partie analysée où tu as été à +3 ou mieux sur cette sélection.</p>');
-    const losses = A.lost.filter(x => x.G.res === 'loss').length;
-    const withE = A.lost.filter(x => x.e), byPh = [0, 1, 2].map(k => withE.filter(x => x.e.p === k).length);
-    const topPh = byPh.indexOf(Math.max(...byPh)), low = withE.filter(x => x.e.z).length;
-    let h = '<div class="kpis">' +
-      kpi('Positions gagnantes converties', pct(nB - nL, nB), pl(nB - nL, 'partie') + ' sur ' + nfmt(nB) + ' où tu as été à +3') +
-      kpi('Avantages gâchés', nfmt(nL), nL ? (losses ? pl(losses, 'défaite') : 'aucune défaite') + ', ' + (nL - losses ? pl(nL - losses, 'nulle') : 'aucune nulle') : 'aucun') +
-      (withE.length ? kpi('La bascule', esc(PH[topPh].toLowerCase()), pct(byPh[topPh], withE.length) + ' des cas' + (low ? ', ' + pct(low, withE.length) + ' pendule basse' : '')) : '') + '</div>';
-    if (nL) {
-      const kinds = ['Gaffe', 'Erreur', 'Coup manqué', 'Perdue au temps', 'Sans grosse erreur'].map(k => ({ label: k, v: A.lost.filter(x => x.kind === k).length })).filter(r => r.v);
-      h += '<h4 class="trh4">Ce qui a fait basculer</h4>' + X.hbars(kinds.map(r => Object.assign(r, { tip: pl(r.v, 'partie') })), {});
-      h += '<h4 class="trh4">Les dernières</h4><table class="sttab trt trd"><thead><tr><th>Partie</th><th>Avantage</th><th>Bascule</th><th>Fin</th><th></th></tr></thead><tbody>' + A.lost.slice(0, 6).map(x => {
-        const G = x.G, mvPk = Math.floor(G.an.pk.i / 2) + (G.an.pk.i % 2 ? 1 : 0), o = { a: 'open', id: G.id, p: x.e ? x.e.i + 1 : G.an.pk.i };
-        const adv = (G.an.pk.m ? 'mat en vue' : p1(G.an.pk.v)) + (mvPk ? ' au coup ' + mvPk : '');
-        const bas = x.e ? x.kind + ' au coup ' + (Math.floor(x.e.i / 2) + 1) + (x.e.z ? ', pendule basse' + (x.e.k != null ? ' : ' + Math.round(x.e.k) + ' s' : '') : '') : x.kind;
-        return '<tr data-tr=\'' + esc(JSON.stringify(o)) + '\'><td class="trp"><b>' + esc(G.opp && G.opp.u ? G.opp.u : '?') + '</b><i>' + dateOf(G.end) + '</i></td><td>' + adv + '</td><td>' + esc(bas) + '</td><td>' + (G.res === 'draw' ? 'Nulle' : 'Perdue') + '</td><td>' + act(o, 'Revoir') + '</td></tr>';
-      }).join('') + '</tbody></table>';
-    }
-    const nAdv = RP.lib.L.games.reduce((n, G) => n + (G.an && G.an.err ? G.an.err.filter(advErr).length : 0), 0);
-    if (nAdv) h += '<div class="cbtns trbtns">' + act({ a: 'adv' }, 'Puzzles : garde l\'avantage (' + nfmt(nAdv) + ')') + '</div>';
-    return card('Avantages gâchés', 'tu as été à +3 ou mieux, sans gagner', h);
+  const SUR = { Gaffe: 'sur une gaffe', 'Coup manqué': 'sur un coup manqué', Erreur: 'sur une erreur', 'Perdue au temps': 'au temps', 'Sans grosse erreur': 'sans grosse erreur' };
+  function tabAdv(L, w) { // les dernières parties gâchées : ton avantage, ce qui a basculé, « Revoir »
+    return '<table class="ptab"><thead><tr><th>Partie</th>' + (w >= 380 ? '<th>Ton avantage</th>' : '') + (w >= 270 ? '<th>Bascule</th>' : '') + (w >= 620 ? '<th>Fin</th>' : '') + '<th><span class="sr">Ouvrir</span></th></tr></thead><tbody>' + L.map(x => {
+      const G = x.G, k = G.an.pk, n = Math.ceil(k.i / 2), o = { a: 'open', id: G.id, p: x.e ? x.e.i + 1 : k.i };
+      return '<tr><td>' + esc(G.opp && G.opp.u ? G.opp.u : '?') + '<i>' + (w >= 620 ? X.dateShort(G.end) : X.jour(G.end)) + '</i></td>' + (w >= 380 ? '<td>' + (k.m ? 'mat en vue' : p1(k.v)) + (n ? ', coup ' + n : '') + '</td>' : '') + (w >= 270 ? '<td>' + x.kind + (x.e ? ', coup ' + coup(x.e.i) + (x.e.z && w >= 620 ? ', pendule basse' + (x.e.k != null ? ' : ' + Math.round(x.e.k) + ' s' : '') : '') : '') + '</td>' : '') + (w >= 620 ? '<td>' + (G.res === 'draw' ? 'Nulle' : 'Perdue') + '</td>' : '') + '<td class="n">' + X.bouton(act('Revoir', o), 'sm') + '</td></tr>';
+    }).join('') + '</tbody></table>';
+  }
+  function lAvantage(an) {
+    const k = 'avantage';
+    const A = advantage(an), nB = A.base.length, nL = A.lost.length; if (!nB) return { k, dit: 'Aucune partie où tu as eu 3 pions d\'avance.', note: 'Sur ' + pl(an.length, 'partie analysée', 'parties analysées') + '.' };
+    const E = A.lost.filter(x => x.e), kinds = ['Gaffe', 'Erreur', 'Coup manqué', 'Perdue au temps', 'Sans grosse erreur'].map(t => ({ lab: t, v: A.lost.filter(x => x.kind === t).length })).filter(r => r.v).sort((a, b) => b.v - a.v), ph = [0, 1, 2].map(p => E.filter(x => x.e.p === p).length), pm = ph.indexOf(Math.max(...ph)), low = E.filter(x => x.e.z).length;
+    const cause = nL && kinds[0].v / nL >= .5 ? SUR[kinds[0].lab] : '', ou = E.length && ph[pm] / E.length >= .5 ? PH[pm] : '', quoi = [cause, ou].filter(Boolean).join(', '), tous = kinds.length === 1 && E.length === nL && ph[pm] === nL;
+    const nAdv = RP.lib.L.games.reduce((n, G) => n + (G.an && G.an.err ? G.an.err.filter(advErr).length : 0), 0), pz = nAdv ? act('Puzzles : l\'avantage', { a: 'adv' }) : null, perdues = A.lost.filter(x => x.G.res === 'loss').length;
+    // finales gagnantes : au moins 2 pions d'avance au début de la finale
+    const fw = an.filter(G => G.an.fin && G.an.fin.v != null && (RC.isMate(G.an.fin.v) ? G.an.fin.v > 0 : G.an.fin.v >= 200)), fg = fw.filter(G => G.res === 'win').length;
+    return { k, dit: !nL ? 'Tu as gagné toutes tes parties gagnantes : ' + nB + ' sur ' + nB + '.' : nB <= 30 ? 'Tu as laissé filer ' + pl(nL, 'partie gagnante', 'parties gagnantes') + ' sur ' + nB + '.' : 'Tu laisses filer ' + pct(nL, nB) + ' de tes parties gagnantes : ' + nfmt(nL) + ' sur ' + nfmt(nB) + '.',
+      note: nL ? (quoi ? (tous || nL === 1 ? '' : 'Souvent ') + quoi + '. ' : '').replace(/^./, c => c.toUpperCase()) + 'Tu avais 3 pions d\'avance ou plus.' : 'Avec 3 pions d\'avance ou plus.', cap: nL ? 'Les dernières' : '', mini: nL ? (w, h) => tabAdv(A.lost.slice(0, h >= 130 ? 3 : 2), w) : null, act: nL ? pz : null,
+      grand: w => X.faits([[pct(nB - nL, nB), 'converties'], [nfmt(nL), nL > 1 ? 'gâchées' : 'gâchée'], nL ? [nfmt(perdues), perdues > 1 ? 'finies en défaites' : 'finie en défaite'] : null, low ? [pct(low, E.length), 'des bascules pendule basse'] : null, fw.length >= 5 ? [pct(fg, fw.length), 'des finales gagnantes converties'] : null]) +
+        (nL ? '<div class="pduo large"><div>' + tabAdv(A.lost.slice(0, 6), w > 700 ? (w - 34) * .66 : w) + '</div><div>' + X.cap('Ce qui a fait basculer') + X.rangs(kinds.map(r => Object.assign(r, { txt: nfmt(r.v) }))) + (E.length ? '<div class="psep"></div>' + X.cap('Le moment') + X.rangs(['Ouverture', 'Milieu', 'Finale'].map((p, i) => ({ lab: p, v: ph[i], txt: nfmt(ph[i]) }))) : '') + '</div></div>' : '') +
+        (fw.length >= 5 && fg / fw.length < .8 || (!nL && pz) ? '<div class="cbtns">' + (!nL && pz ? X.bouton(pz) : '') + (fw.length >= 5 && fg / fw.length < .8 ? X.bouton(act('Travailler les finales', { a: 'finales' })) : '') + '</div>' : '') };
   }
 
   /* ---------- 2. défaites express ---------- */
@@ -7338,6 +7390,7 @@ function initTournants(X) {
     const body = pgn.replace(/^\s*\[[^\]]*\]\s*$/gm, ' ').replace(/\{[^}]*\}/g, ' ').replace(/\([^()]*\)/g, ' ').replace(/\$\d+/g, ' ');
     return body.split(/\s+/).map(t => t.replace(/^\d+\.+/, '').replace(/[!?]+$/, '')).filter(t => t && !/^(1-0|0-1|1\/2-1\/2|\*)$/.test(t)).slice(0, EXP);
   }
+  const lecture = () => 'Lecture de ces parties : ' + (sanProg ? sanProg.n + ' sur ' + sanProg.of : '') + '...';
   function loadSans(list) {
     const todo = list.filter(G => !sanCache.has(G.id));
     if (!todo.length || sanProg) return !todo.length;
@@ -7346,7 +7399,7 @@ function initTournants(X) {
       for (const G of todo) {
         try { const pgn = await RP.lib.getPgn(G); sanCache.set(G.id, pgn ? sanOf(pgn) : []); } catch (e) { sanCache.set(G.id, []); }
         sanProg.n++;
-        if (sanProg.n % 20 === 0) { const el = document.querySelector('#trSan'); if (el) el.textContent = 'Lecture de ces parties : ' + sanProg.n + ' sur ' + sanProg.of + '...'; await new Promise(r => setTimeout(r, 0)); }
+        if (sanProg.n % 20 === 0) { const el = document.querySelector('#trSan'); if (el) el.textContent = lecture(); await new Promise(r => setTimeout(r, 0)); }
       }
     })().finally(() => { sanProg = null; X.refresh(); });
     return false;
@@ -7369,98 +7422,83 @@ function initTournants(X) {
       return { games: g.map(x => x.G).sort((a, b) => b.end - a.end), pre, cut, me };
     }).sort((a, b) => b.games.length - a.games.length || b.pre.length - a.pre.length);
   }
-  function lineTxt(sans) { return sans.map((s, i) => (i % 2 === 0 ? (i / 2 + 1) + '. ' : '') + RP.fsan(s)).join(' '); }
-  function expressCard(list, cls) {
-    const losses = list.filter(G => G.res === 'loss'), ex = list.filter(isExpress);
-    if (!losses.length) return card('Défaites express', '', '<p class="note">Aucune défaite sur cette sélection.</p>');
-    if (!ex.length) return card('Défaites express', 'moins de 20 coups', '<p class="note">Aucune défaite en moins de 20 coups sur cette sélection.</p>');
-    const mates = ex.filter(G => G.how === 'checkmated').length, med = median(ex.map(G => Math.ceil(G.lt.ply / 2)));
-    let h = '<div class="kpis">' +
-      kpi('Défaites en moins de 20 coups', nfmt(ex.length), pct(ex.length, losses.length) + ' de tes défaites') +
-      kpi('Par mat', nfmt(mates), ex.length - mates ? pl(ex.length - mates, 'abandon') : 'aucun abandon') +
-      kpi('Durée', med != null ? Math.round(med) + ' coups' : '-', 'en médiane') + '</div>';
-    // par ouverture : défaites express et parties jouées dans cette ouverture (même couleur)
-    const by = new Map();
-    list.forEach(G => { const fam = opOf(G); if (!fam) return; const k = G.me + '|' + fam, o = by.get(k) || { fam, c: G.me, n: 0, x: 0 }; o.n++; if (isExpress(G)) o.x++; by.set(k, o); });
-    const rows = [...by.values()].filter(o => o.x >= 2).sort((a, b) => b.x - a.x || b.x / b.n - a.x / a.n).slice(0, 8);
-    if (rows.length) h += '<h4 class="trh4">Par ouverture</h4><table class="sttab trt"><thead><tr><th>Ouverture</th><th>Défaites express</th><th>Parties</th><th>Part</th></tr></thead><tbody>' +
-      rows.map(o => '<tr data-op="' + esc(o.fam) + '" data-col="' + o.c + '"><td>' + esc(famName(o.fam)) + ' <span class="note">' + COL[o.c] + '</span></td><td class="n">' + o.x + '</td><td class="n">' + nfmt(o.n) + '</td><td class="n">' + pct(o.x, o.n) + '</td></tr>').join('') + '</tbody></table>';
-    // débuts perdus à l'identique (PGN lus une fois)
-    if (!loadSans(ex)) h += '<p class="note" id="trSan">Lecture de ces parties : ' + (sanProg ? sanProg.n + ' sur ' + sanProg.of : '') + '...</p>';
-    else {
-      const T = traps(ex).slice(0, 4);
-      h += '<h4 class="trh4">Perdues de la même façon</h4>' + (T.length ? '<ul class="stins trl">' + T.map(t => '<li><span><b>' + t.games.length + ' fois</b> avec les ' + COL[t.me] + ' : ' + esc(lineTxt(t.pre)) + '</span><span class="trb">' +
-        act({ a: 'carte', id: t.games[0].id, k: t.cut, c: t.me }, 'Dans la carte') + act({ a: 'open', id: t.games[0].id, p: t.cut + 1 }, 'Revoir') + '</span></li>').join('') + '</ul>' :
-        '<p class="note">Pas deux défaites express identiques.</p>');
-    }
-    return card('Défaites express', 'moins de 20 coups' + (list.some(G => !G.an) ? ', sur toutes tes parties' : ''), h);
+  const lineTxt = sans => sans.map((s, i) => (i % 2 === 0 ? (i / 2 + 1) + '. ' : '') + RP.fsan(s)).join(' ');
+  function posDe(t) { // la position après ton dernier coup de ce début, et la réponse qui suit
+    try {
+      const c = new Chess(); let o = null;
+      for (let i = 0; i < t.pre.length; i++) { const m = c.move(t.pre[i]); if (i === t.cut) o = { fen: c.fen(), sq: [m.from, m.to], sens: t.me === 'w' ? 'white' : 'black', dit: 'Après ' + coup(i) + (i % 2 ? '... ' : '. ') + RP.fsan(m.san) }; else if (o && i === t.cut + 1) { o.fl = [m.from, m.to]; o.dit += ', ' + RP.fsan(m.san); } }
+      if (o) { o.dit += '.'; o.aria = o.dit; } return o;
+    } catch (e) { return null; }
+  }
+  const memeMat = t => t.games.every(G => G.how === 'checkmated' && G.lt.ply === t.pre.length); // la même suite jusqu'au mat
+  const piege = (t, px) => { const P = posDe(t); return '<div class="pbrd">' + (P ? X.plateau(P, px) : '') + '<p class="note">' + esc(P ? P.dit : lineTxt(t.pre)) + '</p></div>'; };
+  const carte = t => act('Voir dans la carte', { a: 'carte', id: t.games[0].id, k: t.cut, c: t.me });
+  function lExpress(list) {
+    const k = 'express', nD = list.filter(G => G.res === 'loss').length, ex = list.filter(isExpress), n = ex.length;
+    if (!n) return { k, dit: nD ? 'Aucune défaite en moins de 20 coups.' : 'Aucune défaite sur cette sélection.', note: nD ? 'Sur ' + pl(nD, 'défaite') + '.' : '' };
+    const mats = ex.filter(G => G.how === 'checkmated').length, med = median(ex.map(G => Math.ceil(G.lt.ply / 2))), lu = loadSans(ex), T = lu ? traps(ex).slice(0, 4) : [], t = T[0] || null, fort = t && (n <= 12 || t.games.length / n >= .2);
+    const O = parOuv(list, () => ({ x: 0 }), (o, G) => { if (isExpress(G)) o.x++; }).filter(o => o.x).sort((a, b) => b.x - a.x || b.x / b.n - a.x / a.n), P = O.filter(o => o.x >= 2), top = P[0] || null;
+    const suite = t ? t.pre.length <= 10 ? lineTxt(t.pre) + (/[.!]$/.test(lineTxt(t.pre)) ? '' : '.') : 'Même suite jusqu\'au coup ' + coup(t.pre.length - 1) + '.' : '', fois = t ? t.games.length + ' fois ' + (memeMat(t) ? 'le même mat au coup ' + coup(t.pre.length - 1) : 'la même défaite') + ', avec les ' + COUL[t.me] : '';
+    const dit = fort ? fois + '.' : nD > 30 ? pct(n, nD) + ' de tes défaites arrivent en moins de 20 coups.' : pl(n, 'défaite') + ' en moins de 20 coups' + (mats ? ', dont ' + mats + ' par mat' : '') + '.';
+    const note = !lu ? lecture() : fort ? suite : (nD > 30 ? nfmt(n) + ' sur ' + nfmt(nD) + (mats ? ', dont ' + nfmt(mats) + ' par mat' : '') + '. ' : '') + (t ? fois + '.' : top ? 'Surtout dans ' + X.nomOuv(top.fam) + ', avec les ' + COUL[top.c] + '.' : '');
+    const mini = t ? (w, h) => piege(t, Math.floor(Math.min(h, 144) / 8) * 8) : lu ? () => X.rangs(O.slice(0, 4).map(o => ({ lab: RC.frOpening(o.fam) + ', ' + COUL[o.c], v: o.x, tip: pl(o.x, 'défaite express', 'défaites express') + ' en ' + pl(o.n, 'partie') }))) : null;
+    return { k, dit, note, nid: lu ? '' : 'trSan', cap: t || !lu ? '' : 'Défaites express par ouverture', mini, act: t ? carte(t) : top ? act('Voir ces parties', { a: 'liste', q: top.fam, c: top.c }) : null,
+      grand: w => X.faits([[nfmt(n), n > 1 ? 'défaites en moins de 20 coups' : 'défaite en moins de 20 coups'], [pct(n, nD), 'de tes défaites'], [nfmt(mats), 'par mat'], [Math.round(med) + ' coups', 'en médiane']]) +
+        (T.length ? X.cap('Perdues de la même façon') + '<div class="ppieges">' + T.map(x => { const P = posDe(x); return '<div class="pbrd">' + (P ? X.plateau(P, 136) : '') + '<div><p class="pf"><b>' + x.games.length + ' fois</b> avec les ' + COUL[x.me] + '</p><p class="note">' + esc(x.pre.length <= 12 ? lineTxt(x.pre) : 'Même suite jusqu\'au coup ' + coup(x.pre.length - 1) + '. ' + (P ? P.dit : '')) + '</p><div class="cbtns">' + X.bouton(act('Dans la carte', { a: 'carte', id: x.games[0].id, k: x.cut, c: x.me }), 'sm') + X.bouton(act('Revoir', { a: 'open', id: x.games[0].id, p: x.cut + 1 }), 'sm') + '</div></div></div>'; }).join('') + '</div><div class="psep"></div>' : lu ? '' : '<p class="note">' + esc(lecture()) + '</p>') +
+        '<table class="ptab"><thead><tr><th>Par ouverture</th><th class="n">Défaites express</th><th class="n">Parties</th><th class="n">Part</th></tr></thead><tbody>' + (P.length ? P : O).slice(0, 8).map(o => '<tr><td>' + ouvBtn(o) + '</td><td class="n">' + nfmt(o.x) + '</td><td class="n">' + nfmt(o.n) + '</td><td class="n">' + pct(o.x, o.n) + '</td></tr>').join('') + '</tbody></table>' };
   }
 
-  /* ---------- 3. après l'ouverture ---------- */
-  function openingCard(an) {
-    const xs = an.filter(G => G.an.e12 != null);
-    if (xs.length < MIN_AN) return card('Après l\'ouverture', '', '<p class="note">Il faut au moins ' + MIN_AN + ' parties analysées d\'au moins 12 coups sur cette sélection.</p>');
-    const cap = v => Math.max(-500, Math.min(500, v));
-    const col = c => xs.filter(G => G.me === c).map(G => cap(G.an.e12));
-    const w = col('w'), b = col('b'), bad = xs.filter(G => G.an.e12 <= -100).length;
-    let h = '<div class="kpis">' +
-      kpi('Au coup 12, avec les Blancs', w.length ? p1(mean(w)) : '-', pl(w.length, 'partie')) +
-      kpi('Au coup 12, avec les Noirs', b.length ? p1(mean(b)) : '-', pl(b.length, 'partie')) +
-      kpi('Déjà moins bien', pct(bad, xs.length), 'à -1 ou pire au coup 12') + '</div>';
-    const by = new Map();
-    xs.forEach(G => { const fam = opOf(G); if (!fam) return; const k = G.me + '|' + fam, o = by.get(k) || { fam, c: G.me, v: [], s: 0 }; o.v.push(cap(G.an.e12)); o.s += G.res === 'win' ? 1 : G.res === 'draw' ? 0.5 : 0; by.set(k, o); });
-    const rows = [...by.values()].filter(o => o.v.length >= 3).map(o => Object.assign(o, { m: mean(o.v) })).sort((a, b) => a.m - b.m).slice(0, 10);
-    if (rows.length) h += '<table class="sttab trt"><thead><tr><th>Ouverture</th><th>Parties</th><th>Au coup 12</th><th>Score</th></tr></thead><tbody>' +
-      rows.map(o => '<tr data-op="' + esc(o.fam) + '" data-col="' + o.c + '"><td>' + esc(famName(o.fam)) + ' <span class="note">' + COL[o.c] + '</span></td><td class="n">' + o.v.length + '</td><td class="n ' + (o.m <= -70 ? 'down' : o.m >= 70 ? 'up' : '') + '">' + p1(o.m) + '</td><td class="n">' + pct(o.s, o.v.length) + '</td></tr>').join('') + '</tbody></table>';
-    else h += '<p class="note">Pas encore 3 parties analysées dans une même ouverture.</p>';
-    return card('Après l\'ouverture', 'ta position moyenne au coup 12, en pions, de ton point de vue', h);
+  /* ---------- 3. au coup 12 ---------- */
+  function lCoup12(an) {
+    const k = 'coup12', xs = an.filter(G => G.an.e12 != null), cap = v => Math.max(-500, Math.min(500, v)), col = c => xs.filter(G => G.me === c).map(G => cap(G.an.e12));
+    if (xs.length < MIN_AN) return { k, dit: 'Il faut ' + MIN_AN + ' parties analysées de 12 coups pour juger tes sorties d\'ouverture.', note: '' };
+    const C = ['w', 'b'].map(c => ({ c, v: col(c) })).filter(x => x.v.length).map(x => Object.assign(x, { m: mean(x.v) })), pire = C.slice().sort((a, b) => a.m - b.m)[0], mieux = C.slice().sort((a, b) => b.m - a.m)[0], bad = xs.filter(G => G.an.e12 <= -100).length;
+    const dit = pire.m <= -50 ? (C.length > 1 && mieux.m <= -50 ? 'Tu sors de l\'ouverture moins bien, avec les deux couleurs.' : 'Avec les ' + COUL[pire.c] + ', tu sors de l\'ouverture moins bien.') : pire.m >= 50 ? 'Tu sors bien de l\'ouverture' + (C.length > 1 ? ', avec les deux couleurs' : '') + '.' : mieux.m >= 50 ? 'Tu sors bien de l\'ouverture avec les ' + COUL[mieux.c] + '.' : 'Tu sors de l\'ouverture à égalité.';
+    const O = parOuv(xs, () => ({ v: [], s: 0 }), (o, G) => { o.v.push(cap(G.an.e12)); o.s += G.res === 'win' ? 1 : G.res === 'draw' ? .5 : 0; }).filter(o => o.n >= 3).map(o => Object.assign(o, { m: mean(o.v) })).sort((a, b) => a.m - b.m), R = O.length > 12 ? O.slice(0, 6).concat(O.slice(-6)) : O;
+    const barre = o => '<span class="z"><i class="' + (o.m < 0 ? 'm' : 'p') + '" style="width:' + Math.min(50, Math.abs(o.m) / 300 * 50).toFixed(1) + '%"></i></span>';
+    return { k, dit, note: bad ? 'Déjà à -1 ou pire dans ' + pct(bad, xs.length) + ' des parties.' : 'Jamais à -1 ou pire.', cap: 'Ta position moyenne au coup 12, en pions', mini: () => X.ecarts(C.map(x => ({ lab: 'Avec les ' + COUL[x.c], v: x.m / 100, txt: p1(x.m), tip: pl(x.v.length, 'partie') }))), act: pire.m <= -50 || bad / xs.length >= .3 ? act('Tes ouvertures', { a: 'ouv' }) : null,
+      grand: () => X.faits(C.map(x => [p1(x.m), 'avec les ' + COUL[x.c] + ', ' + pl(x.v.length, 'partie')]).concat([[pct(bad, xs.length), 'des parties à -1 ou pire']])) + (R.length ? '<table class="ptab pcent"><thead><tr><th>' + (O.length > 12 ? 'Les six pires et les six meilleures' : 'Par ouverture') + '</th><th title="En pions, du point de vue du moteur">Au coup 12</th><th class="n"><span class="sr">Position</span></th><th class="n">Parties</th><th class="n">Score</th></tr></thead><tbody>' +
+        R.map(o => '<tr><td>' + ouvBtn(o) + '</td><td>' + barre(o) + '</td><td class="n">' + p1(o.m) + '</td><td class="n">' + nfmt(o.n) + '</td><td class="n">' + pct(o.s, o.n) + '</td></tr>').join('') + '</tbody></table>' : '<p class="note">Pas encore 3 parties analysées dans une même ouverture.</p>') };
   }
 
   /* ---------- 4. première gaffe ---------- */
-  function firstCard(an) {
-    if (an.length < MIN_AN) return card('Première gaffe', '', '<p class="note">Il faut au moins ' + MIN_AN + ' parties analysées sur cette sélection.</p>');
-    const F = [], none = [];
-    an.forEach(G => { const bl = (G.an.err || []).filter(e => e.c === 'blunder'); if (!bl.length) { none.push(G); return; } const i = Math.min(...bl.map(e => e.i)); F.push({ G, i, mv: Math.floor(i / 2) + 1, after: G.lt && G.lt.lb >= 0 ? i - G.lt.lb : null }); });
-    const mv = F.map(x => x.mv), md = median(mv), aft = F.filter(x => x.after != null), soon = aft.filter(x => x.after <= 10).length;
-    let h = '<div class="kpis">' +
-      kpi('Ta première gaffe', md != null ? 'coup ' + Math.round(md) : '-', mv.length ? 'en médiane (moyenne : coup ' + Math.round(mean(mv)) + ')' : 'aucune gaffe') +
-      kpi('Sans aucune gaffe', pct(none.length, an.length), pl(none.length, 'partie') + ' sur ' + nfmt(an.length)) +
-      (aft.length ? kpi('Juste après la théorie', pct(soon, aft.length), 'dans tes 5 coups après la sortie du livre') : '') + '</div>';
-    if (F.length) {
-      const B = [[1, 10], [11, 15], [16, 20], [21, 25], [26, 30], [31, 40], [41, 999]];
-      const vals = B.map(([a, b]) => Math.round(100 * F.filter(x => x.mv >= a && x.mv <= b).length / F.length));
-      h += X.barChart(X.cw, { cats: B.map(([a, b]) => b > 900 ? a + '+' : a + '-' + b), series: [{ name: 'Parties', color: 'var(--s1)', vals }], yFmt: v => v + ' %', tipFmt: (v, i) => v + ' % des premières gaffes, coups ' + (B[i][1] > 900 ? B[i][0] + ' et plus' : B[i][0] + ' à ' + B[i][1]), aria: 'Coup de la première gaffe', h: 190 });
-    }
-    const by = new Map();
-    const firstBy = new Map(F.map(x => [x.G.id, x]));
-    an.forEach(G => { const fam = opOf(G); if (!fam) return; const k = G.me + '|' + fam, o = by.get(k) || { fam, c: G.me, mv: [], none: 0, n: 0 }; o.n++; const x = firstBy.get(G.id); if (x) o.mv.push(x.mv); else o.none++; by.set(k, o); });
-    const rows = [...by.values()].filter(o => o.n >= MIN_AN && o.mv.length).map(o => Object.assign(o, { md: median(o.mv) })).sort((a, b) => a.md - b.md).slice(0, 8);
-    if (rows.length) h += '<table class="sttab trt"><thead><tr><th>Ouverture</th><th>Parties</th><th>Première gaffe</th><th>Sans gaffe</th></tr></thead><tbody>' +
-      rows.map(o => '<tr data-op="' + esc(o.fam) + '" data-col="' + o.c + '"><td>' + esc(famName(o.fam)) + ' <span class="note">' + COL[o.c] + '</span></td><td class="n">' + o.n + '</td><td class="n">coup ' + Math.round(o.md) + '</td><td class="n">' + pct(o.none, o.n) + '</td></tr>').join('') + '</tbody></table>';
-    return card('Première gaffe', 'coup de ta première gaffe, sur les parties analysées', h);
+  const TR_G = [[1, 10], [11, 15], [16, 20], [21, 25], [26, 30], [31, 40], [41, 999]];
+  function lGaffe(an) {
+    const k = 'gaffe', n = an.length;
+    const F = []; an.forEach(G => { const i = (G.an.err || []).filter(e => e.c === 'blunder').reduce((a, e) => Math.min(a, e.i), Infinity); if (i < Infinity) F.push({ G, mv: coup(i), after: G.lt && G.lt.lb >= 0 ? i - G.lt.lb : null }); });
+    const sans = n - F.length, md = median(F.map(x => x.mv)), A = F.filter(x => x.after != null), tot = A.filter(x => x.after <= 10).length, V = TR_G.map(([a, b]) => F.filter(x => x.mv >= a && x.mv <= b).length), pc = F.length > 30, nom = ([a, b]) => b > 900 ? a + '+' : a + '-' + b;
+    const g = (w, h, big) => X.barres(w, h, { cats: TR_G.map(nom), series: [{ name: 'Parties', color: 'var(--toi)', vals: pc ? V.map(v => 100 * v / F.length) : V }], f: pc ? v => Math.round(v) + ' %' : null, bw: big ? 64 : 40, tip: i => 'Coups ' + (i === 6 ? '41 et plus' : TR_G[i][0] + ' à ' + TR_G[i][1]) + ' : ' + pl(V[i], 'première gaffe', 'premières gaffes') + ' sur ' + nfmt(F.length), aria: 'Coup de la première gaffe' });
+    const by = new Map(F.map(x => [x.G.id, x])), O = parOuv(an, () => ({ mv: [], z: 0 }), (o, G) => { const x = by.get(G.id); if (x) o.mv.push(x.mv); else o.z++; }).filter(o => o.n >= MIN_AN && o.mv.length).map(o => Object.assign(o, { md: median(o.mv) })).sort((a, b) => a.z / a.n - b.z / b.n || a.md - b.md).slice(0, 8);
+    return { k, dit: !F.length ? 'Aucune gaffe en ' + pl(n, 'partie analysée', 'parties analysées') + '.' : !sans ? 'Une gaffe au moins dans chaque partie analysée.' : n <= 30 ? pl(sans, 'partie') + ' sur ' + n + ' sans aucune gaffe.' : pct(sans, n) + ' de tes parties se jouent sans gaffe.',
+      note: F.length ? (sans ? 'Sinon, la première tombe vers le coup ' : 'La première tombe vers le coup ') + Math.round(md) + '.' : '', cap: 'Ta première gaffe, selon le coup', mini: F.length ? (w, h) => g(w, h) : null, act: F.length && sans / n < .6 ? X.act('Réflexe anti-gaffe', { v: 'rx', kind: 'gaffe', sec: 5 }, 'pd') : null,
+      grand: F.length ? w => X.faits([[pct(sans, n), 'sans aucune gaffe'], ['coup ' + Math.round(md), 'la première, en médiane'], A.length ? [pct(tot, A.length), 'dans tes 5 coups après la théorie'] : null]) +
+        (O.length ? X.duo(X.cap('Ta première gaffe, selon le coup') + g(X.demi(w), 230, 1), '<table class="ptab"><thead><tr><th>Par ouverture</th><th class="n">Parties</th><th class="n">Sans gaffe</th><th class="n">Première</th></tr></thead><tbody>' + O.map(o => '<tr><td>' + ouvBtn(o) + '</td><td class="n">' + nfmt(o.n) + '</td><td class="n">' + pct(o.z, o.n) + '</td><td class="n">coup ' + Math.round(o.md) + '</td></tr>').join('') + '</tbody></table>') : X.cap('Ta première gaffe, selon le coup') + g(w, 230, 1)) : null };
   }
 
-  function section(list, ctx) {
-    const L = RP.lib;
-    if (!L || !L.L) return card('Tournants', '', '<p class="note">Bibliothèque indisponible.</p>');
-    X.cw = ctx && ctx.cw ? ctx.cw * 2 + 30 : 680; // carte sur toute la largeur (les graphiques de la vue d'ensemble font une demi-largeur)
-    const an = list.filter(G => G.an && !G.bad);
+  /* ---------- la page ---------- */
+  const attente = () => 'Lecture de tes analyses : ' + nfmt(prog.n) + ' sur ' + nfmt(prog.of) + '...';
+  function lignes(list) {
+    const L = RP.lib; if (!L || !L.L) return { msg: 'Bibliothèque indisponible.' };
     const pend = L.turnPending ? L.turnPending() : 0;
-    if (pend) { // analyses faites avant cet onglet : avantage maximal et coup 12 lus une fois dans les fichiers
+    if (pend) { // analyses faites avant cette page : avantage maximal et coup 12 lus une fois dans les fichiers
       if (!prog) {
         prog = { n: 0, of: pend };
-        L.backfillTurn((n, of) => { prog = { n, of }; const el = document.querySelector('#trProg'); if (el) el.textContent = 'Lecture de tes analyses : ' + n + ' sur ' + of + '...'; })
-          .finally(() => { prog = null; X.refresh(); });
+        L.backfillTurn((n, of) => { prog = { n, of }; const el = document.querySelector('#trProg'); if (el) el.textContent = attente(); }).finally(() => { prog = null; X.refresh(); });
       }
-      return card('Tournants', '', '<p class="note" id="trProg">Lecture de tes analyses : ' + prog.n + ' sur ' + prog.of + '...</p>');
+      return { msg: attente(), id: 'trProg' };
     }
-    return advCard(an) + expressCard(list, ctx && ctx.cls) + openingCard(an) + firstCard(an);
+    const an = list.filter(G => G.an);
+    if (an.length < MIN_AN) return { items: [Object.assign(X.sansAnalyse('avantage', 'Il faut ' + MIN_AN + ' parties analysées pour voir tes tournants.', list), an.length ? { note: 'Tu en as ' + an.length + ' sur cette sélection.' } : null), lExpress(list)] };
+    return { items: [lAvantage(an), lExpress(list), lCoup12(an), lGaffe(an)] };
   }
 
   async function click(el) {
     let a; try { a = JSON.parse(el.dataset.tr); } catch (e) { return; }
     const L = RP.lib;
     if (a.a === 'adv') { RP.showView('puzzles'); if (RP.puzzles && RP.puzzles.startMine) RP.puzzles.startMine({ adv: true }); return; }
+    if (a.a === 'finales') { RP.showView('finales'); if (RP.finales && RP.finales.showMine) RP.finales.showMine(); return; }
+    if (a.a === 'ouv') { RP.showView('ouvertures'); return; }
+    if (a.a === 'liste') { L.filter({ q: a.q, col: a.c, cls: RP.stats._test.F.cls }); return; }
     const G = a.id && L ? L.byId.get(a.id) : null; if (!G) return;
     if (a.a === 'open') { L.openGame(G, a.p != null ? a.p : null); return; }
     if (a.a === 'carte' && RP.explorer) {
@@ -7468,7 +7506,7 @@ function initTournants(X) {
       if (g) RP.explorer.open(g.moves.slice(0, a.k).map(m => m.lan), a.c);
     }
   }
-  return { section, click, _test: { advantage, traps, sanOf, sanCache } };
+  return { lignes, click, _test: { advantage, traps, sanOf, sanCache, posDe } };
 }
 
 /* Moteur de série commun aux trois réflexes (anti-gaffe, occasion, mat). Il garde l'état (positions et révisions), construit les
@@ -12798,6 +12836,7 @@ function initSelfTest() {
       if (REF) ok(JSON.stringify(s) === JSON.stringify(REF), 'classement de la partie d\'exemple identique à la référence' + (JSON.stringify(s) === JSON.stringify(REF) ? '' : ' (obtenu ' + JSON.stringify(s) + ')'));
       else out.push('classement de la partie d\'exemple : ' + JSON.stringify(s));
     } catch (e) { ok(false, 'classement de la partie d\'exemple : ' + e.message); }
+    ok(!!window.CSS && CSS.supports('grid-template-columns', 'subgrid') && CSS.supports('container-type', 'inline-size') && CSS.supports('selector(:has(a))'), 'mise en page des Statistiques (colonnes communes à toutes les lignes)');
     // tâche de la page (pas l'appel du Mac, que WebKit peut exempter de la CSP)
     const evalBlocked = await new Promise(res => setTimeout(() => { try { (0, eval)('1'); res(false); } catch (e) { res(true); } }, 0));
     ok(evalBlocked, 'CSP : eval refusé');
