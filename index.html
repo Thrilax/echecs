@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icones/icone-192.png">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-rp95B7ZQoHS5Vl6sGgJ5qFZsVzsuhzn0artaGJ7T79A=' 'sha256-GhgNG4vLN5XLYJqXHZGnkhKPokS0znMAHzGuGWoupSk=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src 'self' https://api.chess.com https://lichess.org https://explorer.lichess.ovh https://tablebase.lichess.ovh; worker-src 'self'; manifest-src 'self'; media-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-rp95B7ZQoHS5Vl6sGgJ5qFZsVzsuhzn0artaGJ7T79A=' 'sha256-s86IkhRXn+svB9FiE5e4o5zzBvhnE/deuNtopu3WMVw=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src 'self' https://api.chess.com https://lichess.org https://explorer.lichess.ovh https://tablebase.lichess.ovh; worker-src 'self'; manifest-src 'self'; media-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Revue d'échecs</title>
 <link rel="icon" href="icones/icone-192.png">
 <style>
@@ -1647,6 +1647,31 @@ details.more.gauche .menu{right:auto;left:0}
 .exg button:hover,.exg button:nth-child(odd):hover{background:light-dark(rgba(35,33,31,.05),rgba(255,255,255,.055))}
 .exg button.exc{grid-template-columns:16px 3em minmax(0,1fr)}
 
+/* v61 (29 déc. 2026). Coach : une phrase courte, et deux boutons qui jouent la suite sur l'échiquier. La fiche prend moins de place. */
+#coach{container-type:inline-size;position:relative;z-index:3}
+#coach .kmnav{flex-wrap:nowrap}
+#coach .kmnav>span:first-child{min-width:0;white-space:nowrap}
+#coach .kmnav .btn.sm{min-height:32px;padding:0 10px;font-size:13px}
+#coach .coach .ctext{margin:12px 0}
+#coach .cbtns.cg2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#coach .cg2>.btn{width:100%;padding:0 6px;justify-content:center;white-space:nowrap}
+#coach .cg2>.cside{display:grid;margin:0}
+#coach .cg2>.cside:last-child:nth-child(odd){grid-column:1/-1}
+#coach .cg2>.cside>.more>summary{width:100%;padding:0 6px;justify-content:center}
+.bs{display:none}
+#coach .demo .vline{margin:0 0 14px;line-height:1.7}
+#coach .demo .ct{margin-top:2px}
+#coach .nb{white-space:nowrap}
+#coach .kmnav .kmo{margin:0}
+/* panneau étroit (petite fenêtre) : la fiche prend toute la largeur, libellés courts */
+@container (max-width:322px){
+  #coach .coach{margin-left:0}
+  #coach .coach::before,#coach .coach::after{display:none}
+  #coach .bl,#coach .kmo{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  #coach .bs{display:inline}
+}
+.evalbar span.pt{font-size:9px}
+
 @media(prefers-reduced-motion:reduce){.evalbar .fill,.prog i{transition:none}}
 
 /* ---------- version téléphone ---------- */
@@ -1740,6 +1765,8 @@ body.saisie #mTab,body.saisie .nav{display:none!important}
   #coach .kmnav .btn{min-height:36px;padding:0 12px;font-size:14px}
   :is(#coach,#jCoach) .coach{margin-left:0!important;padding:12px 14px 14px!important;box-shadow:0 6px 14px rgba(0,0,0,.22),inset 0 0 46px rgba(130,90,40,.2)!important}
   :is(#coach,#jCoach) .coach::before,:is(#coach,#jCoach) .coach::after{display:none!important}
+  /* les deux boutons qui jouent la suite passent juste sous la phrase, les chances après */
+  #coach .coach:has(.cg2){display:flex;flex-direction:column}#coach .coach:has(.cg2)>.cch{order:2;margin:14px 0 0}#coach .coach>.cbtns.cg2{margin-top:4px}
   body.coups #v-revue .graph{display:none}
   #v-revue .tabs button{min-height:44px}
   #v-revue #p-moves{padding-top:10px!important}
@@ -2216,6 +2243,9 @@ function initCore() {
     return s.replace('.', ',');
   }
 
+  // « 1 janvier » s'écrit « 1er janvier » (les dates du système ne le font pas)
+  function premier(s) { return s.replace(/(^|\D)1 (?=janv|févr|mars|avr|mai|juin|juil|août|sept|oct|nov|déc)/, function (_, a) { return a + '1er '; }); }
+
   /* ---------- outils position ---------- */
   function uciObj(u) { var o = { from: u.slice(0, 2), to: u.slice(2, 4) }; if (u.length > 4) o.promotion = u[4]; return o; }
   function epd(fen) { return fen.split(' ').slice(0, 4).join(' '); }
@@ -2282,23 +2312,54 @@ function initCore() {
     Classical: ['classique'], Modern: ['moderne'], Normal: ['normale', 'normal'], Open: ['ouverte', 'ouvert'], Closed: ['fermée', 'fermé'], Symmetrical: ['symétrique'], Accelerated: ['accélérée', 'accéléré'], Quiet: ['calme'], Traditional: ['traditionnelle', 'traditionnel'], Orthodox: ['orthodoxe'], Old: ['ancienne', 'ancien'], Main: ['principale', 'principal'], Positional: ['positionnelle', 'positionnel'], Fantasy: ['fantaisie'], London: ['de Londres'], 'Accelerated London': ['de Londres accéléré'], 'Accelerated Panov': ['Panov accélérée'], "King's English": ['du roi'], "King's Knight's": ['du cavalier roi'], Endgame: ['de la finale'], 'Modern Main': ['principale moderne'], 'Semi-Classical': ['semi-classique'],
     Spanish: ['espagnole', 'espagnol'], Russian: ['russe'], English: ['anglaise', 'anglais'], Scandinavian: ['scandinave'], Czech: ['tchèque'], Berlin: ['berlinoise', 'berlinois'], Austrian: ['autrichienne', 'autrichien'], Yugoslav: ['yougoslave'], Dutch: ['hollandaise', 'hollandais'], Portuguese: ['portugaise', 'portugais'], Hungarian: ['hongroise', 'hongrois'], Norwegian: ['norvégienne', 'norvégien'], Polish: ['polonaise', 'polonais'], Italian: ['italienne', 'italien'], Scotch: ['écossais'], Vienna: ['viennoise', 'viennois'], Danish: ['danois'], Latvian: ['letton'], Icelandic: ['islandais'], Swedish: ['suédoise', 'suédois'], Valencian: ['valencienne'], Chinese: ['chinoise'], Paris: ['de Paris'], "Bird's": ['Bird'] };
   var FR_WHOLE = { Closed: 'fermée', Open: 'ouverte', Exchange: 'échange', Advance: 'avance', Accepted: 'accepté', Declined: 'refusé', Classical: 'classique', Modern: 'moderne', 'Main Line': 'ligne principale', 'Semi-Italian Opening': 'partie semi-italienne' };
+  FR_KIND.Invitation = 'invitation'; FR_KIND.Transfer = 'transposition';
+  // v61 : ce qui restait en anglais. Un adjectif devant un nom (« Delayed Exchange », « Modern Steinitz », « Old Sicilian ») passe derrière, accordé.
+  var FR_ADJ = { Hyperaccelerated: ['hyper-accélérée', 'hyper-accéléré'], Accelerated: ['accélérée', 'accéléré'], Reversed: ['inversée', 'inversé'], Delayed: ['retardée', 'retardé'], Deferred: ['différée', 'différé'], Closed: ['fermée', 'fermé'], Open: ['ouverte', 'ouvert'], Improved: ['améliorée', 'amélioré'], Extended: ['étendue', 'étendu'],
+    Old: ['ancienne', 'ancien'], Early: ['précoce'], Modern: ['moderne'], Classical: ['classique'], Traditional: ['traditionnelle', 'traditionnel'], Sharp: ['tranchante', 'tranchant'], Quiet: ['calme'], Rare: ['rare'], Central: ['centrale', 'central'], Normal: ['normale', 'normal'], Symmetrical: ['symétrique'], Hybrid: ['hybride'], Accepted: ['acceptée', 'accepté'], Declined: ['refusée', 'refusé'],
+    Chinese: ['chinoise', 'chinois'], Hungarian: ['hongroise', 'hongrois'], Italian: ['italienne', 'italien'], Big: ['grande', 'grand'], Small: ['petite', 'petit'] };
+  var FR_NOUN = { Dragon: 'dragon', Fianchetto: 'fianchetto', 'Double Fianchetto': 'double fianchetto', 'Kingside Fianchetto': "fianchetto de l'aile roi", Sicilian: 'sicilienne', 'Closed Sicilian': 'sicilienne fermée', French: 'française', Spanish: 'espagnole', Scandinavian: 'scandinave', English: 'anglaise', "King's English": 'anglaise du roi', 'Two Knights': 'deux cavaliers', 'Three Knights': 'trois cavaliers',
+    'Modern Variations': 'variantes modernes', 'Early Deviations': 'écarts précoces', 'Rare Defenses': 'défenses rares', Exchange: 'échange', 'Move Order': "ordre des coups", 'Kingside Move Order': "ordre des coups à l'aile roi", 'Bishop Sacrifice': 'sacrifice du fou', 'Double Pawn Sacrifice': 'sacrifice de deux pions', 'Endgame Offer': 'finale proposée', 'Central Break': 'percée centrale', "Queen's Knight": 'cavalier dame',
+    'Slav Indian': 'slave-indienne', 'Semi-Slav': 'semi-slave', 'Pseudo-Slav': 'pseudo-slave', 'Sicilian Two Knights': 'sicilienne des deux cavaliers', Rat: 'rat', 'English Rat': 'rat anglais', 'English Orangutan': 'orang-outan anglais', "Queen's Indian": 'ouest-indienne', "Queen's Gambit Invitation": 'invitation au gambit dame', 'Franco-Sicilian Hybrid': 'hybride franco-sicilien', 'Czech-Indian': 'tchéco-indienne', "King's Indian Attack": 'attaque est-indienne', "Queen's Indian Defense": 'défense ouest-indienne', 'London System': 'système de Londres', 'Double Spanish': 'double espagnole', 'French Benoni': 'Benoni française', 'French Connection': 'connexion française', 'Poisoned Pawn': 'pion empoisonné' };
+  var FR_PLUS = { Sicilian: ['sicilienne', 'sicilien'], French: ['française', 'français'], Indian: ['indienne', 'indien'], "King's Indian": ['est-indienne', 'est-indien'], "Queen's Indian": ['ouest-indienne', 'ouest-indien'], 'Old Indian': ['vieille-indienne', 'vieil-indien'], 'East Indian': ['est-indienne', 'est-indien'], 'West Indian': ['ouest-indienne', 'ouest-indien'], Slav: ['slave'], Catalan: ['catalane', 'catalan'], Lion: ['du lion'], Rat: ['du rat'], Bayonet: ['de la baïonnette'],
+    Hippopotamus: ["de l'hippopotame"], Snake: ['du serpent'], 'Great Snake': ['du grand serpent'], Kingside: ["de l'aile roi"], Queenside: ["de l'aile dame"], 'Queenside Fianchetto': ["du fianchetto de l'aile dame"], 'Queen Fianchetto': ["du fianchetto de l'aile dame"], 'Double Fianchetto': ['du double fianchetto'], Knights: ['des cavaliers'], 'Three Pawn': ['des trois pions'], 'Six Pawns': ['des six pions'], 'Sicilian Knight': ['du cavalier sicilien'], 'Italian Four Knights': ['des quatre cavaliers italiens'],
+    'Wayward Queen': ['Parham'], Queen: ['de la dame'], 'Pawn Push': ['de la poussée'], 'Pawn Return': ['du pion rendu'], 'Pawn Storm': ["de l'assaut de pions"], 'Pawn Center': ['du centre de pions'], 'Big Center': ['du grand centre'], 'Small Center': ['du petit centre'], 'Center Holding': ['du centre tenu'], 'King Walk': ['de la marche du roi'], 'King March': ['de la marche du roi'], "Knight's Tour": ['du tour du cavalier'], 'Bouncing Bishop': ['du fou bondissant'], 'Drunken Knight': ['du cavalier ivre'],
+    'Bishop Check': ["de l'échec du fou"], Blockade: ['du blocage'], 'Pawn Sacrifice': ['du sacrifice de pion'], 'Bishop Sacrifice': ['du sacrifice du fou'], 'Knight Sacrifice': ['du sacrifice du cavalier'], 'Pawn Grab': ['de la prise du pion'], 'Delayed Castling': ['du roque retardé'], 'Queenside Storm': ["de l'assaut à l'aile dame"], 'Central Storming': ["de l'assaut au centre"], 'Fully Accepted': ['tout accepté'], 'Classical Main': ['principale classique'], 'New York': ['de New York'], 'Mad Dog': ['du chien enragé'],
+    'Wild Muzio': ['Muzio sauvage'], 'Black Mustang': ['du mustang noir'], 'Double Duck': ['du double canard'], Declined: ['refusée', 'refusé'], Accepted: ['acceptée', 'accepté'], Deferred: ['différée', 'différé'], Sharp: ['tranchante', 'tranchant'], Rare: ['rare'], 'Long Whip': ['du long fouet'], 'Ultra-Delayed Exchange': ["d'échange très retardée"], 'Modern Sharp': ['tranchante moderne'], "Modern Bishop's": ['du fou moderne'] };
+  Object.keys(FR_PLUS).forEach(function (k) { if (!FR_WORD[k]) FR_WORD[k] = FR_PLUS[k]; });
+  function frNom(w, masc) { // l'intérieur d'un nom : « Anti-Berlin », « Delayed Exchange », « Alapin's »
+    var f = FR_WORD[w]; if (f) return f[masc && f[1] ? 1 : 0];
+    var q = /^(Anti|Semi|Pseudo|Neo|Ultra|Franco|Anglo|Bogo)-(.+)$/.exec(w), sp = w.indexOf(' '), a = sp > 0 && FR_ADJ[w.slice(0, sp)];
+    if (q) { var r = frNom(q[2], masc); return (q[1] === 'Bogo' ? 'Bogo' : q[1] === 'Neo' ? 'néo' : q[1].toLowerCase()) + '-' + (/^(du|de|des|d'|de l')/.test(r) ? q[2] : r); }
+    if (a) return frNom(w.slice(sp + 1), masc) + ' ' + a[masc && a[1] ? 1 : 0];
+    if (/^Double /.test(w)) return 'double ' + frNom(w.slice(7), masc);
+    if (/^.+ Double$/.test(w)) return frNom(w.slice(0, -7), masc) + ' double';
+    var e = /^(.+) (Exchange|Advance|Attack|Sicilian)$/.exec(w); // « Makogonov Exchange » : d'échange Makogonov
+    if (e) return (e[2] === 'Attack' ? "de l'attaque" : frNom(e[2], masc)) + ' ' + e[1];
+    return w.replace(/'s$/, '');
+  }
+  function frSeul(s) { // un morceau sans « variante » ni « défense » : « Old Sicilian », « Smith-Morra Gambit Deferred », « Reversed Dragon »
+    var t = /^(.+) (Deferred|Reversed|Accepted|Declined|Hybrid|Accelerated)$/.exec(s), sp = s.indexOf(' '), a = t ? FR_ADJ[t[2]] : sp > 0 ? FR_ADJ[s.slice(0, sp)] : null, n, m;
+    if (a) { n = frPart(t ? t[1] : s.slice(sp + 1), false); m = /^(dragon|double|rat|fianchetto|gambit|contre-gambit|système|échange|piège)/.test(n); return n + ' ' + a[m && a[1] ? 1 : 0]; }
+    return FR_ADJ[s] ? FR_ADJ[s][0] : /^(Anti|Semi|Pseudo|Neo|Ultra|Franco|Anglo)-/.test(s) || /^Double /.test(s) ? frNom(s, false) : s;
+  }
   function frPart(s, cap) {
     if (!s) return '';
-    var out = FR_WHOLE[s], m = /^(.+) (Variation|Attack|Defense|Gambit|Countergambit|System|Line|Trap|Opening|Game|Counterattack|Formation)( Accepted| Declined)?$/.exec(s);
-    if (!out && m) {
-      var k = FR_KIND[m[2]], masc = /^(gambit|contre-gambit|système|piège)$/.test(k), w = FR_WORD[m[1]];
-      out = k + ' ' + (w ? w[masc && w[1] ? 1 : 0] : m[1]) + (m[3] ? (m[3] === ' Accepted' ? ' accepté' : ' refusé') + (masc ? '' : 'e') : '');
+    var out = FR_WHOLE[s] || FR_NOUN[s], m = /^(.+) (Variation|Attack|Defense|Gambit|Countergambit|System|Line|Trap|Opening|Game|Counterattack|Formation|Invitation|Transfer)( Accepted| Declined| Deferred| Reversed)?$/.exec(s);
+    if (!out && m && !/^with /.test(s)) {
+      var k = FR_KIND[m[2]], masc = /^(gambit|contre-gambit|système|piège)$/.test(k), a = m[3] ? FR_ADJ[m[3].slice(1)] : null;
+      out = k + ' ' + frNom(m[1], masc) + (a ? ' ' + a[masc && a[1] ? 1 : 0] : '');
     }
-    if (!out) out = s.replace(/^with ([KQRBN]?)/, function (_, p) { return 'avec ' + ({ K: 'R', Q: 'D', R: 'T', B: 'F', N: 'C' }[p] || ''); });
+    if (!out && /^with .+ Defense$/.test(s)) out = 'avec la ' + frPart(s.slice(5), false);
+    if (!out) out = /^with /.test(s) ? s.replace(/^with (?:\.\. ?)?([KQRBN]?)/, function (x, p) { return 'avec ' + (/\.\./.test(x) ? '...' : '') + ({ K: 'R', Q: 'D', R: 'T', B: 'F', N: 'C' }[p] || ''); }).replace(/ and ([KQRBN]?)/, function (_, p) { return ' et ' + ({ K: 'R', Q: 'D', R: 'T', B: 'F', N: 'C' }[p] || ''); }) : frSeul(s);
     return cap ? out.charAt(0).toUpperCase() + out.slice(1) : out;
   }
   function frOpening(name) {
     if (!name) return '';
-    var parts = name.split(': '), head = parts[0];
+    var parts = name.split(': '), H = parts[0].split(', '), head = H[0];
     for (var i = 0; i < FR_OPEN.length; i++) if (head === FR_OPEN[i][0]) { head = FR_OPEN[i][1]; break; }
-    if (head === parts[0]) head = frPart(head, true);
-    var rest = (parts[1] || '').split(', ').map(function (s) { return frPart(s, false); }).filter(Boolean);
-    return head + (rest.length ? ' : ' + rest.join(', ') : '');
+    if (head === H[0]) head = frPart(head, true);
+    var tr = function (l) { return l.map(function (s) { return frPart(s, false); }).filter(Boolean); }, rest = tr((parts[1] || '').split(', '));
+    return [head].concat(tr(H.slice(1))).join(', ') + (rest.length ? ' : ' + rest.join(', ') : '');
   }
 
   /* ---------- classification ---------- */
@@ -2838,7 +2899,7 @@ function initCore() {
     if (!(isMate(r.vAfter) && r.vAfter < 0) || (isMate(r.vBest) && r.vBest < 0)) return null;
     var n = -mateIn(r.vAfter); if (n < 1) return null;
     var ml = lp.slice(0, n * 2 - 1);
-    return { code: 'mat', fort: true, text: 'Après ton coup, il a un mat ' + (n > 5 ? 'forcé' : 'en ' + n) + (n <= 2 && ml.length === n * 2 - 1 ? ' : ' + numbered(m.after, ml, fmt) : '') + '.', hint: 'Regarde les échecs que l\'adversaire peut donner après ton coup.' };
+    return { code: 'mat', fort: true, text: hvMate(m, ml, n, null, fmt).t, n: Math.max(1, Math.min(n * 2 - 1, 9)), hint: 'Regarde les échecs que l\'adversaire peut donner après ton coup.' };
   }
 
   // 1. Matériel un peu plus loin dans les suites (3 coups de chaque camp, plus les reprises), confirmé au bout des suites
@@ -2859,7 +2920,8 @@ function initCore() {
       if (first(lp, other(own)) > 4 || sacLater(m.after, lp.slice(0), own, W + 2)) return null;
       var n = lastCap(lp, settleAt(lp, W)), T = tally(lp, n, own, m.captured || null);
       if (!n || T.net > -1) return null;
-      return { code: 'perte', fort: true, text: 'Après ton coup, tu perds ' + tradeName(T, true) + ' : ' + numbered(m.after, lp.slice(0, n), fmt) + '.',
+      var y0 = lp[0], seul = T.lost.length === 1 && T.lost[0] === m.piece && y0.captured && y0.to === m.to; // la pièce que tu viens de poser
+      return { code: 'perte', fort: true, n: n, X: seul ? { type: m.piece, sq: m.to } : null, text: 'Tu perds ' + (seul && T.lost[0] === 'p' ? 'ton pion' : tradeName(T, true)) + (seul ? ' : en ' + m.to + ', ' + rsHis({ type: y0.piece, sq: y0.from }) + (fem(m.piece) ? ' la' : ' le') + ' prend.' : ' ' + hvLead(y0, lp[1], fmt) + '.'),
         hint: 'Avant de jouer, regarde ce que l\'adversaire peut prendre après ton coup.' };
     }
     if (dB >= 1 && fb >= 1) {
@@ -2873,7 +2935,7 @@ function initCore() {
         break;
       }
       if (!n2 || T2.net < 1) return null;
-      return { code: 'gain', fort: true, text: best + ' gagnait ' + tradeName(T2, false) + (mt ? '.' + mt : ' : ' + numbered(m.before, lb.slice(0, n2), fmt) + '.'),
+      return { code: 'gain', fort: true, n: n2, X: tb ? hvTargets(tb)[0] : null, text: mt ? mt.trim() : best + ' gagnait ' + tradeName(T2, false) + '.',
         hint: 'Il y a du matériel à gagner : regarde les prises, les échecs et les menaces.' };
     }
     return null;
@@ -2901,7 +2963,7 @@ function initCore() {
     var col = m.color, N = 6, cM = new Chess(m.after), IM = kingInfo(cM, col);
     if (!IM || !IM.home || lp.length < N - 1 || lb.length < N) return null;
     var cB = playN(m.before, lb, N), IB = kingInfo(cB, col), IB1 = kingInfo(playN(m.before, lb, 1), col);
-    var safe = IB && IB1 && IB.shield >= IB1.shield && IB.att === 0 && !checksIn(lb, N, col) ? ' Avec ' + best + ', ton roi restait à l\'abri.' : '';
+    var safe = IB && IB1 && IB.shield >= IB1.shield && IB.att === 0 && !checksIn(lb, N, col) ? 'Avec ' + rsMv(lb[0], fmt) + ', ton roi restait à l\'abri.' : '';
     // a. ton coup avance un pion de l'abri, et un échec adverse passe par la case qu'il a libérée
     var k0 = xy(IM.k);
     if (m.piece === 'p' && Math.abs(xy(m.from)[0] - k0[0]) <= 1 && rel(m.from, col) <= 2) {
@@ -2914,7 +2976,7 @@ function initCore() {
           for (var x = p[0] + d[0], y = p[1] + d[1]; sqAt(x, y) && sqAt(x, y) !== ks; x += d[0], y += d[1]) if (x === q[0] && y === q[1]) { d0 = d; return true; }
           return false;
         });
-        if (thr) return { code: 'roi', fort: true, text: fmt(m.san) + ' ouvre ' + (d0[0] && d0[1] ? 'une diagonale' : 'une ligne') + ' vers ton roi : ' + numbered(m.after, lp.slice(0, j + 1), fmt) + '.' + safe, hint: 'Pense à la sécurité de ton roi.' };
+        if (thr) return { code: 'roi', fort: true, n: j + 1, safe: safe, text: fxStart(fmt(m.san)) + ' ouvre ' + (d0[0] && d0[1] ? 'une diagonale' : 'une ligne') + ' vers ton roi' + (j ? '' : ' : ' + fmt(lp[0].san)) + '.', hint: 'Pense à la sécurité de ton roi.' };
       }
     }
     // b. l'abri de pions de ton roi est cassé par un échange dans la suite, puis une pièce adverse s'approche
@@ -2925,12 +2987,12 @@ function initCore() {
       var cut = 0; for (var k = 0; k < N - 1; k++) if (lp[k].captured && (lp[k].color !== col ? inShield(lp[k].to) : lp[k].piece === 'p' && inShield(lp[k].from))) cut = k + 1;
       if (cut) {
         var dbl = ''; for (var f = Math.max(0, k0[0] - 1); f <= Math.min(7, k0[0] + 1); f++) { var n = 0; for (var y = 0; y < 8; y++) { var pc = cP.get(sqAt(f, y)); if (pc && pc.type === 'p' && pc.color === col) n++; } if (n >= 2) dbl = String.fromCharCode(97 + f); }
-        return { code: 'roi', fort: true, text: 'Ton roi perd les pions qui le protègent : ' + numbered(m.after, lp.slice(0, cut), fmt) + '.' + (safe || ' Ses pièces arrivent.'), hint: 'Pense à la sécurité de ton roi.' };
+        return { code: 'roi', fort: true, n: cut, safe: safe, text: cap(hvLead(lp[0], lp[1], fmt)) + ', ton roi perd les pions qui le protègent.', hint: 'Pense à la sécurité de ton roi.' };
       }
     }
     // c. ton roi subit des échecs dans la suite (4 coups adverses), pas dans celle du meilleur coup
     var chP = 0, endP = N - 1; for (var j2 = 0; j2 < 7 && j2 < lp.length; j2++) if (lp[j2].color !== col && /[+#]/.test(lp[j2].san)) { chP++; endP = Math.max(endP, j2 + 1); }
-    if (chP >= 2 && !checksIn(lb, N, col)) return { code: 'roi', fort: true, text: 'Après ton coup, ton roi se fait attaquer : ' + numbered(m.after, lp.slice(0, endP), fmt) + '.' + safe, hint: 'Pense à la sécurité de ton roi.' };
+    if (chP >= 2 && !checksIn(lb, N, col)) return { code: 'roi', fort: true, n: endP, safe: safe, text: 'Il attaque ton roi, en commençant par ' + rsNu(rsMv(lp[0], fmt)) + '.', hint: 'Pense à la sécurité de ton roi.' };
     return null;
   }
   // 2b. Attaque : le meilleur coup lançait une série d'échecs contre le roi adverse, la suite de ton coup aucun
@@ -2940,7 +3002,7 @@ function initCore() {
     if (n < 2) return null;
     if (majorsMinors(m.before) <= 6 && !lb.slice(0, last + 1).some(function (x) { return x.color === col && x.piece === 'q' && /[+#]/.test(x.san); })) return null; // en finale, des échecs de cavalier ou de pion ne font pas une attaque
     for (var k = 0; k < 6 && k < lp.length; k++) if (lp[k].color === col && /[+#]/.test(lp[k].san)) return null;
-    return { code: 'attaque', fort: true, text: best + ' lançait une attaque sur son roi : ' + numbered(m.before, lb.slice(0, last + 1), fmt) + '.', hint: 'Regarde le roi adverse : cherche les échecs.' };
+    return { code: 'attaque', fort: true, n: last + 1, text: best + ' lançait une attaque sur son roi.', hint: 'Regarde le roi adverse : cherche les échecs.' };
   }
 
   // 3. Temps perdu : après ton coup, l'adversaire attaque une de tes pièces et elle doit reculer
@@ -2961,7 +3023,7 @@ function initCore() {
     if (ch.k && ch.target.sq !== m.to) return null; // plus loin dans la suite : seulement la pièce que tu viens de jouer
     var X = ch.target, la = fem(X.type) ? 'la' : 'le', back = rel(ch.r.to, col) < rel(ch.r.from, col);
     var c = playN(m.after, lp, ch.k);
-    return { code: 'chasse', fort: VAL[X.type] >= 5, text: (ch.k ? 'Dans deux coups, ' : 'Après ton coup, ') + fmt(ch.o.san) + ' attaque ' + fxOwn(X) + ', qui doit ' + (back ? 'reculer' : 'bouger') + ' : tu perds un temps.',
+    return { code: 'chasse', fort: VAL[X.type] >= 5, n: ch.k + 2, X: X, text: (ch.k ? 'Dans deux coups, ' + rsMv(ch.o, fmt) : rsMvS(ch.o, fmt)) + ' attaque ' + fxOwn(X) + ' : ' + rsIl(X.type) + ' doit ' + (back ? 'reculer' : 'bouger') + ', et tu perds un temps.',
       hint: 'Regarde où tes pièces risquent de se faire attaquer.' };
   }
 
@@ -2975,23 +3037,21 @@ function initCore() {
     var X = tB.target, o1 = lb[1], la = fem(X.type) ? 'la' : 'le';
     if (o1.captured || /[+#]/.test(o1.san)) return null; // la réponse est un échange ou un échec : ce n'est pas un temps gagné
     if (see(new Chess(m.before), X.sq, 0) >= 2) return null; // la pièce était déjà à prendre : la menace ne vient pas de ce coup
-    var o = numbered(cB.fen(), [o1], fmt);
-    if (o1.from === X.sq) return { code: 'menace', fort: tB.v >= 3, text: best + ' attaquait ' + rsHis(X) + ', qui devait ' + (rel(o1.to, other(col)) < rel(o1.from, other(col)) ? 'reculer' : 'bouger') + ' : tu gagnais un temps.',
+    if (o1.from === X.sq) return { code: 'menace', fort: tB.v >= 3, n: 2, X: X, text: best + ' attaquait ' + rsHis(X) + ' : ' + rsIl(X.type) + ' devait ' + (rel(o1.to, other(col)) < rel(o1.from, other(col)) ? 'reculer' : 'bouger') + ', et tu gagnais un temps.',
       hint: 'Cherche un coup qui attaque une pièce adverse.' };
     var c2 = playN(m.before, lb, 2);
-    if (c2.get(X.sq) && see(c2, X.sq, 0) < 2 && c2.attackers(X.sq, other(col)).indexOf(o1.to) >= 0) return { code: 'menace', fort: false, text: best + ' attaquait ' + rsHis(X) + ' : il devait ' + la + ' protéger.',
+    if (c2.get(X.sq) && see(c2, X.sq, 0) < 2 && c2.attackers(X.sq, other(col)).indexOf(o1.to) >= 0) return { code: 'menace', fort: false, n: 2, X: X, text: best + ' attaquait ' + rsHis(X) + ' : il devait ' + la + ' protéger.',
       hint: 'Cherche un coup qui attaque une pièce adverse.' };
     return null;
   }
 
   // 5. Ouverture : sortir ses pièces, roquer
-  function homeLeft(c, col) { var h = HOME[col], out = []; for (var s in h) { var p = c.get(s); if (p && p.color === col && p.type === h[s]) out.push({ type: h[s], sq: s }); } return out; }
   function develops(mv, col) { return isCastle(mv) || (HOME[col][mv.from] === mv.piece && rel(mv.to, col) > 0); }
   function whyDevelop(m, lb, best, fmt) {
     var col = m.color, B = lb[0], no = +m.before.split(' ')[5];
     if (!B || no > 15 || m.captured || B.captured || !develops(B, col) || develops(m, col)) return null;
     if (m.piece === 'p' && 'cde'.indexOf(m.from[0]) >= 0) return null; // pion du centre : un bon principe aussi
-    var c0 = new Chess(m.before), cM = new Chess(m.after), left = homeLeft(cM, col);
+    var c0 = new Chess(m.before);
     var what = m.piece === 'q' ? 'sort ta dame tôt' : m.piece === 'k' ? 'bouge ton roi sans roquer'
       : m.piece === 'p' ? 'avance un pion' + ('abgh'.indexOf(m.from[0]) >= 0 ? ' sur le côté' : '')
       : m.piece === 'r' ? 'bouge ta tour'
@@ -3002,9 +3062,7 @@ function initCore() {
         return { code: 'roque', fort: false, text: fmt(m.san) + ' t\'enlève le ' + best + ' : ton roi reste au centre.', hint: 'Mets ton roi à l\'abri.' };
       return center ? { code: 'roque', fort: false, text: 'Le ' + best + ' mettait ton roi à l\'abri' + (what ? ', alors que ton coup ' + what : '') + '.', hint: 'Mets ton roi à l\'abri.' } : null;
     }
-    var names = left.map(function (p) { return pn(p, true); });
-    var rest = names.length >= 2 ? ' Il te reste ' + RSN[names.length] + ' pièces à sortir.' : names.length === 1 && left[0].sq !== B.from ? ' ' + cap(names[0]) + ' n\'est pas encore sorti' + (fem(left[0].type) ? 'e' : '') + '.' : '';
-    return { code: 'dev', fort: false, text: best + ' sortait une nouvelle pièce' + (what ? ', alors que ton coup ' + what : '') + '.' + rest, hint: 'Sors une pièce qui n\'a pas encore joué.' };
+    return { code: 'dev', fort: false, text: best + ' sortait une nouvelle pièce' + (what ? ', alors que ton coup ' + what : '') + '.', hint: 'Sors une pièce qui n\'a pas encore joué.' };
   }
 
   // 6. Finale : roi actif, pion passé
@@ -3037,7 +3095,7 @@ function initCore() {
   function whyRim(m, lb, best) {
     var B = lb[0];
     if (m.piece !== 'n' || m.captured || /[+#]/.test(m.san) || 'ah'.indexOf(m.to[0]) < 0 || (B && B.piece === 'n' && 'ah'.indexOf(B.to[0]) >= 0)) return null;
-    return { code: 'bord', fort: false, text: 'Ton cavalier va au bord, en ' + m.to + ', où il contrôle peu de cases. ' + best + ' valait mieux.', hint: 'Un cavalier joue mieux vers le centre.' };
+    return { code: 'bord', fort: false, text: 'Ton cavalier va au bord, en ' + m.to + ', où il contrôle peu de cases.', hint: 'Un cavalier joue mieux vers le centre.' };
   }
 
   function pawnRuns(fen, ms, col, n) { // les pions passés de col qui atteignent la 7e rangée (relative) dans les n premiers demi-coups
@@ -3053,7 +3111,7 @@ function initCore() {
     for (var f in A) if (!(f in B)) {
       var k = A[f], x = lp[k];
       if (lp.slice(0, k + 1).some(function (y) { return y.color === m.color && y.captured && y.captured !== 'p'; })) continue; // la suite est un échange : autre histoire
-      return { code: 'passe-adv', fort: true, text: 'Après ton coup, son pion passé ' + (x.promotion ? 'va à dame' : 'arrive en ' + x.to + ', à un pas de la dame') + (k <= 4 ? ' : ' + numbered(m.after, lp.slice(0, k + 1), fmt) : '') + '.',
+      return { code: 'passe-adv', fort: true, n: k + 1, mv: x, text: 'Son pion passé ' + (x.promotion ? 'va à dame' : 'arrive en ' + x.to + ', à un pas de la dame') + '.',
         hint: 'Surveille le pion passé adverse.' };
     }
     return null;
@@ -3072,6 +3130,107 @@ function initCore() {
     if (!r || r.epBest == null || r.epAfter == null) return '';
     var a = Math.round(r.epBest * 100), b = Math.round(r.epAfter * 100);
     return a === b ? '' : 'Tes chances : ' + a + ' % avec ' + best + ', ' + b + ' % après ton coup.';
+  }
+
+  /* ---------- v61 : une phrase, et l'échiquier montre le reste ----------
+     La fiche ne recopie plus de suite de coups. Deux moitiés : ce qui t'arrive après ton coup (his) et ce que faisait le meilleur (good). Le texte
+     dit celle qui compte le plus ; l'autre attend sous son bouton. Une moitié : { t : phrase, n : demi-coups à jouer pour la voir, sh : marques
+     [{ o, d, s }] }, flèche de o à d, ou cercle sur o. s 'm' : le camp qui a joué le coup, 'f' : son adversaire. */
+  function hvName(m, X, type, net, ici) { // ce qui est perdu : « ton fou e2 », « ta tour contre un pion », « la qualité », « 2 pions »
+    if (type === 'p' && net <= -2) return -Math.round(net) + ' pions';
+    if (type === 'r' && net >= -3) return 'la qualité';
+    var c = m.captured ? VAL[m.captured] : 0;
+    return (type === 'p' && !X ? 'un pion' : X && !ici ? fxOwn(X) : rsMyN(type)) + (c && m.captured !== type && -net === VAL[type] - c ? ' contre ' + (fem(m.captured) ? 'une ' : 'un ') + FXN[m.captured] : '');
+  }
+  function hvSwap(q0, q1) { return !!(q0 && q1 && q0.captured && q1.captured && q1.to === q0.to); } // une prise, reprise aussitôt
+  function hvLead(q0, q1, fmt) { return hvSwap(q0, q1) ? 'après l\'échange en ' + q0.to : 'après ' + rsNu(rsMv(q0, fmt)); }
+  function hvOn(c, X, col) { var p = X && X.sq && c.get(X.sq); return !!p && p.type === X.type && (!col || p.color === col); } // cette pièce est-elle là, maintenant ?
+  function hvTargets(T) { // les pièces dont parle un motif
+    switch (T.code) {
+      case 'fourchette': return T.targets.slice().sort(function (x, y) { return rsVal(y.type) - rsVal(x.type); }).slice(0, 2);
+      case 'enfilade': return [T.front, T.back];
+      case 'clouage': return [T.pinned, T.behind];
+      case 'decouverte': return [T.check && T.won ? T.won : T.target];
+      case 'defenseur': case 'piegee': case 'prise': return [T.target];
+      default: return [];
+    }
+  }
+  // la cause d'une perte, quand l'adversaire a un motif : la fin de « Tu perds ton cavalier h3 ... »
+  function hvMotif(T, m, y, type, sure, objet, fmt) {
+    var cur = new Chess(m.after), own = m.color, M = T.move, who = rsHisN(T.piece.type), pre = T.before ? hvLead(T.before[0], T.before[1], fmt) + ', ' : '', la = fem(type) ? 'la' : 'le', il = rsIl(type), e = rsE(type), o;
+    switch (T.code) {
+      case 'fourchette':
+        o = T.targets.slice().sort(function (a, b) { return rsVal(b.type) - rsVal(a.type); }); var r = o.filter(function (z) { return !(z.type === type && z.sq === y.to); });
+        return ' : ' + pre + who + ' en ' + M.to + (sure && r.length && r.length < o.length ? ' l\'attaque en même temps que ' + andList(r.map(fxOwn)) : ' attaque ' + andList(o.map(fxOwn)) + ' en même temps') + '.';
+      case 'enfilade': return ' : ' + pre + (sure && type === T.back.type ? il + ' est juste derrière ' + rsMyN(T.front.type) + ', que ' + who + ' attaque.' : who + ' attaque ' + fxOwn(T.front) + ', et ' + fxOwn(T.back) + ' est juste derrière.');
+      case 'decouverte':
+        if (T.check) return ' : ' + pre + who + (sure ? ' l\'attaque' : ' attaque ' + objet) + ' et ouvre un échec de ' + rsHisN(T.line.type) + '.';
+        return ' : ' + pre + who + ' s\'écarte' + (/\+/.test(M.san) ? ' avec échec' : '') + ', et ' + (T.before ? rsHisN(T.line.type) : rsHis(T.line)) + (sure ? ' ' + la + ' prend.' : ' prend ' + objet + '.');
+      case 'clouage':
+        if (type === T.pinned.type && y.to === T.pinned.sq) return ' : ' + (!sure ? pre + objet + ' est cloué' + e + ' devant ' + rsMyN(T.behind.type) + '.' : T.exploit ? 'cloué' + e + ' devant ' + rsMyN(T.behind.type) + ', ' + il + ' ne peut pas partir.' : pre + rsHisN(T.by.type) + ' ' + la + ' cloue devant ' + rsMyN(T.behind.type) + '.');
+        return ' : ' + pre + rsHisN(T.by.type) + ' attaque ' + fxOwn(T.pinned) + ', et ' + fxOwn(T.behind) + ' est juste derrière.';
+      case 'defenseur': {
+        var D = T.defender, X = T.target, c1 = T.before ? playN(m.after, T.before, 2) : cur, seul = c1.attackers(X.sq, own).length === 1, nu = (fem(type) ? 'la ' : 'le ') + FXN[type];
+        var deja = !T.before || (hvOn(cur, X, own) && cur.attackers(X.sq, own).some(function (q) { return cur.get(q).type === D.type; })); // vrai dès maintenant : le coup préparatoire n'est pas dit
+        return '. ' + cap((deja ? '' : pre) + (seul ? (fem(D.type) ? 'seule ' : 'seul ') : '') + rsMyN(D.type)) + ' ' + (sure ? rsPro(type, 'défend') : 'défend ' + objet) + ' : il ' +
+          (T.chase ? 'l\'attaque, ' + rsIl(D.type) + ' doit partir, et ' + nu + ' tombe.' : T.deflect ? 'l\'attire ailleurs, puis prend ' + nu + '.' : T.trade ? 'l\'échange, puis prend ' + nu + '.' : (fem(D.type) ? 'la' : 'le') + ' prend, puis ' + nu + '.');
+      }
+      case 'piegee': return ' : ' + pre + rsNu(rsMv(M, fmt)) + (sure ? ' l\'attaque, et ' + il + ' n\'a plus de case sûre.' : ' attaque ' + objet + ', qui n\'a plus de case sûre.');
+      default: return '';
+    }
+  }
+  // ce que ton coup perd, et pourquoi. LR : la suite après ton coup ; k : rang de la prise ; T : le motif adverse, ou null ; net : le bilan en points
+  function hvLoss(m, LR, k, T, type, net, fmt) {
+    var own = m.color, foe = other(own), cur = new Chess(m.after), y = LR[k], q0 = LR[0], q1 = LR[1], sq = y.to, j, s = '';
+    for (j = k - 1; j >= 0; j--) if (LR[j].color === own && LR[j].to === sq) sq = LR[j].from; // où est cette pièce maintenant
+    var X = hvOn(cur, { type: type, sq: sq }, own) && (type !== 'p' || sq === y.to) ? { type: type, sq: sq, color: own } : null, ici = !!X && sq === m.to && k === 0, nom = hvName(m, X, type, net, ici), sure = !/^(la qualité|\d)/.test(nom); // sure : « le », « il » désignent bien cette pièce
+    var la = fem(type) ? 'la' : 'le', objet = X && !ici ? fxOwn(X) : rsMyN(type), prend = function (who) { return who + (sure ? ' ' + la + ' prend' : ' prend ' + objet); };
+    var at = function (z) { return hvOn(cur, { type: z.piece, sq: z.from }, foe) ? rsHis({ type: z.piece, sq: z.from }) : rsHisN(z.piece); };
+    if (k === 0) {
+      var c0 = new Chess(m.before), n0 = X && !ici ? nullMove(c0) : null, nd = X ? rsAtt(cur, sq, own) : 1, na = X ? rsAtt(cur, sq, foe) : 1;
+      if (ici) s = ' : en ' + m.to + ', ' + prend(at(y)) + '.';
+      else if (X && c0.attackers(sq, own).indexOf(m.from) >= 0 && !cur.attackers(sq, own).length) s = ' : ton coup ' + (sure ? la + ' laisse' : 'laisse ' + objet) + ' sans défense.';
+      else if (n0 && hvOn(n0, X, own) && loose(n0, sq)) s = ' : ' + (sure ? rsIl(type) : objet) + ' était déjà attaqué' + rsE(type) + '.';
+      else if (nd && na > nd && VAL[y.piece] >= VAL[type]) s = ' : ' + RSN[na] + ' attaquants contre ' + (nd === 1 ? 'un seul défenseur' : RSN[nd] + ' défenseurs') + '.';
+      else s = ' : ' + prend(at(y)) + (nd || !sure ? '' : ', et personne ne ' + rsPro(type, 'défend')) + '.';
+    } else if (T && T.code !== 'prise') s = hvMotif(T, m, y, type, sure, objet, fmt);
+    if (!s) {
+      var c1 = play1(new Chess(m.after), q0);
+      if (k === 2 && /\+/.test(q0.san) && !hvSwap(q0, q1)) s = ' : ' + rsHisN(q0.piece) + (y.from === q0.to ? ' donne échec, puis ' + (sure ? la + ' prend' : 'prend ' + objet) : ' donne d\'abord échec, puis ' + prend(rsHisN(y.piece))) + '.';
+      else if (k === 2 && hvSwap(q0, q1) && y.to !== q0.to) s = ' : ' + hvLead(q0, q1, fmt) + ', ' + prend(rsHisN(y.piece)) + '.';
+      else if (X && !q0.captured && attacks(c1, q0.to, sq)) s = ' : ' + rsNu(rsMv(q0, fmt)) + (sure ? ' l\'attaque.' : ' attaque ' + objet + '.');
+      else s = ' ' + hvLead(q0, q1, fmt) + '.';
+    }
+    var n = k + 1; while (n < LR.length && n < k + 3 && LR[n].captured && LR[n].to === LR[n - 1].to) n++;
+    var sh = [{ o: q0.from, d: q0.to, s: 'f' }];
+    if (k > 0 && y.from !== q0.from && hvOn(cur, { type: y.piece, sq: y.from }, foe) && hvOn(cur, { type: type, sq: y.to }, own) && attacks(cur, y.from, y.to)) sh.push({ o: y.from, d: y.to, s: 'f' }); // la prise à venir, si les deux pièces sont déjà en place
+    if (X) sh.push({ o: sq, s: 'f' });
+    if (T && k > 0) hvTargets(T).forEach(function (z) { if (z.sq !== sq && hvOn(cur, z, own)) sh.push({ o: z.sq, s: 'f' }); });
+    return { k: 'perte', t: 'Tu perds ' + nom + s, n: n, sh: sh };
+  }
+  function hvMate(m, LR, N, T, fmt) { // ton coup lui laisse un mat
+    var A = LR[0], a = A ? rsNu(rsMv(A, fmt)) : '', K = kingSq(new Chess(m.after), m.color);
+    var w = T && T.code === 'couloir' ? ' Mat du couloir : ton roi est enfermé derrière tes pions.' : T && T.code === 'etouffee' ? ' Mat à l\'étouffée : ton roi est bloqué par tes propres pièces.' : '';
+    return { k: 'mat', t: (!A || N > 5 ? 'Il a maintenant un mat forcé.' : N === 1 ? 'Il a mat tout de suite : ' + a + '.' : 'Il a un mat en ' + N + ', en commençant par ' + a + '.') + w, n: Math.max(1, Math.min(2 * N - 1, LR.length, 9)),
+      sh: (A ? [{ o: A.from, d: A.to, s: 'f' }] : []).concat(K ? [{ o: K, s: 'f' }] : []) };
+  }
+  // ce que l'échiquier montre pour la raison R du coup L[0] (rsWhy) : demi-coups à jouer, marques ; cur : la position affichée
+  function hvShow(R, L, cur) {
+    var B = L[0], T = R.T, C = R.C, A = R.A, n = 1, sh = [{ o: B.from, d: B.to, s: 'm' }], k, foe = other(B.color), ring = function (X, col, s) { if (hvOn(cur, X, col) && X.sq !== B.to) sh.push({ o: X.sq, s: s }); };
+    if (R.main === 'M') { n = Math.max(1, Math.min(2 * R.mate - 1, L.length, 9)); var K = kingSq(cur, foe); if (K) sh.push({ o: K, s: 'm' }); }
+    else if (R.main === 'T' && T) {
+      var w = T.won || T.target || (T.take && { type: T.take.captured, sq: T.take.to });
+      n = T.before ? 3 : 1;
+      for (k = 0; k < L.length; k++) if (L[k].color === B.color && (T.code === 'promotion' ? L[k].promotion : w && L[k].captured === w.type && L[k].to === w.sq)) { n = k + 1; if (L[n] && L[n].captured && L[n].to === L[k].to) n++; break; }
+      hvTargets(T).forEach(function (X) { ring(X, foe, 'm'); });
+    } else if (R.main === 'T' && R.nx) n = R.nx;
+    else if (R.main === 'A') {
+      var f = A.M.f, X0 = A.K.tg[0], a = { type: f.piece, sq: f.from };
+      if (hvOn(cur, a, foe)) sh.unshift({ o: f.from, d: f.to, s: 'f' });
+      if (A.M.mate) { var K1 = kingSq(cur, B.color); if (K1) sh.push({ o: K1, s: 'f' }); } else ring(X0, B.color, 'f');
+    } else if (R.main === 'C' && C) { (C.D || [C.X]).slice(0, 2).forEach(function (X) { if (X) ring(X, foe, 'm'); }); if (C.X && L[1] && L[1].from === C.X.sq) n = 2; if (C.M && C.M.mate) { var K2 = kingSq(cur, foe); if (K2) sh.push({ o: K2, s: 'm' }); } }
+    else if (R.main === 'I' || R.main === 'R') n = Math.min(idSettle(L), 4);
+    return { n: n, sh: sh };
   }
 
   var MOTIF_HINT = { fourchette: 'Cherche une attaque double.', clouage: 'Cherche un clouage.', enfilade: 'Cherche une enfilade.', decouverte: 'Cherche une attaque à la découverte.',
@@ -3106,60 +3265,32 @@ function initCore() {
     if (gain && tb && gain.delta >= 2) { var tw = (tb.won || tb.target || (tb.take && { type: tb.take.captured }) || {}).type; if (tw && VAL[tw] >= 2) gain.won = tw; } // même pièce que le motif
     var gainTxt = gain && gain.delta >= 2 && gain.won && VAL[gain.won] > capNow; // le meilleur coup gagnait plus que ce que le coup joué a pris
     var wonName = !gainTxt ? '' : gain.won === 'p' ? Math.round(gain.delta) + ' pions' : gain.won === 'r' && gain.delta <= 3 ? 'la qualité' : rsHisN(gain.won); // tour contre pièce mineure : la qualité
-    var mateWhy = function (T, mineK) { // mat du couloir ou à l'étouffée : quel roi, enfermé par quoi
-      if (!T || (T.code !== 'couloir' && T.code !== 'etouffee')) return '';
-      return ' ' + (T.code === 'couloir' ? 'Mat du couloir' : 'Mat à l\'étouffée') + ' : ' + (mineK ? 'ton' : 'son') + ' roi ' + (mineK ? 'est ' : 'était ') + (T.code === 'couloir' ? 'enfermé derrière ' : 'bloqué par ') + (mineK ? 'tes' : 'ses') + (T.code === 'couloir' ? ' pions.' : ' propres pièces.');
-    };
     var tbWhy = tb && tb.gain >= 1 && !/^(mat|couloir|etouffee)$/.test(tb.code) ? ' ' + rsMotif(tb, fmt, false, new Chess(m.before)) : '';
-    // pièce adverse en prise prise par le meilleur coup lui-même : une seule phrase (« le cavalier d4 adverse était en prise : Dxd4 le gagnait »)
-    var tbPrise = !!(tb && tb.code === 'prise' && !tb.before && best && tb.move && fmt(tb.move.san) === best);
-    var enPrise = tbPrise ? pn(tb.target, false) + ' était en prise : ' + best : '';
-    var lele = tbPrise && fem(tb.target.type) ? 'la' : 'le';
     // ce que ton coup perd : mat permis, pièce perdue (avec le motif qui l'explique), ou rien ; minVal : pas de perte plus petite
+    var LR = e1 && e1.pv ? lineMoves(m.after, e1.pv, 10) : [], cur = new Chess(m.after), foe = other(own);
     var lossText = function (minVal) {
-      if (allowsMate) {
-        var ml = lineMoves(m.after, e1.pv, mateN <= 5 ? mateN * 2 - 1 : 4), full = ml.length === mateN * 2 - 1;
-        if (mateN > 5) return 'Après ' + rsMv(m, fmt) + ', le mat est forcé.';
-        return san + ' permet un mat en ' + mateN + (!ml.length ? '.' : mateN <= 3 ? ' : ' + numbered(m.after, ml, fmt) + (full ? '.' : '...') : ', qui commence par ' + fmt(ml[0].san) + '.') + mateWhy(tr, true);
-      }
+      if (allowsMate) return hvMate(m, LR, mateN, tr, fmt);
       var lossT = null;
       if (tr && !/^(mat|couloir|etouffee)$/.test(tr.code)) {
-        var wt = (tr.won || tr.target || (tr.take && { type: tr.take.captured }) || {}).type, lm2 = lineMoves(m.after, e1.pv, 9);
-        for (var q = 0; wt && q < lm2.length; q++) if (lm2[q].color !== own && lm2[q].captured === wt) { lossT = { type: wt, n: q + 1 }; break; }
+        var wt = (tr.won || tr.target || (tr.take && { type: tr.take.captured }) || {}).type;
+        for (var q = 0; wt && q < LR.length && q < 9; q++) if (LR[q].color !== own && LR[q].captured === wt) { lossT = { type: wt, n: q + 1 }; break; }
         if (lossT) { // la pièce du motif doit être vraiment perdue au bout de la ligne (pas rendue par un échange)
           var sw = swing(m.after, e1.pv, own, lossT.n, true), net = sw.delta + capNow;
           if (!sw.lost || VAL[sw.lost] !== VAL[wt] || net > (wt === 'p' ? -1 : -2)) lossT = null; else lossT.net = net;
         }
       }
-      var name = function (type, net) {
-        if (type === 'p') return net <= -2 ? -Math.round(net) + ' pions' : 'un pion';
-        if (type === 'r' && net >= -3) return 'la qualité'; // tour contre pièce mineure
-        var x = art(type, true);
-        if (capNow && m.captured !== type && -net === VAL[type] - capNow) x += ' contre ' + (fem(m.captured) ? 'une ' : 'un ') + PIECE[m.captured][0];
-        return x;
-      };
-      if (lossT && minVal && VAL[lossT.type] < minVal) return '';
-      if (lossT) {
-        var why = moveWhy(m, tr, fmt, r.bestUci, best);
-        if (tr.code === 'prise' && !tr.before && why === motifText(tr, true, false, fmt)) why = '';
-        return 'Tu perds ' + name(lossT.type, lossT.net) + (why ? '. ' + why : ' : ' + numbered(m.after, lineMoves(m.after, e1.pv, lossT.n), fmt) + '.'); // v23 : la ligne une seule fois
-      }
+      if (lossT) return minVal && VAL[lossT.type] < minVal ? null : hvLoss(m, LR, lossT.n - 1, tr, lossT.type, lossT.net, fmt);
       var lost = lossM ? lossM.delta + capNow : 0, lostType = lossM ? lossM.lost : null;
       if (lossM && lostType && VAL[lostType] > -lost + 1 && !(lostType === 'r' && lost >= -3)) { // pièce reprise après un échange : on nomme ce qui est vraiment perdu (tour contre pièce : la qualité)
-        var lm = lineMoves(m.after, e1.pv, 4), alt = null;
-        lm.forEach(function (x) { if (x.color !== own && x.captured && VAL[x.captured] <= -lost + 1 && (!alt || VAL[x.captured] > VAL[alt])) alt = x.captured; });
+        var alt = null;
+        LR.slice(0, 4).forEach(function (x) { if (x.color !== own && x.captured && VAL[x.captured] <= -lost + 1 && (!alt || VAL[x.captured] > VAL[alt])) alt = x.captured; });
         lostType = alt;
       }
-      if (lost > -2 || !lostType || (minVal && VAL[lostType] < minVal)) return '';
+      if (lost > -2 || !lostType || (minVal && VAL[lostType] < minVal)) return null;
       // un peu plus loin dans la ligne : des pions perdus repris, ou la pièce regagnée, et la perte n'est plus annoncée
-      var lost6 = swing(m.after, e1.pv, own, 6).delta + capNow;
-      if (lost6 > (lostType === 'p' ? -2 : -1)) return '';
-      var n = Math.min(3, reply.length);
-      if (lostType !== 'p') for (var k = 0; k < reply.length && k < 4; k++) if (reply[k].color !== own && reply[k].captured === lostType) { // la ligne s'arrête à la prise, reprises sur la même case comprises
-        n = k + 1; while (n < reply.length && n < k + 3 && reply[n].captured && reply[n].to === reply[n - 1].to) n++;
-        break;
-      }
-      return 'Tu perds ' + name(lostType, lost) + ' : ' + numbered(m.after, reply.slice(0, n), fmt) + '.';
+      if (swing(m.after, e1.pv, own, 6).delta + capNow > (lostType === 'p' ? -2 : -1)) return null;
+      if (lostType !== 'p') for (var k = 0; k < LR.length && k < 4; k++) if (LR[k].color !== own && LR[k].captured === lostType) return hvLoss(m, LR, k, null, lostType, lost, fmt);
+      return { k: 'perte', t: 'Tu perds ' + hvName(m, null, lostType, lost) + ' ' + hvLead(LR[0], LR[1], fmt) + '.', n: Math.min(3, LR.length), sh: [{ o: LR[0].from, d: LR[0].to, s: 'f' }] };
     };
     // pourquoi le meilleur coup était meilleur, quand le coup joué ne perd rien d'évident
     var W = !r.isTop && best && r.cls !== 'book' && r.cls !== 'miss' && !r.forced ? whyBetter(m, e0, e1, r, best, fmt) : null;
@@ -3167,10 +3298,11 @@ function initCore() {
     // position déjà jouée (perdue ou gagnée) : un coup qui perd encore du matériel n'est « bon » que parce que l'écart compte peu
     var decided = r.epBest <= 0.15 ? 'perdue' : r.epBest >= 0.85 ? 'gagnée' : '';
     if (W && W.code === 'passe-adv' && decided && (r.cls === 'good' || r.cls === 'excellent')) W = null; // partie jouée : ce pion ne change rien
-    var worse = W && /^(mat|perte|passe-adv)$/.test(W.code);
+    var worse = W && /^(mat|perte|passe-adv)$/.test(W.code), W0safe = W && W.safe || '';
     // v57 : la vraie raison (raison), du coup joué (mine), du meilleur (bst), et ce que la réponse adverse menace (rep)
     var RS = r.cls !== 'book' && !r.mates && !r.forced ? raison(m, r, e0, e1, (ctx.q && ctx.q[i]) || null, fmt, pm0) : null, mine = RS && RS.mine, bst = RS && RS.best, rep = RS && RS.reply, Best = best ? rsMvS(bestLine[0] || m, fmt) : '';
-    var say = function (x) { return x ? x.t.join(' ') : ''; }, firm = function (x) { return !!x && /^[MTAC]$/.test(x.main); }; // firm : une raison concrète (mat, gain, menace parée ou créée)
+    var say = function (x) { return x ? x.t.join(' ') : ''; }, bref = function (x) { var a = x.t.slice(0, 1); for (var k = 1; k < x.t.length && rsWords(a) + rsWords([x.t[k]]) <= 24; k++) a.push(x.t[k]); return a.join(' '); }, // bref : ce que dit la fiche ; la suite de la raison attend sous « Voir le bon coup »
+      firm = function (x) { return !!x && /^[MTAC]$/.test(x.main); }; // firm : une raison concrète (mat, gain, menace parée ou créée)
     var calm = function () { // rien de sûr : le dire simplement, sans inventer
       if (r.epBest <= 0.04) return 'Ta position est déjà perdue : ce coup n\'y change rien.';
       if (r.epAfter >= 0.97) return 'Tu gagnes déjà : ce coup garde l\'avantage, simplement.';
@@ -3181,20 +3313,35 @@ function initCore() {
     var noReason = false, hint = null, LT0 = '';
     // v58 : Maia (part des joueurs de ton niveau et des bons joueurs qui jouent le meilleur coup) ; hb : l'habitude à retenir ; far : le texte parle du meilleur coup
     var mq = ctx.q && ctx.q[i] && ctx.q[i].m, hard = !r.isTop && tooHard(ctx.q && ctx.q[i]), easy = mq && !r.isTop && mq[0] >= 40 ? mq[0] : 0, hb = null, far = false, note = null, mine0 = !!ctx.me && own !== ctx.me; // mine0 : un coup de l'adversaire
-    var mateSoon = !!(bst && bst.main === 'M'), pays = bst && firm(bst) ? say(bst) : '', valait = best ? ' Il valait mieux ' + rsMv(bestLine[0] || m, fmt) + '.' : '';
-    // la pièce perdue était déjà attaquée avant le coup : la menace, l'oubli, la réponse du meilleur coup
-    var seen = function () { var X = bst && bst.main === 'A' && bst.A.K.k === 'prise' ? bst.A.K.X : null; return X && (X.type === 'p' || (X.gain >= 2 && !(X.type === 'r' && X.gain < 3))) ? bst.A.s + ' Tu ' + rsPro(X.type, 'perds') + ', alors que ' + low1(bst.A.ans) : ''; };
-    var low1 = function (x) { return /^(Le|La|L') /.test(x) ? x.charAt(0).toLowerCase() + x.slice(1) : x; };
-    var flaw = RS && RS.flaw ? RS.flaw.t + '.' + (RS.flaw.so ? ' ' + RS.flaw.so : '') : '';
+    var mateSoon = !!(bst && bst.main === 'M'), pays = bst && firm(bst) ? say(bst) : '';
+    // la pièce perdue était déjà attaquée avant le coup : la menace, et l'oubli
+    var seen = function () {
+      var X = bst && bst.main === 'A' && bst.A.K.k === 'prise' ? bst.A.K.X : null; if (!X || !(X.type === 'p' || (X.gain >= 2 && !(X.type === 'r' && X.gain < 3))) || !hvOn(cur, X, own)) return null; // la pièce attaquée est encore là
+      var s = bst.A.s.replace(/\.$/, ''), a = bst.A.K.a, k = 0; while (k < LR.length && !(LR[k].color !== own && LR[k].captured === X.type && LR[k].to === X.sq)) k++;
+      var sh = hvOn(cur, a, foe) ? [{ o: a.sq, d: X.sq, s: 'f' }, { o: X.sq, s: 'f' }] : LR.length ? [{ o: LR[0].from, d: LR[0].to, s: 'f' }] : [];
+      return { k: 'menace', t: s + (/ : /.test(s) ? ', et tu ' : ' : tu ') + rsPro(X.type, 'perds') + '.', n: k < LR.length ? k + 1 : 1, sh: sh };
+    };
+    var low1 = function (x) { return /^(Le|La|L'|Après|Avec|Dans|Ton|Ta|Tu|Son|Sa|Il|Elle) ?/.test(x) ? x.charAt(0).toLowerCase() + x.slice(1) : x; };
+    var flaw = RS && RS.flaw ? { k: 'defaut', t: RS.flaw.t + (/-r$/.test(RS.flaw.k) ? ' : ' + RS.flaw.so.charAt(0).toLowerCase() + RS.flaw.so.slice(1) : '.' + (RS.flaw.so ? ' ' + RS.flaw.so : '')), n: /-r$/.test(RS.flaw.k) ? 2 : 1, sh: /-r$/.test(RS.flaw.k) && LR[0] ? [{ o: LR[0].from, d: LR[0].to, s: 'f' }] : [] } : null;
     // sans raison concrète : ton coup vient plus tard dans la suite du moteur (l'ordre compte), la réponse adverse que le meilleur empêchait, un pion perdu
-    var LB = !r.isTop && best && e0 && e0.pv ? lineMoves(m.before, e0.pv, 12) : [], LP = [m].concat(e1 && e1.pv ? lineMoves(m.after, e1.pv, 9) : []);
-    var later = LB.length && !(m.piece === 'k' && r.epBest <= 0.1) && fxLaterSame(m, LB) > 0 ? (r.loss >= 0.10 ? 'Il fallait jouer ' + rsMv(LB[0], fmt) + ' d\'abord, et ton coup ensuite : ici, l\'ordre compte.' : 'Bonne idée, mais ' + rsMv(LB[0], fmt) + ' d\'abord : ton coup vient ensuite.') : '';
-    var firstIt = later ? ' Il fallait ' + rsMv(LB[0], fmt) + ' d\'abord, et ton coup ensuite.' : valait; // fin d'une phrase qui dit déjà le défaut
-    var stop = LB.length && LP[1] ? fxPrevents(m, LB, LP, own, fmt) : ''; if (rep && rep.guard) stop = rep.guard; else if (stop) stop = LB[0].to === LP[1].to && !LP[1].captured ? Best + ' prenait cette case avant lui.' : / empêche /.test(stop) ? Best + ' empêchait ' + fmt(LP[1].san) + '.' : / contrôle /.test(stop) ? Best + ' gardait ' + LP[1].to + ' : ' + fmt(LP[1].san) + ' ne marchait plus.' : '';
+    var LB = !r.isTop && best && e0 && e0.pv ? lineMoves(m.before, e0.pv, 12) : [], LP = [m].concat(e1 && e1.pv ? lineMoves(m.after, e1.pv, 9) : []), fl = LB.length ? [{ o: LB[0].from, d: LB[0].to, s: 'm' }] : []; // fl : la flèche du meilleur coup
+    var gb = bst && LB.length ? (function () { var h = hvShow(bst, LB, cur); return { k: 'bon', t: say(bst), s: bref(bst), n: h.n, sh: h.sh }; })() : null;
+    var nl = LB.length && !(m.piece === 'k' && r.epBest <= 0.1) ? fxLaterSame(m, LB) : -1;
+    var later = nl > 0 ? { k: 'ordre', t: r.loss >= 0.10 ? 'Il fallait jouer ' + rsMv(LB[0], fmt) + ' d\'abord, et ton coup ensuite : ici, l\'ordre compte.' : 'Bonne idée, mais ' + rsMv(LB[0], fmt) + ' d\'abord : ton coup vient ensuite.', n: nl + 1, sh: fl } : null;
+    var stop = LB.length && LP[1] ? fxPrevents(m, LB, LP, own, fmt) : ''; if (rep && rep.guard) stop = rep.guard; else if (stop) stop = LB[0].to === LP[1].to && !LP[1].captured ? Best + ' prenait cette case avant lui.' : / empêche /.test(stop) ? Best + ' empêchait ' + fmt(LP[1].san) + '.' : / contrôle /.test(stop) ? Best + ' gardait ' + LP[1].to + (LP[1].piece === 'p' && !LP[1].captured ? ' : son pion n\'avançait plus.' : ' : ' + rsNu(rsMv(LP[1], fmt)) + ' ne marchait plus.') : '';
+    if (stop) stop = { k: 'empeche', t: stop, n: 1, sh: fl.concat([{ o: LP[1].from, d: LP[1].to, s: 'f' }]) };
     var pawn = lossM && lossM.lost === 'p' && Math.round(lossM.delta + capNow) === -1 && LB.length && swing(m.before, e0.pv, own, 5).delta >= 0 ? (function () {
-      for (var k = 1; k < LP.length && k <= 4; k++) if (LP[k].color !== own && LP[k].captured === 'p') { var e = k + 1; while (e < LP.length && LP[e].captured && LP[e].to === LP[k].to) e++; return 'Tu perds un pion : ' + numbered(m.after, LP.slice(1, e), fmt) + '.'; }
-      return '';
-    })() : '';
+      for (var k = 0; k < LR.length && k <= 3; k++) if (LR[k].color !== own && LR[k].captured === 'p') return hvLoss(m, LR, k, null, 'p', -1, fmt);
+      return null;
+    })() : null;
+    // whyBetter, rangé du bon côté : ce qui t'arrive, ou ce que faisait le meilleur coup
+    var wh = function () {
+      if (!W) return null;
+      var his = /^(mat|perte|roi|passe-adv|chasse|bord)$/.test(W.code), z = W.mv && hvOn(cur, { type: W.mv.piece, sq: W.mv.from }, foe) ? W.mv : LR[0], K = /^(mat|roi)$/.test(W.code) ? kingSq(cur, own) : null;
+      var sh = !his ? fl.slice() : z && W.code !== 'bord' ? [{ o: z.from, d: z.to, s: 'f' }] : []; if (K) sh.push({ o: K, s: 'f' });
+      if (W.X && hvOn(cur, W.X, his ? own : foe)) sh.push({ o: W.X.sq, s: his ? 'f' : 'm' });
+      return { k: W.code, t: W.text, n: W.n || 1, sh: sh, his: his };
+    };
     // v58 : l'habitude derrière la perte (déjà attaquée, posée là où il la prend, défense retirée, sinon sa réponse) ou derrière le gain manqué
     var cause = function () {
       if (seen()) return 'menace';
@@ -3214,16 +3361,36 @@ function initCore() {
       if (k === 'T' && /^(pion|cloue-def)$/.test(bst.code) || (tb && tb.code === 'prise' && !tb.before && k !== 'C')) return 'prise';
       return !calme ? null : fort || k !== 'C' ? 'force' : /^cree-(attaque|double|ligne|defenseur|renfort)$/.test(bst.code) ? 'attaque' : null;
     };
-    var follow = function (head) {
+    // la réponse du meilleur coup à la menace, dite seule : « Dame e6 mettait ta dame à l'abri. »
+    var follow = function () {
       var A = bst.A, X = A.K.X || A.K.tg[0], nm = X ? rsMyN(X.type) : '';
-      if (/^(case|coupe|pare|roque)$/.test(A.code) && !A.M.mate) return valait.trim();
-      return !nm || !/^(part|defend)$/.test(A.code) || head.toLowerCase().indexOf(nm) >= 0 ? bst.ans : bst.ans.replace(/ (?:le |la |l')(mettait|défendait|sauvait)/, ' $1 ' + nm);
+      return !nm || !/^(part|defend)$/.test(A.code) || bst.ans.toLowerCase().indexOf(nm) >= 0 ? bst.ans : bst.ans.replace(/ (?:le |la |l')(mettait|défendait|sauvait)/, ' $1 ' + nm);
     };
     var crowd = function (p, le) { // « À ton niveau, deux joueurs sur trois jouent d4. »
       var one = p >= 45 && p < 60, who = p >= 85 ? 'presque tous les joueurs' : p >= 72 ? 'trois joueurs sur quatre' : p >= 60 ? 'deux joueurs sur trois' : one ? 'un joueur sur deux' : 'quatre joueurs sur dix', v = one ? 'joue' : 'jouent';
       return (le ? 'à' : 'À') + ' ton niveau, ' + who + ' ' + (le ? 'le ' + v : v + ' ' + rsMv(bestLine[0] || m, fmt)) + '.';
     };
-    var glue = function (head, x) { return x.indexOf(Best + ' ') === 0 ? (/^Presque/.test(head) ? 'Presque aussi fort que ' + rsMv(LB[0], fmt) + ', qui' : 'Bon coup, mais ' + rsMv(LB[0], fmt)) + x.slice(Best.length) : /^Il valait mieux reprendre/.test(x) ? 'Bon coup, mais il' + x.slice(2) : head + x; };
+    var glue = function (head, x) { return x.indexOf(Best + ' ') === 0 ? (/^Presque/.test(head) ? 'Presque aussi fort que ' + rsMv(LB[0], fmt) + ', qui' : 'Bon coup, mais ' + rsMv(LB[0], fmt)) + x.slice(Best.length) : /^Il valait mieux reprendre/.test(x) ? 'Bon coup, mais il' + x.slice(2) : /^Avec .+ d'abord, /.test(x) && !/^Presque/.test(head) ? 'Bon coup, mais a' + x.slice(1) : head + x; };
+    // le mat manqué et le gain manqué, quand la raison du meilleur coup n'en dit pas plus
+    var mh = function () { var K = kingSq(cur, foe); return { k: 'mat', t: 'Il y avait mat en ' + bestMate + ' avec ' + best + '.', n: Math.min(2 * bestMate - 1, LB.length, 9), sh: fl.concat(K ? [{ o: K, s: 'm' }] : []) }; };
+    var gh = function () {
+      var k = 0; while (k < LB.length && !(LB[k].color === own && LB[k].captured === gain.won)) k++;
+      var sq = k < LB.length ? LB[k].to : null; for (var j = k - 1; sq && j > 0; j--) if (LB[j].color !== own && LB[j].to === sq) sq = LB[j].from; // où est cette pièce maintenant
+      return { k: 'gain', t: tbWhy ? tbWhy.trim() : Best + ' gagnait ' + wonName + (sq && gain.won !== 'p' && wonName !== 'la qualité' && hvOn(cur, { type: gain.won, sq: sq }, foe) ? ' ' + sq : '') + '.', n: k < LB.length ? k + 1 : 1, sh: fl.concat(tb ? hvTargets(tb).filter(function (X) { return hvOn(cur, X, foe) && X.sq !== LB[0].to; }).map(function (X) { return { o: X.sq, s: 'm' }; }) : []) };
+    };
+    // la réponse adverse, dite de ton côté : son motif, sinon son idée (les mots du coach pour elle, voix échangée)
+    var flip = function (h) { h.sh.forEach(function (x) { x.s = x.s === 'm' ? 'f' : 'm'; }); return h; };
+    var th = function () {
+      var h = flip(hvShow({ main: 'T', T: tr }, LR, cur)), raw = tr.code === 'promotion' ? 'Ton pion ' + tr.promo.from + ' va à dame.' : rsMotif(tr, fmt, true, cur);
+      return { k: 'motif', t: voix(raw), raw: raw, n: h.n, sh: h.sh };
+    };
+    var idea = function () {
+      if (!LR.length) return null;
+      var R1 = rsWhy({ before: m.after, prev: m, fmt: fmt, L: LR, lp: [], Q: null, v: -r.vAfter, vP: -r.vAfter, same: true }), h = R1 ? flip(hvShow(R1, LR, cur)) : null, raw = R1 ? say(R1) : '';
+      return { k: 'idee', t: raw ? voix(raw) : '', raw: raw, n: h ? h.n : 1, sh: h ? h.sh : [{ o: LR[0].from, d: LR[0].to, s: 'f' }] };
+    };
+    var H = null, G = null, main = '', tail = '', use = function (s, h) { if (s === 'h') H = h; else G = h; main = s; return h.s || h.t; }; // main : la moitié que dit le texte ; h.s : sa version courte
+    var wk = wh(), LT = null, mais = function (x) { return 'Bon coup, mais ' + low1(x); };
     switch (r.cls) {
       case 'book': t = 'Coup théorique.'; break;
       case 'brilliant': t = 'Tu donnes ' + (r.sac ? art(r.sac.piece, true) : 'du matériel') + ', et c\'est juste : ' + (r.mates ? 'mat.' : r.epAfter >= 0.8 ? 'tu gagnes.' : 'ta position reste bonne.') + (own2() ? ' ' + own2() : ''); break;
@@ -3236,62 +3403,81 @@ function initCore() {
       case 'excellent': case 'good': {
         var fin1 = r.cls === 'good' ? ' faisait un peu mieux' : ' faisait à peine mieux', but = r.cls === 'good' ? 'Bon coup, mais ' + rsMv(bestLine[0], fmt) + ' faisait mieux. ' : 'Presque aussi fort que ' + rsMv(bestLine[0], fmt) + '. ';
         if (W && r.cls === 'excellent' && !/^(mat|perte|gain)$/.test(W.code)) W = null;
-        var tail = hard && r.cls === 'excellent' ? '' : ' ' + Best + fin1, pc = ' mais c\'est un coup d\'ordinateur.';
-        if (mateSoon) t = mine && mine.main === 'M' ? say(mine) + ' ' + Best + ' allait plus vite.' : 'Bon coup, mais tu avais mieux. ' + say(bst);
-        else if (worse) t = (decided ? 'Ta position était déjà ' + decided + ', l\'écart compte peu. ' : '') + (seen() || W.text + (bst && bst.main === 'A' ? ' ' + follow(W.text) : valait));
+        var peu = hard && r.cls === 'excellent' ? '' : ' ' + Best + fin1, pc = ' mais c\'est un coup d\'ordinateur.';
+        if (mateSoon) t = mine && mine.main === 'M' ? say(mine) + ' ' + Best + ' allait plus vite.' : 'Bon coup, mais tu avais mieux. ' + use('g', gb);
+        else if (worse) t = (decided ? 'Ta position était déjà ' + decided + ', l\'écart compte peu. ' : '') + use('h', seen() || wk);
         else if (r.epBest <= 0.1) t = 'Ta position était déjà presque perdue : l\'écart compte peu.' + (firm(mine) && mine.w >= 2 ? ' ' + say(mine) : '');
-        else if (decided === 'gagnée' && r.epAfter >= 0.95) t = (own2() || 'Tu gagnes déjà.') + (tail ? tail + '.' : '');
-        else if (r.cls === 'excellent' && own2()) t = own2() + (tail ? tail + '.' : '');
-        else if (pays && (r.cls === 'good' || bst.w >= 2)) t = glue(but, pays);
-        else if (r.cls === 'good' && pawn) t = pawn + valait;
-        else if (r.cls === 'good' && flaw && RS.flaw.k === 'doubles-r') t = 'Bon coup, mais pas le plus précis. ' + flaw + firstIt;
-        else if (r.cls === 'good' && later) t = later;
-        else if (r.cls === 'good' && rep && (rep.easy || !W)) { t = 'Bon coup, mais pas le plus précis. ' + rep.t + (stop ? ' ' + stop : valait); if (W) W = null; }
-        else if (W && r.cls === 'good') t = glue(but, W.text);
-        else if (r.cls === 'good' && flaw && RS.flaw.w >= 2) t = 'Bon coup. ' + flaw + valait;
-        else if (r.cls === 'good' && bst && bst.w >= 1.2) t = glue(but, say(bst));
+        else if (decided === 'gagnée' && r.epAfter >= 0.95) t = (own2() || 'Tu gagnes déjà.') + (peu ? peu + '.' : '');
+        else if (r.cls === 'excellent' && own2()) t = own2() + (peu ? peu + '.' : '');
+        else if (pays && (r.cls === 'good' || bst.w >= 2)) t = glue(but, use('g', gb));
+        else if (r.cls === 'good' && pawn) t = use('h', pawn);
+        else if (r.cls === 'good' && flaw && RS.flaw.k === 'doubles-r') t = mais(use('h', flaw));
+        else if (r.cls === 'good' && later) t = use('g', later);
+        else if (r.cls === 'good' && rep && (rep.easy || !W)) { t = mais(use('h', rep)); if (W) W = null; }
+        else if (W && r.cls === 'good') t = wk.his ? mais(use('h', wk)) : glue(but, use('g', wk));
+        else if (r.cls === 'good' && flaw && RS.flaw.w >= 2) t = mais(use('h', flaw));
+        else if (r.cls === 'good' && bst && bst.w >= 1.2) t = glue(but, use('g', gb));
         else if (own2()) t = own2() + ' ' + Best + fin1 + (r.cls === 'good' ? (hard ? ',' + pc : ', sans raison simple à retenir.') : '.');
-        else if (r.cls === 'excellent' && bst && bst.w >= 1.8) t = glue(but, bst.t[0]);
+        else if (r.cls === 'excellent' && bst && bst.w >= 1.8) { use('g', gb); t = glue(but, bst.t[0]); }
         else if (hard) t = (r.cls === 'good' ? 'Bon coup. ' : 'Très bon coup. ') + Best + fin1 + ',' + pc;
         else t = r.cls === 'good' ? 'Bon coup. ' + Best + fin1 + ', mais sans raison simple à retenir.' : 'Presque aussi fort que ' + rsMv(bestLine[0], fmt) + ' : l\'écart est trop fin pour en faire une règle.';
         if (!W && !pays) hint = tb && tb.gain >= 1 ? MOTIF_HINT[tb.code] || null : null;
         break;
       }
-      case 'miss': { // coup manqué : l'adversaire venait de se tromper ; ce que ton coup perd s'il perd quelque chose, puis ce qu'il y avait
-        var L = lossText(3), up = r.vBest >= 100, eq = !up && r.vBest > -100, gave = up ? 'te donnait un net avantage' : eq ? 'rétablissait l\'équilibre' : 'réduisait nettement ton retard';
+      case 'miss': { // coup manqué : l'adversaire venait de se tromper ; ce que ton coup perd s'il perd quelque chose, sinon ce qu'il y avait
+        var L = LT = lossText(3), up = r.vBest >= 100, eq = !up && r.vBest > -100, gave = up ? 'te donnait un net avantage' : eq ? 'rétablissait l\'équilibre' : 'réduisait nettement ton retard', autre;
         hb = L ? cause() : mateSoon || bestMate ? 'mat' : pays || gainTxt ? missed() : null; far = !L && (mateSoon || !!bestMate || !!pays || !!gainTxt);
-        if (L) t = (seen() || L) + (bst && !seen() && pays ? ' ' + (bst.main === 'A' ? follow(L) : pays) : seen() ? '' : valait);
-        else if (mateSoon || bestMate) t = bst ? say(bst) : 'Il y avait mat en ' + bestMate + ' avec ' + best + '.';
-        else if (pays) t = 'Son dernier coup était une erreur. ' + pays;
-        else if (gainTxt) t = 'Son dernier coup était une erreur : ' + rsMv(bestLine[0], fmt) + ' gagnait ' + wonName + '.' + tbWhy;
-        else if (bst && bst.w >= 1.5) t = 'Son dernier coup était une erreur. ' + say(bst);
-        else t = 'Son dernier coup était une erreur, et ' + rsMv(bestLine[0], fmt) + ' ' + gave + '.' + (rep && rep.w >= 3 ? ' ' + rep.t : pawn ? ' ' + pawn : W ? ' ' + W.text : rep ? ' ' + rep.t : flaw ? ' ' + flaw : '');
+        if (L) t = use('h', seen() || L);
+        else if (mateSoon || bestMate) t = use('g', gb || mh());
+        else if (pays) t = use('g', gb);
+        else if (gainTxt) t = use('g', gh());
+        else if (bst && bst.w >= 1.5) t = use('g', gb);
+        else {
+          G = { k: 'mieux', t: rsMvS(bestLine[0], fmt) + ' ' + gave + '.', n: 1, sh: fl }; autre = rep && rep.w >= 3 ? rep : pawn || rep || flaw;
+          t = autre ? use('h', autre) : use('g', G);
+        }
         break;
       }
-      default: { // imprécision, erreur, gaffe : ce que ton coup perd, puis ce que faisait le meilleur
-        var LT = LT0 = lossText(); far = !LT && (mateSoon || !!bestMate || !!pays || !!gainTxt);
-        hb = LT ? (allowsMate ? (bst && bst.main === 'A' && bst.A.M.mate ? 'menace' : back()) : cause()) : mateSoon || bestMate ? 'mat' : seen() && tr && tr.gain >= 1 ? 'menace' : gainTxt ? missed() : pawn && !(bst && firm(bst) && bst.w >= 3) ? cause() : tr && tr.gain >= 2 ? cause() : W && /^(mat|perte|roi|passe-adv|attaque)$/.test(W.code) ? (W.code === 'mat' ? back() : W.code === 'perte' ? cause() : null) : pays ? missed() : rep && (rep.easy || !W) ? 'reponse' : null;
-        if (LT) t = seen() && !allowsMate ? seen() : LT + (allowsMate ? (bst && bst.main === 'A' && bst.A.M.mate ? ' ' + bst.ans : valait) : pays && !(bst.main === 'A' && LT.indexOf(best) >= 0) ? ' ' + (bst.main === 'A' ? follow(LT) : pays) : LT.indexOf(best) >= 0 ? '' : valait);
-        else if (mateSoon || bestMate) t = bst ? say(bst) : 'Il y avait mat en ' + bestMate + ' avec ' + best + '.';
-        else if (seen() && tr && tr.gain >= 1) t = seen();
-        else if (gainTxt) t = pays || Best + ' gagnait ' + wonName + (tbWhy ? '.' + tbWhy : ' : ' + numbered(m.before, LB.slice(0, 5), fmt) + '.');
-        else if (pawn && !(bst && firm(bst) && bst.w >= 3)) t = pawn + (stop ? ' ' + stop : valait);
-        else if (tr && tr.gain >= 2) { t = moveWhy(m, tr, fmt); t += pays ? ' ' + (bst.main === 'A' ? follow(t) : pays) : valait; W = null; }
-        else if (W && /^(mat|perte|roi|passe-adv|attaque)$/.test(W.code)) t = W.text + (W.text.indexOf(best) < 0 ? (bst && bst.main === 'A' ? ' ' + follow(W.text) : valait) : '');
-        else if (pays) t = pays + (rep && rep.w >= 2 && rsWords([pays, rep.t]) <= 45 ? ' ' + rep.t : '');
-        else if (rep && (rep.easy || !W)) t = rep.t + (stop ? ' ' + stop : valait);
-        else if (flaw && RS.flaw.w >= 2) t = flaw + firstIt;
-        else if (later) t = (stop ? stop + ' ' : '') + later;
-        else if (W) t = W.text + (W.text.indexOf(best) < 0 ? valait : '');
-        else if (bst) t = say(bst);
-        else if (stop) t = stop;
-        else if (flaw) t = flaw + valait;
-        else { t = r.epBest <= 0.1 ? 'Ta position était déjà presque perdue. ' + Best + ' résistait mieux.' : easy ? Best + ' était le coup naturel : ' + crowd(easy, true) : hard ? Best + ' était meilleur, mais c\'est un coup d\'ordinateur : même les bons joueurs le jouent rarement. Pas de règle à retenir.' : Best + ' était meilleur. La raison ne se voit que plusieurs coups plus loin : pas de règle à retenir ici.'; noReason = true; far = false; }
+      default: { // imprécision, erreur, gaffe : ce que ton coup perd, sinon ce que faisait le meilleur
+        LT = lossText(); LT0 = LT ? LT.t : ''; far = !LT && (mateSoon || !!bestMate || !!pays || !!gainTxt);
+        var plus = !!(rep && pays && (rep.flee ? 1 : rep.w) > bst.w); // sa réponse pèse plus que ce que gagnait le meilleur coup
+        hb = LT ? (allowsMate ? (bst && bst.main === 'A' && bst.A.M.mate ? 'menace' : back()) : cause()) : mateSoon || bestMate ? 'mat' : seen() && tr && tr.gain >= 1 ? 'menace' : gainTxt ? missed() : pawn && !(bst && firm(bst) && bst.w >= 3) ? cause() : tr && tr.gain >= 2 ? cause() : W && /^(mat|perte|roi|passe-adv|attaque)$/.test(W.code) ? (W.code === 'mat' ? back() : W.code === 'perte' ? cause() : null) : pays && !plus ? missed() : rep && (rep.easy || !W || plus) ? 'reponse' : null;
+        if (LT) t = use('h', (!allowsMate && seen()) || LT);
+        else if (mateSoon || bestMate) t = use('g', gb || mh());
+        else if (seen() && tr && tr.gain >= 1) t = use('h', seen());
+        else if (gainTxt) t = use('g', pays ? gb : gh());
+        else if (pawn && !(bst && firm(bst) && bst.w >= 3)) t = use('h', pawn);
+        else if (tr && tr.gain >= 2) { t = use('h', th()); W = null; }
+        else if (W && /^(mat|perte|roi|passe-adv|attaque)$/.test(W.code)) t = use(wk.his ? 'h' : 'g', wk);
+        else if (pays && !plus) t = use('g', gb);
+        else if (rep && (rep.easy || !W || plus)) t = use('h', rep);
+        else if (flaw && RS.flaw.w >= 2) t = use('h', flaw);
+        else if (later) t = use('g', later);
+        else if (W) t = use(wk.his ? 'h' : 'g', wk);
+        else if (gb) t = use('g', gb);
+        else if (stop) t = use('g', stop);
+        else if (flaw) t = use('h', flaw);
+        else { t = r.epBest <= 0.1 ? 'Ta position était déjà presque perdue. ' + Best + ' résistait mieux.' : easy ? Best + ' était le coup naturel : ' + crowd(easy, true) : hard ? Best + ' était meilleur, mais c\'est un coup d\'ordinateur : même les bons joueurs le jouent rarement.' : Best + ' était meilleur, mais la raison ne se voit que plusieurs coups plus loin.'; noReason = true; far = false; G = { k: 'mieux', t: t, n: 1, sh: fl }; }
         if (LT || mateSoon || bestMate || gainTxt || pays) W = null; // la raison est déjà dite
-        if (best && t.indexOf(best) < 0) t += valait;
       }
     }
-    t = t.replace(/ +/g, ' ').trim();
+    // l'autre moitié attend sous son bouton ; le meilleur coup, si le texte ne le nomme pas, est ajouté là où il n'est pas déjà affiché
+    if (LB.length && !r.isTop && r.cls !== 'book' && !r.mates) {
+      if (!H) H = LT || (tr && tr.gain >= 1 && seen()) || (tr && tr.gain >= 2 ? th() : null) || pawn || (wk && wk.his ? wk : null) || rep || (flaw && flaw.sh.length ? flaw : null);
+      if (!H && (H = idea()) && !H.t && flaw) { H.t = flaw.t; H.raw = null; }
+      if (!G) G = mateSoon || bestMate ? gb || mh() : bst && bst.main === 'A' && H && H.k === 'menace' ? { k: 'reponse', t: follow(), n: 1, sh: fl } : pays ? gb : gainTxt ? gh() : (wk && !wk.his ? wk : null) || gb || later || (W0safe ? { k: 'abri', t: W0safe, n: 1, sh: fl } : null) || stop || { k: '', t: '', n: 1, sh: fl };
+      if (!G.t && H) { // le meilleur coup n'a pas d'idée à lui : il évitait la perte, ou le mat
+        if (H.k === 'mat') G.t = isMate(r.vBest) ? '' : rsMvS(LB[0], fmt) + ' évitait ce mat.';
+        else if (/^(perte|menace|motif)$/.test(H.k) && swing(m.before, e0.pv, own, 6).delta >= 0) G.t = 'Avec ' + rsMv(LB[0], fmt) + ', tu ne perdais rien.';
+      }
+      if (bad && t.indexOf(rsNu(best)) < 0 && t.indexOf(rsNu(Best)) < 0) tail = 'Il valait mieux ' + rsMv(LB[0], fmt) + '.';
+    } else if (LR.length) { // un bon coup : la suite prévue, jusqu'au bout de son idée
+      var hs = mine && /^[MT]$/.test(mine.main) ? hvShow(mine, lineMoves(m.before, e0.pv, 10), cur).n - 1 : 0;
+      H = { k: 'suite', t: t, raw: null, n: hs > 0 ? hs : Math.min(4, LR.length), sh: [] };
+    }
+    // la voix du coach : pour un coup de l'adversaire, les rôles s'échangent
+    var vo = !!ctx.me && own !== ctx.me, fin = function (x, raw) { return capRoque((!vo ? x : raw != null ? raw : voix(x)).replace(/ +/g, ' ').trim()); };
+    var half = function (h) { return h ? { t: h.t ? fin(h.t, h.raw) : '', n: Math.max(1, h.n || 1), sh: h.sh || [] } : null; };
     // v58 : une ligne de plus au maximum, sous le texte : la règle qui revient dans tes parties, sinon ce que Maia dit du meilleur coup
     if (hard && far && /^(mat|force|attaque|prise)$/.test(hb || '')) hb = null; // un coup d'ordinateur manqué n'est pas une habitude
     if (!mine0 && hb && ctx.lesson && ctx.lesson.i === i) note = { k: 'regle', t: HABIT[hb] };
@@ -3309,7 +3495,7 @@ function initCore() {
     }
     return {
       title: san + (r.cls === 'book' ? ' est un coup théorique' : r.cls === 'miss' ? ' est un coup manqué' : ' : ' + LABEL[r.cls].toLowerCase()),
-      text: capRoque(ctx.me && m.color !== ctx.me ? voix(t) : t), bestLine: bestLine.length ? numbered(m.before, bestLine, fmt) : '', reply: reply.length ? numbered(m.after, reply, fmt) : '',
+      text: fin(t), full: fin(t + (tail ? ' ' + tail : '')), main: main, his: LR.length ? half(H) : null, good: half(G), bestLine: bestLine.length ? numbered(m.before, bestLine, fmt) : '', reply: reply.length ? numbered(m.after, reply, fmt) : '',
       motif: tr ? tr.code : null, motifBest: tb && bad ? tb.code : null,
       why: W ? W.code : null, hint: hint, noReason: noReason, habit: hb, note: note, chances: r.isTop || r.cls === 'book' ? '' : chancesText(r, best)
     };
@@ -3660,32 +3846,31 @@ function initCore() {
 
   // 1. ce que l'adversaire menace (pres) ou menaçait, en une phrase : { s, a: la pièce qui menace, tg: tes pièces visées, k }
   function rsFoe(M, prev, fmt, pres) {
-    var f = M.f, foe = f.color, col = other(foe), X = rsPrize(M), a = { type: f.piece, sq: f.from }, T = M.T, s = '', tg = [], k = '', mv = fmt(f.san), v = function (x, y) { return pres ? x : y; };
-    if (M.mate) { k = 'mat'; s = M.mate === 1 ? 'Il ' + v('menace', 'menaçait') + ' mat avec ' + rsNu(mv) + '.' : 'Il ' + v('menace', 'menaçait') + ' un mat en ' + M.mate + (M.mate === 2 ? ' : ' + numbered(M.fen, M.ms.slice(0, 3), fmt) : '') + '.'; }
+    var f = M.f, foe = f.color, col = other(foe), X = rsPrize(M), a = { type: f.piece, sq: f.from }, T = M.T, s = '', tg = [], k = '', mv = fmt(f.san), v = function (x, y) { return pres ? x : y; }, men = 'Il ' + v('menace', 'menaçait') + ' ';
+    if (M.mate) { k = 'mat'; s = men + (M.mate === 1 ? 'mat avec ' + rsNu(mv) : 'un mat en ' + M.mate) + '.'; }
     else if (f.promotion || (T && T.code === 'promotion')) {
       var pr = f.promotion ? f : T.promo; a = { type: 'p', sq: pr.from }; k = 'dame';
       if (pr.captured) tg = [{ type: pr.captured, sq: pr.to }];
       s = 'Son pion ' + pr.from + ' ' + v('va', 'allait') + (pr.captured ? ' prendre ' + fxOwn(tg[0]) + ' et faire dame.' : ' à dame.');
     } else if (X && (X.gain >= 2 || !T || T.code === 'prise')) {
-      var na = rsAtt(M.c, X.sq, foe), nd = rsAtt(M.c, X.sq, col), cheap = VAL[a.type] < VAL[X.type], fresh = prev && prev.to === a.sq && !prev.captured;
+      var na = rsAtt(M.c, X.sq, foe), nd = rsAtt(M.c, X.sq, col), cheap = VAL[a.type] < VAL[X.type], fresh = prev && prev.to === a.sq && !prev.captured, one = nd === 1 ? 'un seul défenseur' : RSN[nd] + ' défenseurs';
       k = 'prise'; tg = [X];
-      s = (fresh ? 'Il ' + v('vient', 'venait') + ' d\'attaquer ' + fxOwn(X) + ' avec ' + rsHisN(a.type) : cap(fxOwn(X)) + ' ' + v('est', 'était') + ' attaqué' + rsE(X.type) + ' par ' + rsHis(a)) +
-        (!nd && !cheap ? ', et personne ne ' + rsPro(X.type, v('défend', 'défendait')) : cheap || nd >= na ? '' : ' : ' + RSN[na] + ' attaquants contre ' + (nd === 1 ? 'un seul défenseur' : RSN[nd] + ' défenseurs')) + '.';
+      s = fresh ? 'Il ' + v('vient', 'venait') + ' d\'attaquer ' + fxOwn(X) + ' avec ' + rsHisN(a.type) + (!nd && !cheap ? ', et personne ne ' + rsPro(X.type, v('défend', 'défendait')) : cheap || nd >= na ? '' : ' : ' + RSN[na] + ' attaquants contre ' + one) + '.'
+        : nd && !cheap && na > nd ? cap(fxOwn(X)) + ' ' + v('a', 'avait') + ' ' + RSN[na] + ' attaquants et ' + one + '.'
+        : cap(fxOwn(X)) + ' ' + v('est', 'était') + ' attaqué' + rsE(X.type) + ' par ' + rsHis(a) + (nd || cheap ? '' : ', et personne ne ' + rsPro(X.type, v('défend', 'défendait'))) + '.';
     } else if (T && !T.before) {
       k = T.code;
       if (k === 'fourchette') {
         tg = T.targets.slice().sort(function (x, y) { return rsVal(y.type) - rsVal(x.type); });
-        s = f.captured ? 'Il ' + v('menace', 'menaçait') + ' de prendre ' + fxOwn({ type: f.captured, sq: f.to }) + ' et d\'attaquer ' + andList(tg.map(fxOwn)) + ' en même temps.'
-          : cap(rsHis(a)) + ' ' + v('menace', 'menaçait') + ' d\'aller en ' + f.to + ' et d\'attaquer ' + andList(tg.map(fxOwn)) + ' en même temps.';
+        s = men + (f.piece === 'n' || f.piece === 'p' ? 'une fourchette en ' + f.to + ' : ' + andList(tg.map(fxOwn)) + '.' : 'd\'attaquer ' + andList(tg.map(fxOwn)) + ' en même temps.');
         if (f.captured) tg.push({ type: f.captured, sq: f.to });
       } else if (k === 'clouage') {
         tg = [T.pinned, T.behind];
-        s = T.exploit ? cap(fxOwn(T.pinned)) + ' ' + v('est', 'était') + ' cloué' + rsE(T.pinned.type) + ' devant ' + rsMyN(T.behind.type) + ', et il ' + v('menace', 'menaçait') + ' de l\'attaquer avec ' + mv + '.'
-          : 'Il ' + v('menace', 'menaçait') + ' ' + mv + ' pour clouer ' + fxOwn(T.pinned) + ' devant ' + rsMyN(T.behind.type) + '.';
-      } else if (k === 'enfilade') { tg = [T.front, T.back]; s = 'Il ' + v('menace', 'menaçait') + ' ' + mv + ' : ' + fxOwn(T.front) + ' doit s\'écarter, et ' + fxOwn(T.back) + ' tombe derrière.'; }
-      else if (k === 'decouverte') { tg = [T.target]; s = 'Il ' + v('menace', 'menaçait') + ' ' + mv + ' pour ouvrir la ligne de ' + rsHis(T.line) + ' sur ' + fxOwn(T.target) + '.'; }
-      else if (k === 'defenseur') { tg = [T.target, T.defender]; s = 'Il ' + v('menace', 'menaçait') + ' ' + mv + (T.chase || T.deflect ? ' pour écarter ' + fxOwn(T.defender) + ', qui ' + v('défend', 'défendait') + ' ' + fxOwn(T.target) : ' pour supprimer le défenseur de ' + fxOwn(T.target)) + '.'; }
-      else if (k === 'piegee') { tg = [T.target]; s = 'Il ' + v('menace', 'menaçait') + ' ' + mv + ' pour piéger ' + fxOwn(T.target) + '.'; }
+        s = T.exploit ? cap(fxOwn(T.pinned)) + ' ' + v('est', 'était') + ' cloué' + rsE(T.pinned.type) + ' devant ' + rsMyN(T.behind.type) + ', et il ' + v('menace', 'menaçait') + ' de l\'attaquer.' : men + 'de clouer ' + fxOwn(T.pinned) + ' devant ' + rsMyN(T.behind.type) + '.';
+      } else if (k === 'enfilade') { tg = [T.front, T.back]; s = T.front.type === 'k' ? men + 'un échec, et ' + fxOwn(T.back) + ' ' + v('est', 'était') + ' juste derrière ton roi.' : men + fxOwn(T.front) + ', avec ' + fxOwn(T.back) + ' juste derrière.'; }
+      else if (k === 'decouverte') { tg = [T.target]; s = men + 'd\'ouvrir la ligne de ' + rsHis(T.line) + ' sur ' + fxOwn(T.target) + '.'; }
+      else if (k === 'defenseur') { tg = [T.target, T.defender]; s = men + (T.chase ? 'de chasser ' : T.deflect ? 'd\'écarter ' : 'de prendre ') + fxOwn(T.defender) + ', qui ' + v('défend', 'défendait') + ' ' + fxOwn(T.target) + '.'; }
+      else if (k === 'piegee') { tg = [T.target]; s = men + 'de piéger ' + fxOwn(T.target) + ' avec ' + rsNu(mv) + '.'; }
     }
     return s ? { s: s, a: a, tg: tg, k: k, X: X, fresh: k === 'prise' && !!prev && prev.to === a.sq } : null;
   }
@@ -3697,7 +3882,7 @@ function initCore() {
     if (B.to === K.a.sq) return { k: 'elimine', t: M.mate || K.k !== 'prise' ? (same ? 'Tu prends ' + rsHis(K.a) + ' avant.' : b + ' éliminait ' + rsHis(K.a) + '.') : same ? 'Tu prends ' + rsThis(K.a.type) + '.' : b + ' éliminait ' + rsThis(K.a.type) + '.' };
     var chk = /\+/.test(B.san) ? ' avec échec' : '', one = K.tg.length === 1;
     if (hit) return { k: 'part', t: same ? 'Tu ' + (tk ? (one ? rsPro(hit.type, 'sauves') : 'sauves ' + rsMyN(hit.type)) + ' en prenant ' + tk + chk : (one ? rsPro(hit.type, 'mets') : 'mets ' + rsMyN(hit.type)) + ' à l\'abri en ' + B.to + chk) + '.'
-      : b + ' ' + (tk ? (one ? rsPro(hit.type, 'sauvait') : 'sauvait ' + rsMyN(hit.type)) + ' en prenant ' + tk : (one ? rsPro(hit.type, 'mettait') : 'mettait ' + rsMyN(hit.type)) + ' à l\'abri') + chk + '.' };
+      : b + ' ' + (tk ? (one ? rsPro(hit.type, 'sauvait') : 'sauvait ' + rsMyN(hit.type)) + ' en prenant ' + tk : (one ? rsPro(hit.type, 'mettait') : 'mettait ' + rsMyN(hit.type)) + ' à l\'abri') + '.' };
     if (chk && !isCastle(B)) return { k: 'echec', t: same ? 'Tu commences par un échec' + (B.captured ? ' en prenant ' + (B.captured === 'p' ? 'un pion' : rsHis({ type: B.captured, sq: B.to })) : '') + ' : il doit d\'abord y répondre.' : b + ' passait avant, avec échec.' };
     if (isCastle(B) && (M.mate || K.tg.some(function (t) { return t.type === 'k'; }))) {
       var rk = M.f && gives(f.to).length;
@@ -3761,7 +3946,7 @@ function initCore() {
     if (back && !M.mate && !(B.piece === 'p' && !B.captured && M.f.from === B.to && M.f.captured && VAL[M.f.captured] >= 3)) return null; // un pion qui chasse une pièce garde son idée, même repris
     var f = M.f, X = rsPrize(M), T = M.T, b = rsMvS(B, fmt), took = B.captured ? (B.captured === 'p' ? 'un pion' : rsHis({ type: B.captured, sq: B.to })) : '', me = same ? cap(rsMyN(B.piece)) : b, S = same ? 'Ton coup' : b, v = function (x, y) { return same ? x : y; }, s = '', k = '', mv = fmt(f.san);
     if (M.mate) {
-      k = 'mat'; s = S + ' ' + v('menace', 'menaçait') + (M.mate === 1 ? ' mat avec ' + rsNu(mv) + '.' : ' un mat en ' + M.mate + (M.mate === 2 ? ' : ' + numbered(M.fen, M.ms.slice(0, 3), fmt) : '') + '.');
+      k = 'mat'; s = S + ' ' + v('menace', 'menaçait') + (M.mate === 1 ? ' mat avec ' + rsNu(mv) + '.' : ' un mat en ' + M.mate + '.');
     } else if (f.promotion || (T && T.code === 'promotion')) {
       var pr = f.promotion ? f : T.promo, pw = P0.get(pr.from), tq = P0.get(pr.to); k = 'promo';
       if (pw && pw.type === 'p' && pw.color === col && (pr.captured ? tq && tq.color === foe : !tq)) return null; // la promotion était déjà là avant le coup
@@ -3784,9 +3969,9 @@ function initCore() {
     } else if (T && !T.before) {
       k = 'suite'; s = S + ' ' + v('menace', 'menaçait') + ' ' + mv;
       if (T.code === 'fourchette') s += ' pour attaquer ' + andList(T.targets.slice().sort(function (x, y) { return rsVal(y.type) - rsVal(x.type); }).map(rsHis)) + ' en même temps.';
-      else if (T.code === 'clouage') s += T.exploit ? ' : ' + rsHis(T.pinned) + ' est cloué' + rsE(T.pinned.type) + ' devant ' + rsHisN(T.behind.type) + ' et ne peut pas partir.' : ' pour clouer ' + rsHis(T.pinned) + ' devant ' + rsHisN(T.behind.type) + '.';
+      else if (T.code === 'clouage') s += T.exploit ? ' : ' + rsHis(T.pinned) + ' ' + v('est', 'était') + ' cloué' + rsE(T.pinned.type) + ' devant ' + rsHisN(T.behind.type) + ' et ne ' + v('peut', 'pouvait') + ' pas partir.' : ' pour clouer ' + rsHis(T.pinned) + ' devant ' + rsHisN(T.behind.type) + '.';
       else if (T.code === 'decouverte') s += ' pour ouvrir la ligne de ' + fxOwn(T.line) + ' sur ' + rsHis(T.target) + '.';
-      else if (T.code === 'enfilade') s += ' : ' + rsHis(T.front) + ' doit s\'écarter, et ' + rsHis(T.back) + ' tombe derrière.';
+      else if (T.code === 'enfilade') s += ' : ' + rsHis(T.front) + ' ' + v('doit', 'devait') + ' s\'écarter, et ' + rsHis(T.back) + ' ' + v('tombe', 'tombait') + ' derrière.';
       else if (T.code === 'piegee') s += ' pour piéger ' + rsHis(T.target) + '.';
       else return null;
     }
@@ -3795,7 +3980,7 @@ function initCore() {
     var net = swing(B.before, lb.map(function (x) { return x.lan; }), col, 6).delta - (B.captured ? VAL[B.captured] : 0), rep = lb[1], ans = '';
     if (!M.mate && net >= 2) ans = 'Quoi qu\'il fasse, il ' + v('perd ', 'perdait ') + (net >= 8 ? 'sa dame' : net >= 3 ? 'une pièce' : 'du matériel') + '.';
     else if (rep && X && rep.from === X.sq && rep.to !== B.to && k === 'attaque') ans = cap(rsIl(X.type)) + ' ' + v('doit', 'devait') + ' partir : tu ' + v('gagnes', 'gagnais') + ' un temps.';
-    return { code: 'cree-' + k, w: M.mate ? 9 : X && k !== 'suite' ? Math.max(X.gain, k === 'double' ? 3 : 0) : M.g, s: s, bare: bare, ans: ans, M: M, X: X, hits: k === 'attaque' && X ? rsHis(X) : '' };
+    return { code: 'cree-' + k, w: M.mate ? 9 : X && k !== 'suite' ? Math.max(X.gain, k === 'double' ? 3 : 0) : M.g, s: s, bare: bare, ans: ans, M: M, X: X, D: k === 'double' ? D.slice(0, 2) : null, hits: k === 'attaque' && X ? rsHis(X) : '' };
   }
   // 4. « et s'il prend ? » : la pièce posée a l'air de se perdre, mais la prendre coûte plus cher
   function rsTake(PB, B, Q, vB, fmt, same) {
@@ -3805,7 +3990,7 @@ function initCore() {
     var c = new Chess(PB.fen()), h = safeMove(c, q.cap); if (!h) return null;
     var ms = lineMoves(c.fen(), q.pv, 8); if (!ms.length) return null;
     var f = ms[0], g = lineGain(ms, col), lui = same ? 'S\'il prend' : 'S\'il prenait', mate = isMate(q.v) && q.v > 0 ? mateIn(q.v) : 0;
-    if (mate && mate <= 3 && ms[2 * mate - 2]) return { w: 9, s: lui + ', mat' + (mate > 1 ? ' en ' + mate : '') + ' : ' + numbered(c.fen(), ms.slice(0, 2 * mate - 1), fmt) + '.' };
+    if (mate && mate <= 3 && ms[2 * mate - 2]) return { w: 9, s: lui + ', ' + (mate > 1 ? 'mat en ' + mate : rsNu(rsMv(f, fmt)) + (same ? ' est mat' : ' était mat')) + '.' };
     if (g < VAL[B.piece] || !f.captured || VAL[f.captured] < 3) return null;
     var d = dirOf(f.from, f.to), op = d && slides(f.piece, d) && fxBetween(f.from, f.to, h.from);
     return { w: g, s: lui + ' avec ' + rsHisN(h.piece) + ', ' + (op ? 'la ligne ' + (same ? 's\'ouvre' : 's\'ouvrait') + ' et ' : '') + fxOwn({ type: f.piece, sq: f.from }) + (same ? ' prend ' : ' prenait ') + rsHis({ type: f.captured, sq: f.to }) + '.' };
@@ -3850,11 +4035,11 @@ function initCore() {
       var neg = F.neg.slice(), y = L[1], z = L[2];
       if (y && y.captured && z && z.color === col && z.piece === 'p' && z.to === y.to && !neg.some(function (f) { return f.k === 'doubles'; })) {
         var c3 = playN(fen, L, 3), d0 = idDblFiles(P0, col), d3 = idDblFiles(c3, col), fl = Object.keys(d3).filter(function (k) { return !d0[k]; })[0], K3 = idCastled(c3, col);
-        if (fl != null) neg.push({ k: 'doubles-r', w: K3 && Math.abs(xy(K3)[0] - fl) <= 1 ? 2.2 : 2, t: '@' + y.san + '@ @' + z.san + '@' + ' te double les pions en ' + idFile(+fl), key: idFile(+fl), near: K3 && Math.abs(xy(K3)[0] - fl) <= 1 });
+        if (fl != null) neg.push({ k: 'doubles-r', w: K3 && Math.abs(xy(K3)[0] - fl) <= 1 ? 2.2 : 2, t: 'L\'échange en ' + y.to + ' te double les pions', key: idFile(+fl), near: K3 && Math.abs(xy(K3)[0] - fl) <= 1 });
         else {
           var i0 = idIsoFiles(P0, col), i3 = idIsoFiles(c3, col), ni = Object.keys(i3).filter(function (k) { return !i0[k]; }), at = [];
           ni.forEach(function (k) { at = at.concat(idPawnOn(c3, col, +k)); });
-          if (ni.length >= 2 && at.length === 2) neg.push({ k: 'isole-r', w: 2, t: '@' + y.san + '@ @' + z.san + '@' + ' t\'isole les pions ' + at.join(' et '), key: at.join(''), so: 'Un pion isolé n\'a plus de voisin pour le défendre.' });
+          if (ni.length >= 2 && at.length === 2) neg.push({ k: 'isole-r', w: 2, t: 'L\'échange en ' + y.to + ' t\'isole les pions ' + at.join(' et '), key: at.join(''), so: 'Aucun autre pion ne peut les défendre.' });
         }
       }
       return { pos: pos, neg: neg };
@@ -3906,17 +4091,17 @@ function initCore() {
       var q0 = T.before[0], q1 = T.before[1], W = T.code === 'prise' ? T.target : null;
       if (W && P0.attackers(W.sq, W.color).indexOf(q1.from) >= 0 && q1.to !== W.sq) // la pièce qui répond défendait la cible : elle est attirée ailleurs
         return (same ? 'Ton coup attire ' : rsMvS(q0, fmt) + ' attirait ') + rsHis({ type: q1.piece, sq: q1.from }) + ', qui défendait ' + rsHis(W) + ' : ' + mv + ' ' + rsPro(W.type, v('gagne', 'gagnait')) + ' ensuite.';
-      pre = same ? 'Après ' + fmt(q1.san) + ', ' : 'Après ' + fmt(q0.san) + ' ' + fmt(q1.san) + ', '; me = mv;
+      pre = same ? 'Ensuite, ' : 'Avec ' + rsNu(rsMv(q0, fmt)) + ' d\'abord, '; me = rsMyN(T.piece.type);
     }
     switch (T.code) {
       case 'prise': {
         var X = T.target, c = T.before ? null : P0, nd = c ? c.attackers(X.sq, X.color).length : 1;
-        s = T.before ? rsHis(X) + ' ' + v('est', 'était') + ' en prise : ' + mv + ' ' + rsPro(X.type, v('gagne', 'gagnait')) + '.' : cap(rsHis(X)) + ' était en prise' + (nd ? '' : ', sans défense') + ' : ' + (same ? 'tu ' + rsPro(X.type, 'prends') + '.' : mv + ' ' + rsPro(X.type, 'gagnait') + '.');
+        s = T.before ? me + ' ' + v('prend', 'prenait') + ' ' + rsHis(X) + '.' : cap(rsHis(X)) + ' était en prise' + (nd ? '' : ', sans défense') + ' : ' + (same ? 'tu ' + rsPro(X.type, 'prends') + '.' : mv + ' ' + rsPro(X.type, 'gagnait') + '.');
         break;
       }
       case 'fourchette': s = (T.piece.type === 'n' || T.piece.type === 'p' ? 'Fourchette : ' + (me === mv ? mv : rsMyN(T.piece.type)) : me) + ' ' + v('attaque', 'attaquait') + ' ' + andList(T.targets.slice().sort(function (x, y) { return rsVal(y.type) - rsVal(x.type); }).map(rsHis)) + ' en même temps.'; break;
       case 'enfilade': s = me + ' ' + v('attaque', 'attaquait') + ' ' + rsHis(T.front) + ' : ' + rsIl(T.front.type) + ' ' + v('doit', 'devait') + ' s\'écarter, et ' + rsHis(T.back) + ' ' + v('tombe', 'tombait') + ' derrière.'; break;
-      case 'decouverte': s = (T.double ? 'Échec double : ' : '') + (me === mv ? mv : 'ton coup') + ' ' + v('ouvre', 'ouvrait') + ' la ligne de ' + fxOwn(T.line) + ' sur ' + rsHis(T.target) + (T.check && T.won && T.won.sq !== T.move.to ? ', et ' + rsHis(T.won) + ' ' + v('tombe', 'tombait') : '') + '.'; if (!T.double) s = cap(s); break;
+      case 'decouverte': s = (T.double ? 'Échec double : ' : '') + (T.before || me === mv ? me : 'ton coup') + ' ' + v('ouvre', 'ouvrait') + ' la ligne de ' + fxOwn(T.line) + ' sur ' + rsHis(T.target) + (T.check && T.won && T.won.sq !== T.move.to ? ', et ' + rsHis(T.won) + ' ' + v('tombe', 'tombait') : '') + '.'; if (!T.double) s = cap(s); break;
       case 'clouage': s = T.exploit ? cap(rsHis(T.pinned)) + ' ' + v('est', 'était') + ' cloué' + rsE(T.pinned.type) + ' devant ' + rsHisN(T.behind.type) + ' : ' + (me === mv ? mv : rsMyN(T.piece.type)) + ' l\'' + v('attaque', 'attaquait') + ', et ' + rsIl(T.pinned.type) + ' ne ' + v('peut', 'pouvait') + ' pas partir' + (T.behind.type === 'k' ? '' : ' sans perdre ' + rsHisN(T.behind.type)) + '.'
         : (me === mv ? mv : cap(rsMyN(T.by.type))) + ' ' + v('cloue', 'clouait') + ' ' + rsHis(T.pinned) + ' devant ' + rsHisN(T.behind.type) + ' : ' + rsIl(T.pinned.type) + ' ne ' + v('peut', 'pouvait') + ' plus partir' + (T.behind.type === 'k' ? '' : ' sans perdre ' + rsHisN(T.behind.type)) + '.'; break;
       case 'defenseur': s = (T.chase || T.deflect ? me + ' ' + (T.chase ? v('chasse', 'chassait') : v('détourne', 'détournait')) : same ? 'Tu élimines' : mv + ' éliminait') + ' ' + rsHis(T.defender) + ', qui ' + v('défend', 'défendait') + ' ' + rsHis(T.target) + ' : ' + rsIl(T.target.type) + ' ' + v('tombe', 'tombait') + ' ensuite.'; break;
@@ -3933,14 +4118,15 @@ function initCore() {
     var B = o.L[0]; if (!B) return null;
     var fmt = o.fmt, same = o.same, col = B.color, foe = other(col), Q = o.Q, vB = o.v, b = fmt(B.san), P0 = new Chess(o.before), PB = play1(new Chess(o.before), B), PM = same || !o.lp.length ? null : play1(new Chess(o.before), o.lp[0]);
     var v = function (x, y) { return same ? x : y; }, mate = isMate(vB) && vB > 0 ? mateIn(vB) : 0, recap = !!(o.prev && o.prev.captured && B.captured && B.to === o.prev.to), t = [];
-    var push = function (s) { if (s && (!t.length || rsWords(t) + rsWords([s]) <= 52)) { t.push(s); return true; } return false; };
+    var push = function (s) { if (s && (!t.length || rsWords(t) + rsWords([s]) <= (/^Au passage/.test(s) ? 22 : 38))) { t.push(s); return true; } return false; };
     if (mate && mate <= 3 && o.L[2 * mate - 2] && /#/.test(o.L[2 * mate - 2].san)) {
       var ml = o.L.slice(0, 2 * mate - 1), give = mate === 2 && ml[1].to === B.to && ml[1].captured;
-      push(mate === 1 ? v('Mat.', 'Il y avait mat : ' + b + '.') : give ? v('Mat en 2 : tu donnes ', 'Il y avait mat en 2 : ' + b + ' donnait ') + rsMyN(B.piece) + ', mais ' + rsHisN(ml[1].piece) + ' ' + v('doit', 'devait') + ' quitter ' + ml[1].from + ', et ' + rsNu(fmt(ml[2].san)) + ' ' + v('est mat', 'était mat') + '.'
-        : v('Mat en ', 'Il y avait mat en ') + mate + ' : ' + numbered(o.before, ml, fmt) + '.');
-      return { code: 'mat', w: 9, t: t, main: 'M', ans: '' };
+      push(mate === 1 ? v('Mat.', 'Il y avait mat : ' + rsNu(b) + '.') : give ? v('Mat en 2 : tu donnes ', 'Il y avait mat en 2 : ' + b + ' donnait ') + rsMyN(B.piece) + ', mais ' + rsHisN(ml[1].piece) + ' ' + v('doit', 'devait') + ' quitter ' + ml[1].from + ', et ' + rsNu(fmt(ml[2].san)) + ' ' + v('est mat', 'était mat') + '.'
+        : v('Mat en ' + mate + ', quoi qu\'il fasse.', 'Il y avait mat en ' + mate + ', en commençant par ' + rsNu(rsMv(B, fmt)) + '.'));
+      return { code: 'mat', w: 9, t: t, main: 'M', ans: '', mate: mate };
     }
-    if (mate) return { code: 'mat', w: 9, t: [same ? 'Mat forcé en ' + mate + ' coups.' : 'Il y avait mat en ' + mate + ' avec ' + rsMv(B, fmt) + '.'], main: 'M', ans: '' };
+    // un mat lointain n'apprend rien par son nombre de coups : ce qu'il change, à ton niveau
+    if (mate) return { code: 'mat', w: 9, t: [same ? 'Mat forcé en ' + mate + ' coups.' : mate <= 5 ? 'Il y avait mat en ' + mate + ', en commençant par ' + rsNu(rsMv(B, fmt)) + '.' : !isMate(o.vP) && o.vP >= 300 ? 'Tu gagnes encore, mais ' + rsNu(rsMv(B, fmt)) + ' menait tout droit au mat.' : rsNu(rsMvS(B, fmt)) + ' lançait une attaque qui allait jusqu\'au mat.'], main: 'M', ans: '', mate: mate };
     var A = rsParry(P0, PB, B, Q, vB, o.L, o.lp, o.prev, fmt, same), C = rsCreate(P0, PB, PM, B, Q, vB, o.L, fmt, same), K = rsTake(PB, B, Q, vB, fmt, same);
     var T = tactic(o.before, o.L.map(function (x) { return x.lan; }), recap ? { sq: o.prev.to, v: VAL[o.prev.captured] } : null);
     var fixed = B.captured && VAL[B.captured] >= 3 && !PB.inCheck() && !PB.moves({ verbose: true }).some(function (x) { return x.to === B.to && x.captured; }) ? PB.attackers(B.to, foe).filter(function (q) { return PB.get(q).type !== 'k' && rsPinnedK(PB, q, foe); })[0] : null;
@@ -3955,7 +4141,7 @@ function initCore() {
       var tx = g.t.replace(/^prendre le pion [a-h][1-8] et /, ''); push('Au passage, ' + (same ? rsConj(tx, 1) : low(bm) + ' ' + rsConj(tx, 2)) + '.');
     };
     var R = { code: '', w: 0, t: t, main: '', ans: '' }, chk = P0.inCheck(), bm = rsMvS(B, fmt), take2 = function (x) { return x.replace(/^Tu prends /, 'Tu reprends '); };
-    var set = function (main, code, w) { R.main = main; R.code = code; R.w = w; };
+    var set = function (main, code, w) { R.main = main; R.code = code; R.w = w; }; R.T = T; R.C = C;
     var motif = T && !T.reprise && !(T.before && T.code === 'prise' && C) && !(A && A.code === 'part' && T.code === 'prise' && B.captured && A.w > T.gain) && !(A && A.w >= 9 && A.M.mate && T.gain < 5);
     if (fixed && !(T && T.gain > VAL[B.captured])) {
       var D1 = { type: PB.get(fixed).type, sq: fixed }; set('T', 'cloue-def', VAL[B.captured]);
@@ -3980,7 +4166,7 @@ function initCore() {
     } else if (C) { set('C', C.code, C.w); push(C.s); push(C.ans); if (same && !C.ans) also(); }
     else if (T1) {
       set('T', 'pion', 1); var nx = 1; while (nx < o.L.length && nx < 3 && o.L[nx].captured && o.L[nx].to === B.to) nx++;
-      push(B.captured === 'p' && nx < 2 ? 'Son pion ' + B.to + ' était à prendre : ' + fmt(B.san) + '.' : bm + ' gagnait un pion' + (nx > 1 ? ' : ' + numbered(o.before, o.L.slice(0, nx), fmt) : '') + '.');
+      push(B.captured === 'p' && nx < 2 ? 'Son pion ' + B.to + ' était à prendre : ' + fmt(B.san) + '.' : bm + ' gagnait un pion.'); R.nx = nx;
     }
     else if (K) { set('K', 'prend', Math.min(K.w, 3)); if (f && f.w >= 1.5) push(same ? cap(rsConj(f.t, 1)) + '.' : bm + ' ' + rsConj(f.t, 2) + '.'); else if (same) push(cap(rsMyN(B.piece)) + ' a l\'air en prise, mais non.'); }
     else if (f && f.w >= 1) {
@@ -3995,19 +4181,24 @@ function initCore() {
     if (!Q || !Q.nr || lp.length < 2) return null;
     var y = lp[1], c = playN(m.before, lp, 2), n = nullMove(c); if (!n || (y.captured && lp[2] && lp[2].captured && lp[2].to === y.to)) return null; // il prend et tu reprends : un échange, pas une menace
     var M = rsThreat(n, Q.nr, y.color, -vP), K = M ? rsFoe(M, y, fmt, true) : null; if (!K) return null;
-    K.s = K.s.replace(new RegExp('^S(?:on|a) [a-zà-ÿ]+ ' + y.to + ' menace'), 'Il menace');
-    var guard = '';
+    var guard = '', cur = new Chess(m.after);
     if (B && K.k === 'prise') { // la même réponse après le meilleur coup : la menace y marche encore (elle n'explique rien), ou la pièce y est défendue
       var pb = play1(new Chess(m.before), B), yb = pb.moves({ verbose: true }).filter(function (x) { return x.lan === y.lan; })[0], T0 = pb.get(K.X.sq);
       if (yb && T0 && T0.type === K.X.type && T0.color === m.color && !yb.captured) {
         var cb = play1(pb, yb), nb = nullMove(cb);
         if (nb && fxLoot(nb, y.color).some(function (z) { return z.sq === K.X.sq; })) return null;
-        if (nb && cb.attackers(K.X.sq, y.color).length) guard = rsMvS(B, fmt) + ' ' + rsPro(K.X.type, 'défendait') + ' d\'avance.';
+        if (nb && cb.attackers(K.X.sq, y.color).length) guard = rsMvS(B, fmt) + ' défendait ' + rsMyN(K.X.type) + ' d\'avance.';
       }
     }
-    var s = K.k === 'prise' && K.fresh ? rsMv(y, fmt) + ' attaque ' + fxOwn(K.X) + (K.s.match(/(, et personne ne .*|, que personne .*| : .* attaquants contre .*)$/) || ['.'])[0] : '';
-    var z = lp[2], flee = s && z && z.from === K.X.sq && K.X.type !== 'p' ? ' ' + cap(rsIl(K.X.type)) + ' doit bouger : tu perds un temps.' : '';
-    return { w: M.mate ? 9 : K.k === 'prise' ? K.X.gain : M.g, flee: !!flee, guard: guard, easy: /^(prise|mat|dame|fourchette|piegee)$/.test(K.k), t: s ? 'Après ton coup, ' + s + flee : 'Après ton coup, il joue ' + fmt(y.san) + (/^Il (menace|vient)/.test(K.s) ? ' et ' + K.s.slice(3) : '. ' + K.s), k: K.k, lan: y.lan };
+    var z = lp[2], fresh = K.k === 'prise' && K.fresh, flee = !!(fresh && z && z.from === K.X.sq && K.X.type !== 'p'), Y = rsNu(rsMvS(y, fmt));
+    var t = !fresh ? 'Après ' + Y.replace(/^Le /, 'le ') + ', ' + K.s.charAt(0).toLowerCase() + K.s.slice(1)
+      : Y + ' attaque ' + fxOwn(K.X) + (flee ? ' : ' + rsIl(K.X.type) + ' doit bouger, et tu perds un temps.' : (K.s.match(/(, et personne ne .*| : .* attaquants contre .*)$/) || ['.'])[0]);
+    var sh = [{ o: y.from, d: y.to, s: 'f' }];
+    if (K.k === 'prise') { if (!fresh && hvOn(cur, K.a, y.color) && attacks(c, K.a.sq, K.X.sq)) sh.push({ o: K.a.sq, d: K.X.sq, s: 'f' }); if (hvOn(cur, K.X, m.color)) sh.push({ o: K.X.sq, s: 'f' }); }
+    else if (K.k === 'mat') { var ks = kingSq(cur, m.color); if (ks) sh.push({ o: ks, s: 'f' }); }
+    else if (K.k === 'dame') { if (hvOn(cur, K.a, y.color) && K.a.sq !== y.from) sh.push({ o: K.a.sq, s: 'f' }); }
+    else K.tg.slice(0, 2).forEach(function (X) { if (hvOn(cur, X, m.color)) sh.push({ o: X.sq, s: 'f' }); });
+    return { w: M.mate ? 9 : K.k === 'prise' ? K.X.gain : M.g, flee: flee, guard: guard, easy: /^(prise|mat|dame|fourchette|piegee)$/.test(K.k), t: t, k: K.k, lan: y.lan, n: flee ? 2 : 1, sh: sh };
   }
   // ce que perdait le deuxième choix du moteur : « Après Roi c2, tu perdais ta tour. »
   function rsAlt(m, e0, q, fmt) {
@@ -4055,7 +4246,7 @@ function initCore() {
     } else { // ce que le coup joué abîme, que le meilleur n'abîmait pas
       var FP = rsFacts(m.before, lp, m.color, r.vAfter), FB = rsFacts(m.before, L, m.color, e0.v), has = {}; FB.neg.forEach(function (f) { has[f.k + '|' + f.key] = 1; if (f.k === 'roque') has.roque = 1; });
       var g = FP.neg.filter(function (f) { return f.w >= 1.2 && !has[f.k + '|' + f.key] && !(f.k === 'roque' && has.roque); }).sort(function (x, y) { return y.w - x.w; })[0];
-      if (g) flaw = { t: /^(doubles|isole)-r$/.test(g.k) ? 'Après ton coup, ' + g.t.replace(/@([^@]+)@/g, function (x, y) { return fmt(y); }) : rsMvS(m, fmt) + ' ' + g.t, w: g.w, k: g.k, so: rsSo(g, play1(new Chess(m.before), m), m.color) };
+      if (g) flaw = { t: /^(doubles|isole)-r$/.test(g.k) ? g.t : rsMvS(m, fmt) + ' ' + g.t, w: g.w, k: g.k, so: rsSo(g, play1(new Chess(m.before), m), m.color) };
     }
     var best = top ? null : rsWhy(Object.assign({}, base, { L: L, Q: Q, v: e0.v, same: false })), B0 = L[0];
     if (!top && (!best || best.w < 1.3) && m.piece === 'n' && B0.from === m.from && !m.captured && !B0.captured) { // le même cavalier, sur une case d'où il touche plus de cases
@@ -4067,7 +4258,7 @@ function initCore() {
   /* La voix du coach. Les phrases sont écrites pour celui qui joue (« Tu prends ce fou », « Il menaçait... »). Pour un coup de l'adversaire,
      les rôles s'échangent : « Il prend ce fou », « Tu menaçais... ». Les pièces (« Elle doit partir ») ne changent pas de personne. */
   var VX3 = { reprends: 'reprend', prends: 'prend', perds: 'perd', sors: 'sort', mets: 'met', 'défends': 'défend', peux: 'peut', as: 'a', avais: 'avait', gagnais: 'gagnait', perdais: 'perdait', prenais: 'prenait', fais: 'fait', dois: 'doit' };
-  var VX2 = { 'venait d\'': 'venais d\'', 'vient d\'': 'viens d\'', 'menaçait': 'menaçais', menace: 'menaces', joue: 'joues', 'avait mat': 'avais mat', 'a un mat': 'as un mat', 'doit d\'abord': 'dois d\'abord', 'doit s\'en occuper': 'dois t\'en occuper',
+  var VX2 = { 'a mat tout': 'as mat tout', 'a maintenant': 'as maintenant', 'attaque ton roi, en commençant': 'attaques son roi, en commençant', 'venait d\'': 'venais d\'', 'vient d\'': 'viens d\'', 'menaçait': 'menaçais', menace: 'menaces', joue: 'joues', 'avait mat': 'avais mat', 'a un mat': 'as un mat', 'doit d\'abord': 'dois d\'abord', 'doit s\'en occuper': 'dois t\'en occuper',
     'doit prendre': 'dois prendre', 'devait prendre': 'devais prendre', 'devait le protéger': 'devais le protéger', 'devait la protéger': 'devais la protéger' };
   function vx3(v) { return VX3[v] || v.replace(/s$/, ''); }
   var VXS = { ton: 'son', ta: 'sa', tes: 'ses', son: 'ton', sa: 'ta', ses: 'tes' }, VXP = { lui: 'te', te: 'lui' };
@@ -4076,14 +4267,16 @@ function initCore() {
     var V2 = '(reprends|prends|perds|sors|mets|défends|ouvres|installes|doubles|laisses|attaques|libères|casses|cloues|forces|bloques|avances|échanges|rapproches|gagnes|sauves|fais)';
     var B = '(^|[^A-Za-zÀ-ÿ\'])'; // début de mot (les lettres accentuées comptent)
     var out = [], keep = function (x) { out.push(x); return '\u0001' + (out.length - 1) + '\u0002'; }; // morceaux déjà traduits, mis de côté
-    t = t.replace(/([Qq])uoi qu'il fasse, il (perdait|perd)/g, function (x, q, v) { return keep(q + 'uoi que tu fasses, tu ' + (v === 'perd' ? 'perds' : 'perdais')); })
+    t = t.replace(/ il l'(échange|attire ailleurs), puis prend(?![a-zà-ÿ])/g, function (x, v) { return keep(' tu l\'' + (v === 'échange' ? 'échanges' : 'attires ailleurs') + ', puis prends'); }).replace(/ il l'attaque, (il|elle) doit partir/g, function (x, p) { return keep(' tu l\'attaques, ' + p + ' doit partir'); })
+      .replace(/ : il (le|la) prend, puis (le|la) /g, function (x, p, q) { return keep(' : tu ' + p + ' prends, puis ' + q + ' '); }).replace(/([Qq])uoi qu'il fasse(?=\.)/g, function (x, q) { return keep(q + 'uoi que tu fasses'); })
+      .replace(/([Qq])uoi qu'il fasse, il (perdait|perd)/g, function (x, q, v) { return keep(q + 'uoi que tu fasses, tu ' + (v === 'perd' ? 'perds' : 'perdais')); })
       .replace(/([Ss])'il (prenait|prend)(?![a-zà-ÿ])/g, function (x, c, v) { return keep(c + 'i tu ' + (v === 'prend' ? 'prends' : 'prenais')); })
       .replace(new RegExp(B + '([Ii])l joue ([^.]*?) et (menace|vient)', 'g'), function (x, b, c, mv, v) { return b + keep(up(c, 'tu') + ' joues ' + mv + ' et ' + (v === 'menace' ? 'menaces' : 'viens')); })
       .replace(new RegExp(B + '([Ii])l (' + Object.keys(VX2).join('|') + ')', 'g'), function (x, b, c, v) { return b + keep(up(c, 'tu') + ' ' + VX2[v]); })
       .replace(new RegExp(B + '([Tt])u te fais', 'g'), function (x, b, c) { return b + keep(up(c, 'il') + ' se fait'); }).replace(/ et te fais/g, function () { return keep(' et se fait'); })
       .replace(new RegExp(B + '([Tt])u ((?:(?:le|la|lui|te|ne|y) |[ln]\')*)([a-zà-ÿ]+)', 'g'), function (x, b, c, p, v) { return b + keep(up(c, 'il') + ' ' + p.replace(/lui |te /g, function (z) { return VXP[z.trim()] + ' '; }) + vx3(v)); })
       .replace(new RegExp(' et ((?:lui |te |le |la |l\')?)' + V2 + '(?![a-zà-ÿ])', 'g'), function (x, p, v) { return keep(' et ' + p.replace(/lui |te /, function (z) { return VXP[z.trim()] + ' '; }) + vx3(v)); })
-      .replace(new RegExp(B + '(lui|te) (?=[a-zà-ÿ])', 'g'), function (x, b, p) { return b + keep(VXP[p] + ' '); }).replace(/ t'(?=enl)/g, function () { return keep(' lui '); })
+      .replace(new RegExp(B + '(lui|te) (?=[a-zà-ÿ])', 'g'), function (x, b, p) { return b + keep(VXP[p] + ' '); }).replace(/ t'(?=enl|isole)/g, function () { return keep(' lui '); })
       .replace(new RegExp(B + '([Tt]on|[Tt]a|[Tt]es|[Ss]on|[Ss]a|[Ss]es)(?![A-Za-zÀ-ÿ])', 'g'), function (x, b, w) { return b + up(w, VXS[w.toLowerCase()]); });
     for (var g = 0; g < 3 && /\u0001/.test(t); g++) t = t.replace(/\u0001(\d+)\u0002/g, function (x, n) { return out[+n]; });
     return t;
@@ -4092,7 +4285,7 @@ function initCore() {
 
   return {
     CLASSES: CLASSES, LABEL: LABEL, PLURAL: PLURAL, SHORT: SHORT, VAL: VAL, MATE: MATE,
-    fromUci: fromUci, isMate: isMate, mateIn: mateIn, kFor: kFor, ep: ep, winPct: winPct, barPct: barPct, fmtEval: fmtEval,
+    premier: premier, fromUci: fromUci, isMate: isMate, mateIn: mateIn, kFor: kFor, ep: ep, winPct: winPct, barPct: barPct, fmtEval: fmtEval,
     uciObj: uciObj, epd: epd, posKey: posKey, cyrb53: cyrb53, makeBook: makeBook, frOpening: frOpening,
     classify: classify, accuracies: accuracies, accCC: accCC, usualCC: usualCC, shownAcc: shownAcc, perfElo: perfElo, perfFrom: perfFrom, lostShare: lostShare, summarize: summarize, coachText: coachText, lineMoves: lineMoves, numbered: numbered,
     uciToSan: uciToSan, sacrifice: sacrifice, whiteV: whiteV, majorsMinors: majorsMinors,
@@ -4479,8 +4672,8 @@ function whyNow(i) { // le coup affiché : ses questions passent devant celles d
 }
 function whyShow(i) { // la réponse est là : le texte affiché est refait s'il change
   if (S.retry && S.retry.cts) delete S.retry.cts[i];
-  if (S.mode === 'review' && S.ply - 1 === i) { const el = $('#coach .ctext'), ct = RC.coachText(S.ctx, S.cls, i, fsan); if (el && ct && !hiddenAns(i) && (el.dataset.t !== ct.text || el.dataset.n !== (ct.note ? ct.note.t : ''))) renderCoach(); }
-  const km = document.querySelector('#p-sum .kmgo[data-i="' + i + '"] .kmt'); if (km) km.innerHTML = escP(RC.coachText(S.ctx, S.cls, i, fsan).text);
+  if (S.mode === 'review' && S.ply - 1 === i) { const el = $('#coach .ctext'), ct = ctOf(i); if (el && ct && !hiddenAns(i)) { if (el.dataset.t !== ct.text || el.dataset.n !== (ct.note ? ct.note.t : '')) renderCoach(); setShapes(); } }
+  const km = document.querySelector('#p-sum .kmgo[data-i="' + i + '"] .kmt'); if (km) km.innerHTML = escP(RC.coachText(S.ctx, S.cls, i, fsan).full);
 }
 let whyS = null;
 function whySave(now) { // au plus une écriture toutes les 3 s
@@ -4559,11 +4752,11 @@ async function deepInner(token) {
 }
 
 /* ---------- vue courante ---------- */
-function curPly() { return S.mode === 'var' ? S.vr.base : S.mode === 'retry' ? S.retry.list[S.retry.k] : S.ply; }
+function curPly() { return S.mode === 'var' ? (S.vr.demo && !S.vr.calc ? S.ply : S.vr.base) : S.mode === 'retry' ? S.retry.list[S.retry.k] : S.ply; }
 function view() {
   const g = S.game;
   if (S.mode === 'calc') { const c = S.calc, m = c.idx > 0 ? c.moves[c.idx - 1] : (c.base > 0 ? g.moves[c.base - 1] : null); return { fen: c.fens[c.idx], last: m, movable: c.phase === 'think' }; }
-  if (S.mode === 'var') { const v = S.vr, m = v.idx > 0 ? v.moves[v.idx - 1] : (v.base > 0 ? g.moves[v.base - 1] : null); return { fen: v.fens[v.idx], last: m, movable: true }; }
+  if (S.mode === 'var') { const v = S.vr, m = v.idx > 0 ? v.moves[v.idx - 1] : v.last0 || (v.base > 0 ? g.moves[v.base - 1] : null); return { fen: v.fens[v.idx], last: m, movable: true }; }
   if (S.mode === 'retry') { const R = S.retry, i = R.list[R.k], m = R.attempt || (i > 0 ? g.moves[i - 1] : null); return { fen: R.attempt ? R.attempt.after : g.fens[i], last: m, movable: R.status === 'wait' || (R.status === 'ko' && !R.attempt) }; }
   return { fen: g.fens[S.ply], last: S.ply > 0 ? g.moves[S.ply - 1] : null, movable: true };
 }
@@ -4573,7 +4766,9 @@ function shapes() {
     const i = S.ply - 1, r = i >= 0 ? S.cls[i] : null;
     if (r) {
       out.push({ orig: g.moves[i].to, customSvg: { html: boardBadge(r.cls) } });
-      if ((S.showBest || BADCLS.has(r.cls)) && r.bestUci && r.bestUci !== g.moves[i].lan && !hiddenAns(i)) out.push({ orig: r.bestUci.slice(0, 2), dest: r.bestUci.slice(2, 4), brush: 'best' });
+      if (r.bestUci && r.bestUci !== g.moves[i].lan && !hiddenAns(i)) { // v61 : une erreur montre ce que dit la phrase
+        if (BADCLS.has(r.cls)) out.push(...marks(ctOf(i), g.moves[i], r, S.ctx.me)); else if (S.showBest) out.push({ orig: r.bestUci.slice(0, 2), dest: r.bestUci.slice(2, 4), brush: 'best' });
+      }
     }
   } else if (S.mode === 'calc') {
     const c = S.calc;
@@ -4581,7 +4776,7 @@ function shapes() {
       const k = c.idx - 1, r = k >= 0 ? c.cls[k] : null, e0 = c.evals[0];
       if (r) {
         out.push({ orig: c.moves[k].to, customSvg: { html: boardBadge(r.cls) } });
-        if (BADCLS.has(r.cls) && r.bestUci && r.bestUci !== c.moves[k].lan) out.push({ orig: r.bestUci.slice(0, 2), dest: r.bestUci.slice(2, 4), brush: 'best' });
+        if (BADCLS.has(r.cls) && r.bestUci && r.bestUci !== c.moves[k].lan) out.push(...(c.moves[k].color === c.me ? marks(RC.coachText(c.ctx, c.cls, k, fsan), c.moves[k], r, c.me) : marks(null, c.moves[k], r, null)));
       } else if (k < 0 && e0 && e0.best) out.push({ orig: e0.best.slice(0, 2), dest: e0.best.slice(2, 4), brush: 'best' });
     }
   } else if (S.mode === 'var') {
@@ -4601,7 +4796,7 @@ function initBoard() {
     coordinates: true, animation: { enabled: true, duration: 170 }, highlight: { lastMove: true, check: true },
     movable: { free: false, showDests: !!set.dests, events: { after: onUserMove } }, premovable: { enabled: false },
     draggable: { enabled: true, showGhost: true },
-    drawable: { enabled: true, visible: true, brushes: { best: { key: 'bst', color: '#81b64c', opacity: 0.85, lineWidth: 11 }, eng: { key: 'eng', color: '#6a3df0', opacity: 0.7, lineWidth: 10 }, hint: { key: 'hnt', color: '#6a3df0', opacity: 0.95, lineWidth: 9 } } }
+    drawable: { enabled: true, visible: true, brushes: { best: { key: 'bst', color: '#81b64c', opacity: 0.85, lineWidth: 11 }, his: { key: 'his', color: '#d62718', opacity: 0.9, lineWidth: 11 }, eng: { key: 'eng', color: '#6a3df0', opacity: 0.7, lineWidth: 10 }, hint: { key: 'hnt', color: '#6a3df0', opacity: 0.95, lineWidth: 9 } } }
   });
 }
 function renderBoard() {
@@ -4616,9 +4811,14 @@ function setShapes() { if (!cg) return; if (hiddenBoard()) { S.shapesDirty = tru
 function viewWhiteV() {
   const g = S.game;
   if (S.mode === 'calc') { const c = S.calc, e = c.phase === 'result' ? c.evals[c.idx] : null; return e ? (c.fens[c.idx].split(' ')[1] === 'w' ? e.v : -e.v) : null; }
+  if (demoOn()) return S.vr.demo.v; // une suite du moteur : l'évaluation ne change pas
   if (S.mode === 'var') { const L = S.live; if (L && L.lines[0] && L.fen === view().fen) return new Chess(L.fen).turn() === 'w' ? L.lines[0].v : -L.lines[0].v; return S.vr.idx === 0 ? RC.whiteV(S.evals, S.vr.base, g.startWhite) : null; }
   return RC.whiteV(S.evals, curPly(), g.startWhite);
 }
+function barTxt(v) { // la barre fait 20 px : sans signe (le côté du chiffre le dit déjà), sans décimale à partir de 10
+  return v == null ? '' : RC.isMate(v) || Math.abs(v) < 995 ? RC.fmtEval(v).replace(/^[+-]/, '') : String(Math.round(Math.abs(v) / 100));
+}
+function barSet(el, v) { const t = barTxt(v); el.textContent = t; el.classList.toggle('pt', t.length > 2 && t[0] === 'M'); } // « M12 » : un peu plus petit, pour tenir
 function renderEvalBar() {
   let v = viewWhiteV();
   if (v == null && S.mode === 'var') v = S.lastBarV; else S.lastBarV = v;
@@ -4627,7 +4827,7 @@ function renderEvalBar() {
   el.classList.toggle('off', calcThinking());
   el.classList.toggle('flip', S.orient === 'black');
   el.classList.toggle('bl', v != null && v < 0);
-  $('#evtxt').textContent = v == null ? '' : RC.fmtEval(v).replace(/^\+/, '');
+  barSet($('#evtxt'), v);
   el.setAttribute('aria-label', "Barre d'évaluation : " + (v == null ? 'inconnue' : RC.fmtEval(v)));
 }
 function clockAt(color) {
@@ -4834,7 +5034,7 @@ function momentsHtml() {
   return h + list.map(i => {
     const m = g.moves[i], r = S.cls[i], bad = KM_BAD.includes(r.cls), ct = RC.coachText(S.ctx, S.cls, i, fsan);
     return '<div class="kmi k-' + r.cls + (S.kmSeen.has(i) ? ' seen' : '') + '" style="--cc:' + COLORS[r.cls] + '"><button class="kmgo" data-act="km" data-i="' + i + '" title="Voir ce coup dans la partie">' + badge(r.cls, 34) + '<span class="kmb"><span class="kmh"><b>' + esc(mLabel(m)) + '</b><span class="kml">' + esc(RC.LABEL[r.cls]) + '</span>' +
-      (i === S.sum.turning ? '<span class="kmtag">Tournant</span>' : '') + '<span class="kmev">de ' + esc(RC.fmtEval(sideV(m, r.vBest))) + ' à ' + esc(RC.fmtEval(sideV(m, r.vAfter))) + '</span><span class="kmok" title="Moment vu">✓</span></span><span class="kmt">' + escP(ct.text) + '</span></span></button>' +
+      (i === S.sum.turning ? '<span class="kmtag">Tournant</span>' : '') + '<span class="kmev">de ' + esc(RC.fmtEval(sideV(m, r.vBest))) + ' à ' + esc(RC.fmtEval(sideV(m, r.vAfter))) + '</span><span class="kmok" title="Moment vu">✓</span></span><span class="kmt">' + escP(ct.full) + '</span></span></button>' +
       (bad ? '<div class="kmact"><button class="btn sm" data-act="kmretry" data-i="' + i + '">Réessayer</button></div>' : '') + '</div>';
   }).join('') + lessonHtml() + '</div>';
 }
@@ -4955,30 +5155,82 @@ function renderCoach() {
   if (i < 0) { setCoach(box, '<div class="coach"><div class="ct">Position de départ</div><p class="ctext">' + esc((S.sum && S.sum.opening ? 'Ouverture jouée : ' + RC.frOpening(S.sum.opening[1]) + '. ' : '') + 'Avance avec la flèche, le clavier ou un clic sur un coup.') + '</p><div class="cbtns">' + side('', calcIt) + '</div></div>'); return; }
   const r = S.cls[i], m = g.moves[i];
   if (!r) { setCoach(box, '<div class="coach"><div class="ct">' + esc(mLabel(m)) + '</div><p class="ctext">Analyse de ce coup en cours...</p><div class="cbtns">' + side('', calcIt) + '</div></div>'); return; }
-  const ct = RC.coachText(S.ctx, S.cls, i, fsan), ev = RC.fmtEval(RC.whiteV(S.evals, i + 1, g.startWhite));
+  const ct = ctOf(i), ev = RC.fmtEval(RC.whiteV(S.evals, i + 1, g.startWhite)), mine = !S.ctx.me || m.color === S.ctx.me;
   const canRetry = (BADCLS.has(r.cls) && retryList(m.color).includes(i)) || seekable(i);
   const kmL = keyMoments(meColor()), kmk = kmL.indexOf(i);
   if (kmk >= 0) kmMark(i, kmL);
-  const kmNav = kmk < 0 ? '' : '<div class="kmnav"><span>Moment clé ' + (kmk + 1) + ' sur ' + kmL.length + '</span><span class="kmbtns"><button class="btn sm" data-act="kmprev"' + (kmk > 0 ? '' : ' disabled') + '>Précédent</button><button class="btn sm" data-act="kmnext"' + (kmk < kmL.length - 1 ? '' : ' disabled') + '>Suivant</button></span></div>';
+  const kmNav = kmk < 0 ? '' : '<div class="kmnav"><span><span class="kmo">Moment clé </span>' + (kmk + 1) + ' sur ' + kmL.length + '</span><span class="kmbtns"><button class="btn sm" data-act="kmprev"' + (kmk > 0 ? '' : ' disabled') + '>Précédent</button><button class="btn sm" data-act="kmnext"' + (kmk < kmL.length - 1 ? '' : ' disabled') + '>Suivant</button></span></div>';
   const cc = ' style="--cc:' + COLORS[r.cls] + '"';
   if (hiddenAns(i)) { // Cherche mieux : le coup est correct, la réponse attend que le joueur la cherche
     setCoach(box, '<div class="coach seek"' + cc + '>' + kmNav + head(r.cls, mLabel(m), ev) +
       '<p class="ctext">' + esc((r.cls === 'good' ? 'Il y avait plus précis.' : 'Il y avait mieux.') + ' Cherche-le.') + '</p>' + chancesHtml(m, r, true) +
-      '<div class="cbtns"><button class="btn sm pri" data-act="seek">Chercher</button><button class="btn sm" data-act="reveal">Voir la réponse</button>' + side('', calcIt) + '</div></div>');
+      '<div class="cbtns cg2"><button class="btn sm pri" data-act="seek">Chercher</button><button class="btn sm" data-act="reveal">Voir la réponse</button>' + side('', calcIt) + '</div></div>');
     return;
   }
-  let btn = '';
+  let btn = '', two = BADCLS.has(r.cls) && !r.isTop && !r.mates; // une erreur : ce qui t'arrive et le bon coup, puis réessayer
+  if (two && ct.his) btn += '<button class="btn sm" data-act="dhis" title="Jouer sur l\'échiquier ce qui se passe après ' + esc(fsan(m.san)) + '">' + lab2(hisLab(mine, true), hisLab(mine)) + '</button>';
+  if (two && ct.good) btn += '<button class="btn sm" data-act="dgood" title="Jouer le meilleur coup sur l\'échiquier, à la place de ' + esc(fsan(m.san)) + '">' + lab2('Voir le bon coup', 'Le bon coup') + '</button>';
   if (canRetry) btn += '<button class="btn sm pri" data-act="retryone">Réessayer</button>';
-  if (ct.bestLine && r.cls !== 'book' && !r.mates) btn += '<button class="btn sm" data-act="line" title="' + (r.isTop ? 'La suite prévue' : 'La meilleure suite') + ', coup par coup sur l\'échiquier">Voir la suite</button>';
+  if (!two && ct.bestLine && r.cls !== 'book' && !r.mates && (!r.isTop || ct.his)) btn += '<button class="btn sm" data-act="' + (r.isTop ? 'dnext' : 'dgood') + '" title="' + (r.isTop ? 'La suite prévue' : 'La meilleure suite') + ', jouée sur l\'échiquier">Voir la suite</button>';
   const sb = (S.showBest ? 'Masquer ' : 'Montrer ') + fsan(r.bestSan || '');
   const eye = !r.isTop && r.bestSan && !BADCLS.has(r.cls) ? '<button class="btn sm ib' + (S.showBest ? ' on' : '') + '" data-act="best" aria-pressed="' + (S.showBest ? 'true' : 'false') + '" aria-label="' + esc(sb) + '" title="' + esc(sb + ' sur l\'échiquier') + '">' + EYE + '</button>' : '';
   btn += side(eye, calcIt);
   whyNow(i);
   setCoach(box, '<div class="coach"' + cc + '>' + kmNav + head(r.cls, mLabel(m), ev) + '<p class="ctext" data-t="' + esc(ct.text) + '" data-n="' + esc(ct.note ? ct.note.t : '') + '">' + escP(ct.text) + '</p>' +
-    (ct.note ? '<p class="cline cnote">' + (ct.note.k === 'regle' ? '<b>À retenir</b> : ' : '') + esc(ct.note.t) + '</p>' : '') + whyHtml(m, r, ct) + '<div class="cbtns">' + btn + '</div></div>');
+    (ct.note ? '<p class="cline cnote">' + (ct.note.k === 'regle' ? '<b>À retenir</b> : ' : '') + esc(ct.note.t) + '</p>' : '') + whyHtml(m, r, ct) + '<div class="cbtns' + (two ? ' cg2' : '') + '">' + btn + '</div></div>');
+}
+/* ---------- v61 : « Voir sa réponse », « Voir le bon coup », « Voir la suite » ----------
+   La suite se joue seule sur l'échiquier, un coup par seconde, pendant que la phrase reste à côté : elle s'arrête au coup qui montre l'idée.
+   Flèches du clavier, clic sur un coup ou « Rejouer » pour la revoir ; la flèche droite continue dans la suite du moteur. */
+const DEMO_MS = 1000;
+let demoT = null;
+function demoStop() { clearTimeout(demoT); demoT = null; }
+function demoOn() { return S.mode === 'var' && S.vr && S.vr.demo ? S.vr.demo : null; }
+function demoMark() { // le coup montré, dans la ligne (sans réécrire la fiche : un clic en cours ne se perd pas)
+  const v = S.vr; document.querySelectorAll('#coach .vline [data-vi]').forEach(b => { const on = +b.dataset.vi === v.idx; b.classList.toggle('on', on); if (on) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
+}
+function demoRun() {
+  const v = S.vr; demoStop();
+  const go = () => {
+    demoT = null; if (S.vr !== v || !demoOn() || v.idx >= v.demo.n || hiddenBoard()) return;
+    v.idx++; blip(!!v.moves[v.idx - 1].captured); renderBoard(); demoMark(); demoT = setTimeout(go, DEMO_MS);
+  };
+  demoT = setTimeout(go, 450);
+}
+// ce que le coach montre pour un coup : ta couleur en vert, celle de l'adversaire en rouge. Sans marque à lui, la flèche du meilleur coup.
+function marks(ct, m, r, me) {
+  const h = ct && (ct.main === 'h' ? ct.his : ct.good), mine = !me || m.color === me, sh = h && h.sh.length ? h.sh : r.bestUci ? [{ o: r.bestUci.slice(0, 2), d: r.bestUci.slice(2, 4), s: 'm' }] : [];
+  return sh.map(x => Object.assign({ orig: x.o, brush: (x.s === 'm') === mine ? 'best' : 'his' }, x.d ? { dest: x.d } : {}));
+}
+function ctOf(i) { // la phrase du coup affiché, une fois par état (réponses du moteur, notation)
+  const Q = S.q && S.q[i], k = [i, S.key, S.cls[i] && S.cls[i].cls, set.notation, Q ? Object.keys(Q).join('') : '', S.lesson ? S.lesson.i : '', S.ctx && S.ctx.me].join('|');
+  if (!S.ctc || S.ctc.k !== k || S.ctc.r !== S.cls[i]) S.ctc = { k, r: S.cls[i], ct: RC.coachText(S.ctx, S.cls, i, fsan) };
+  return S.ctc.ct;
+}
+// kind : 'his' la réponse après le coup joué, 'good' le meilleur coup à sa place, 'next' la suite d'un bon coup. c : un verdict du calcul à l'aveugle
+function demo(kind, c) {
+  const i = c ? 0 : S.ply - 1, fens = c ? c.fens : S.game.fens, evs = c ? c.evals : S.evals, m = c ? c.moves[0] : S.game.moves[i], r = (c ? c.cls : S.cls)[i], me = c ? c.me : S.ctx.me;
+  const ct = r && RC.coachText(c ? c.ctx : S.ctx, c ? c.cls : S.cls, i, fsan); if (!ct) return;
+  const j = kind === 'good' ? i : i + 1, ev = evs[j], h = kind === 'good' ? ct.good : ct.his, ms = ev && ev.pv ? RC.lineMoves(fens[j], ev.pv, 12) : []; if (!ms.length) return;
+  stopLive(); engine.drop(x => x.calc); demoStop();
+  S.mode = 'var'; S.retry = null; S.calc = null;
+  S.vr = { base: (c ? c.base : 0) + j, fens: [fens[j]].concat(ms.map(x => x.after)), moves: ms, idx: 0, calc: c || null, last0: c && j ? m : null,
+    demo: { kind, m, cls: r.cls, mine: !me || m.color === me, both: BADCLS.has(r.cls) && !r.isTop && !!ct.his && !!ct.good, n: Math.min(ms.length, h ? h.n : 1), t: h ? h.t : '', v: fens[j].split(' ')[1] === 'w' ? ev.v : -ev.v } };
+  if (S.tab !== 'moves') switchTab('moves');
+  renderView(); $('#p-moves').scrollTop = 0; demoRun();
+}
+const lab2 = (long, court) => '<span class="bl">' + long + '</span><span class="bs" aria-hidden="true">' + court + '</span>'; // court : panneau étroit
+const hisLab = (mine, voir) => (voir ? 'Voir ' + (mine ? 'sa' : 'ta') : mine ? 'Sa' : 'Ta') + ' réponse';
+function demoHtml() {
+  const v = S.vr, d = v.demo, n = Math.min(v.moves.length, Math.max(d.n, v.idx)), good = d.kind === 'good';
+  const line = v.moves.slice(0, n).map((m, k) => '<span class="nb">' + ((m.color === 'w' || k === 0) ? '<span class="note">' + moveNo(m) + (m.color === 'w' ? '.' : '...') + '</span> ' : '') + '<button data-vi="' + (k + 1) + '"' + (v.idx === k + 1 ? ' class="on" aria-current="step"' : '') + '>' + esc(fsan(m.san)) + '</button></span>').join(' ');
+  return '<div class="coach demo"><div class="kmnav"><span>' + (good ? 'À la place de ' : 'Après ') + esc(mLabel(d.m)) + '</span><span class="kmbtns"><button class="btn sm" data-act="back">' + (v.calc ? 'Retour au verdict' : 'Retour') + '</button></span></div>' +
+    '<div class="ct">' + (good ? (BADCLS.has(d.cls) ? 'Le bon coup' : 'Le meilleur coup') : d.kind === 'next' ? 'La suite' : hisLab(d.mine)) + '</div>' +
+    '<p class="ctext">' + escP(d.t || (good ? 'Le meilleur coup du moteur. Rien de simple à retenir.' : d.mine ? 'La meilleure réponse de ton adversaire.' : 'Ta meilleure réponse.')) + '</p><div class="vline">' + line + '</div>' +
+    '<div class="cbtns cg2"><button class="btn sm" data-act="dreplay">Rejouer</button>' + (d.both ? '<button class="btn sm" data-act="' + (good ? 'dhis' : 'dgood') + '">' + (good ? lab2(hisLab(d.mine, true), hisLab(d.mine)) : lab2('Voir le bon coup', 'Le bon coup')) + '</button>' : '') + '</div></div>';
 }
 function varHtml() {
-  const v = S.vr, g = S.game, L = S.live;
+  const v = S.vr, g = S.game, L = S.live; if (v.demo) return demoHtml();
   let h = '<div class="banner"><span>Analyse avec le coach, après ' + esc(v.base > 0 ? mLabel(g.moves[v.base - 1]) : 'la position de départ') + '</span><button class="btn sm" data-act="back">' + (v.calc ? 'Retour au verdict' : 'Retour à la partie') + '</button></div>';
   h += '<div class="vline">' + (v.moves.length ? v.moves.map((m, k) => ((m.color === 'w' || k === 0) ? '<span class="note">' + moveNo(m) + (m.color === 'w' ? '.' : '...') + '</span> ' : '') + '<button data-vi="' + (k + 1) + '" class="' + (v.idx === k + 1 ? 'on' : '') + '">' + (m.judge && m.judge.cls ? badge(m.judge.cls, 14) : '') + esc(fsan(m.san)) + '</button>').join(' ') : '') + '</div>';
   const cm = v.idx > 0 ? v.moves[v.idx - 1] : null, J = cm && cm.judge;
@@ -5009,7 +5261,7 @@ function retryHtml() {
   else if (R.status === 'shown') msg = 'La solution était ' + fsan(r.bestSan) + '.';
   const fin = R.status === 'ok' || R.status === 'shown', maxLv = retryPieceLv(R);
   const hintTxt = !fin && R.hintLv >= 1 && ct && ct.hint ? '<p class="cline chint"><b>Indice</b> ' + esc(ct.hint) + (R.hintLv >= 2 ? ' La pièce à jouer est en surbrillance.' : '') + '</p>' : !fin && R.hintLv >= maxLv ? '<p class="cline chint"><b>Indice</b> La pièce à jouer est en surbrillance.</p>' : '';
-  const why = fin && ct ? '<p class="ctext cwhy"><b>' + esc(fsan(m.san)) + ' dans la partie.</b> ' + escP(ct.text) + '</p>' + whyHtml(m, r, ct) : '';
+  const why = fin && ct && ct.main === 'h' && ct.good && ct.good.t ? '<p class="ctext cwhy">' + escP(ct.good.t) + '</p><p class="cline"><b>' + esc(fsan(m.san)) + ' dans la partie.</b> ' + escP(ct.text) + '</p>' + whyHtml(m, r, ct) : fin && ct ? '<p class="ctext cwhy"><b>' + esc(fsan(m.san)) + ' dans la partie.</b> ' + escP(ct.text) + '</p>' + whyHtml(m, r, ct) : '';
   return '<div class="banner"><span>' + (better ? 'Chercher mieux' : 'Réessayer') + ' : ' + (R.k + 1) + ' sur ' + R.list.length + ', ' + R.found + ' trouvé' + (R.found > 1 ? 's' : '') + '</span><button class="btn sm" data-act="rquit">Quitter</button></div>' +
     '<div class="coach"><div class="ch">' + badge(R.status === 'ok' ? (R.verdict || 'best') : r.cls, 38) + '<div><div class="ct">' + esc(mLabel(m)) + '</div><div class="cev">Position avant le coup joué</div></div></div><p class="ctext">' + esc(msg) + '</p>' + hintTxt + why + '<div class="cbtns">' +
     (fin ? '' : (R.hintLv < maxLv ? '<button class="btn sm" data-act="rhint">' + (R.hintLv ? 'Autre indice' : 'Indice') + '</button>' : '') + '<button class="btn sm" data-act="rshow">' + (better ? 'Voir la réponse' : 'Solution') + '</button>') +
@@ -5053,7 +5305,7 @@ function renderView() { renderBoard(); renderEvalBar(); renderPlayers(); drawGra
 function renderAll() { if (!S.game) return; renderMeta(); renderView(); renderSummary(); }
 
 /* ---------- navigation ---------- */
-function exitModes() { if (S.mode !== 'review') { stopLive(); engine.drop(j => j.calc); S.mode = 'review'; S.vr = null; S.retry = null; S.calc = null; } }
+function exitModes() { demoStop(); if (S.mode !== 'review') { stopLive(); engine.drop(j => j.calc); S.mode = 'review'; S.vr = null; S.retry = null; S.calc = null; } }
 function setPly(p) {
   if (!S.game) return;
   const n = S.game.moves.length; p = Math.max(0, Math.min(n, p));
@@ -5065,7 +5317,7 @@ function setPly(p) {
 function step(d) {
   if (!S.game) return;
   if (S.tab === 'sum') switchTab('moves');
-  if (S.mode === 'var') { const v = S.vr, ni = v.idx + d; if (ni < 0) { setPly(v.base); return; } if (ni > v.moves.length) return; v.idx = ni; if (d > 0) blip(!!v.moves[ni - 1].captured); afterVar(); return; }
+  if (S.mode === 'var') { const v = S.vr, ni = v.idx + d; demoStop(); if (ni < 0) { setPly(v.demo && !v.calc ? S.ply : v.base); return; } if (ni > v.moves.length) return; v.idx = ni; if (d > 0) blip(!!v.moves[ni - 1].captured); afterVar(); return; }
   if (S.mode === 'calc') { const c = S.calc, ni = Math.max(0, Math.min(c.moves.length, c.idx + d)); if (ni !== c.idx) { c.idx = ni; if (d > 0) blip(!!c.moves[ni - 1].captured); renderView(); } return; }
   if (S.mode === 'retry') return;
   setPly(S.ply + d);
@@ -5090,11 +5342,11 @@ function startLive(fen) {
     .then(() => { if (S.live === L) { L.done = true; liveRender(); } });
 }
 function stopLive() { const L = S.live; S.live = null; engine.drop(j => j.live); if (L && !L.done && engine.cur && engine.cur.live) engine.stop(); }
-function afterVar() { renderView(); startLive(view().fen); }
+function afterVar() { renderView(); if (!demoOn()) startLive(view().fen); }
 function enterVar(base, moves, idx, calc) { stopLive(); engine.drop(j => j.calc); S.mode = 'var'; S.retry = null; S.calc = null; S.vr = { base, fens: [S.game.fens[base]].concat(moves.map(m => m.after)), moves, idx, calc: calc || null }; if (S.tab !== 'moves') switchTab('moves'); afterVar(); }
 function pushVar(mv) {
   if (S.mode !== 'var') { S.mode = 'var'; S.vr = { base: S.ply, fens: [S.game.fens[S.ply]], moves: [], idx: 0 }; }
-  const v = S.vr;
+  const v = S.vr; if (v.demo) { demoStop(); v.demo = null; } // un coup à toi : l'analyse avec le coach prend la suite
   if (v.idx < v.moves.length && v.moves[v.idx].lan === mv.lan) { v.idx++; afterVar(); return; }
   v.moves = v.moves.slice(0, v.idx); v.fens = v.fens.slice(0, v.idx + 1);
   v.moves.push(mv); v.fens.push(mv.after); v.idx++;
@@ -5195,7 +5447,7 @@ async function calcReveal() {
 function calcNote(c, k, fmt) { // pourquoi ce coup de la ligne est bon ou mauvais
   fmt = fmt || fsan;
   const m = c.moves[k], r = c.cls[k]; if (!r) return '';
-  if (m.color === c.me) return RC.coachText(c.ctx, c.cls, k, fmt).text;
+  if (m.color === c.me) return RC.coachText(c.ctx, c.cls, k, fmt).full;
   const best = r.bestSan ? fmt(r.bestSan) : '';
   if (r.mates) return 'Échec et mat pour l\'adversaire.';
   if (r.forced) return 'Seul coup légal pour l\'adversaire.';
@@ -5238,7 +5490,8 @@ function calcHtml() {
       '<div class="cl">' + c.moves.map((m, k) => '<button class="clr' + (c.idx === k + 1 ? ' on' : '') + '" data-ci="' + (k + 1) + '">' + badge(c.cls[k].cls, 20) + '<b>' + esc(mLabel(m)) + (m.color === c.me ? '' : ' <i>adversaire</i>') + '</b><span>' + (k === V.k ? escP(calcNote(c, k)) : esc(calcNote(c, k).split('\n')[0])) + '</span></button>').join('') + '</div>';
   }
   if (c.base < g.moves.length) { const gm = g.moves[c.base], gr = S.cls[c.base]; h += '<p class="cline"><b>Dans la partie</b> ' + esc(gm.lan === m0.lan ? 'le même ' + (n > 1 ? 'premier ' : '') + 'coup.' : mLabel(gm) + (gr ? ' (' + RC.LABEL[gr.cls].toLowerCase() + ').' : '.')) + '</p>'; }
-  h += '<div class="cbtns">' + (e0.pv && e0.pv.length && !r0.mates ? '<button class="btn sm" data-act="cline" title="La meilleure suite, coup par coup sur l\'échiquier">Voir la suite</button>' : '') + '<button class="btn sm" data-act="creset">Recommencer</button>' +
+  const faux = n === 1 && BADCLS.has(r0.cls) && !r0.isTop && !r0.mates && m0.color === c.me; // un seul coup, et c'est une erreur : la fiche de la revue
+  h += '<div class="cbtns' + (faux ? ' cg2' : '') + '">' + (faux ? '<button class="btn sm" data-act="dhis">' + lab2(hisLab(true, true), hisLab(true)) + '</button><button class="btn sm" data-act="dgood">' + lab2('Voir le bon coup', 'Le bon coup') + '</button>' : e0.pv && e0.pv.length && !r0.mates ? '<button class="btn sm" data-act="' + (r0.isTop && e0.pv.length > 1 && c.evals[1] && c.evals[1].pv && c.evals[1].pv.length ? 'dnext' : 'dgood') + '" title="La meilleure suite, jouée sur l\'échiquier">Voir la suite</button>' : '') + '<button class="btn sm" data-act="creset">Recommencer</button>' +
     '<span class="cside">' + moreMenu(mItem('cexplore', 'Avec le coach', '', 'Analyser ta ligne avec le coach') + mItem('maia', 'Contre Maia', '', 'Jouer la suite contre Maia'), 'Continuer cette position : coach, Maia', 'Continuer') + '</span></div></div>';
   return h;
 }
@@ -5336,7 +5589,7 @@ function aiMovePrompt(i) {
     'Évaluation après le coup joué (point de vue des Blancs) : ' + RC.fmtEval(sideV(m, r.vAfter)),
     r.bestSan ? 'Meilleur coup selon Stockfish : ' + frsan(r.bestSan) + ', évaluation ' + RC.fmtEval(sideV(m, r.vBest)) + (sameVal(r) && !r.isTop ? ' ; écart négligeable : les deux coups se valent, ce n\'est pas une faute' : '') : '',
     ct.bestLine ? 'Meilleure suite : ' + ct.bestLine : '', ct.reply ? 'Suite probable après le coup joué : ' + ct.reply : '',
-    'Diagnostic automatique : ' + ct.text].filter(Boolean).join('\n');
+    'Diagnostic automatique : ' + ct.full].filter(Boolean).join('\n');
 }
 function aiSumPrompt() {
   const g = S.game, sum = S.sum, h = g.headers, me = whoName(), meC = me && (h.White || '').toLowerCase() === me ? 'w' : me && (h.Black || '').toLowerCase() === me ? 'b' : null;
@@ -5514,11 +5767,12 @@ function initSettings() {
 }
 
 /* ---------- événements ---------- */
+function focusAct(...L) { const e = L.map(x => $('#coach [data-act=' + x + ']')).find(Boolean); if (e) e.focus({ preventScroll: true }); }
 function bindUI() {
-  $('#nFirst').onclick = () => { if (S.mode === 'calc') { S.calc.idx = 0; renderView(); } else if (S.mode === 'var') setPly(S.vr.base); else if (S.mode !== 'retry') { if (S.tab === 'sum') switchTab('moves'); setPly(0); } };
+  $('#nFirst').onclick = () => { if (S.mode === 'calc') { S.calc.idx = 0; renderView(); } else if (demoOn()) { demoStop(); S.vr.idx = 0; afterVar(); } else if (S.mode === 'var') setPly(S.vr.base); else if (S.mode !== 'retry') { if (S.tab === 'sum') switchTab('moves'); setPly(0); } };
   $('#nPrev').onclick = () => step(-1);
   $('#nNext').onclick = () => step(1);
-  $('#nLast').onclick = () => { if (S.mode === 'calc') { S.calc.idx = S.calc.moves.length; renderView(); } else if (S.mode === 'var') { S.vr.idx = S.vr.moves.length; afterVar(); } else if (S.mode !== 'retry') { if (S.tab === 'sum') switchTab('moves'); setPly(S.game.moves.length); } };
+  $('#nLast').onclick = () => { if (S.mode === 'calc') { S.calc.idx = S.calc.moves.length; renderView(); } else if (S.mode === 'var') { demoStop(); S.vr.idx = demoOn() ? S.vr.demo.n : S.vr.moves.length; afterVar(); } else if (S.mode !== 'retry') { if (S.tab === 'sum') switchTab('moves'); setPly(S.game.moves.length); } };
   $('#nFlip').onclick = flip;
   ['sum', 'moves', 'load'].forEach(k => { $('#t-' + k).onclick = () => switchTab(k); });
   document.addEventListener('keydown', e => {
@@ -5526,7 +5780,7 @@ function bindUI() {
     if (window.RP && RP.view && RP.view !== 'revue') return;
     if (e.key === 'ArrowRight') { step(1); e.preventDefault(); } else if (e.key === 'ArrowLeft') { step(-1); e.preventDefault(); }
     else if (e.key === 'Home') { $('#nFirst').click(); e.preventDefault(); } else if (e.key === 'End') { $('#nLast').click(); e.preventDefault(); }
-    else if (e.key === 'f') flip(); else if (e.key === 'c' && S.mode === 'review') startCalc(S.ply); else if (e.key === 'Escape' && S.mode !== 'review' && !calcThinking()) setPly(curPly());
+    else if (e.key === 'f') flip(); else if (e.key === 'c' && S.mode === 'review') startCalc(S.ply); else if (e.key === 'Escape' && S.mode !== 'review' && !calcThinking()) { if (demoOn()) { const f = $('#coach').contains(document.activeElement); $('#coach [data-act=back]').click(); if (f) focusAct('dhis', 'dnext', 'dgood'); } else setPly(curPly()); }
   });
   $('#ml').addEventListener('click', e => { const b = e.target.closest('.mv'); if (b) setPly(+b.dataset.p); });
   if ($('#gExt')) $('#gExt').addEventListener('click', e => { if (e.target.closest('#gExtX')) closeExt(); });
@@ -5552,12 +5806,13 @@ function bindUI() {
     else if (a === 'rerun') { try { const d = set.depth, k = S.gid; loadGame(S.pgn, k ? { gid: k, depth: d, q: S.q, evals: (window.RP_HOOKS && RP_HOOKS.partOf && RP_HOOKS.partOf(k, d)) || undefined } : { depth: d, who: S.who }); } catch (x) { toast(x.message); } }
   });
   $('#coach').addEventListener('click', e => {
-    const vi = e.target.closest('[data-vi]'); if (vi) { S.vr.idx = +vi.dataset.vi; afterVar(); return; }
+    const vi = e.target.closest('[data-vi]'); if (vi) { demoStop(); S.vr.idx = +vi.dataset.vi; afterVar(); return; }
     const ci = e.target.closest('[data-ci]'); if (ci && S.calc) { S.calc.idx = +ci.dataset.ci; renderView(); return; }
     const li = e.target.closest('[data-li]'); if (li) { const L = S.live, l = L && L.lines[+li.dataset.li]; if (l) { const c = new Chess(L.fen); let mv = null; try { mv = c.move(RC.uciObj(l.pv[0])); } catch (x) { mv = null; } if (mv) pushVar(mv); } return; }
-    const b = e.target.closest('[data-act]'); if (!b) return; const a = b.dataset.act, i = S.ply - 1;
+    const b = e.target.closest('[data-act]'); if (!b) return; const a = b.dataset.act, i = S.ply - 1, kb = b.matches(':focus-visible');
     if (a === 'best') { S.showBest = !S.showBest; renderBoard(); renderCoach(); }
-    else if (a === 'line') { const ev = S.evals[i]; if (ev && ev.pv) { const ms = RC.lineMoves(S.game.fens[i], ev.pv, 12); if (ms.length) enterVar(i, ms, 1); } }
+    else if (a === 'dhis' || a === 'dgood' || a === 'dnext') { demo(a.slice(1), S.mode === 'calc' ? S.calc : demoOn() ? S.vr.calc : null); if (kb) focusAct('dreplay'); }
+    else if (a === 'dreplay') { S.vr.idx = 0; afterVar(); demoRun(); if (kb) focusAct('dreplay'); }
     else if (a === 'retryone' || a === 'seek') startRetry(i);
     else if (a === 'reveal') { S.revealed.add(i); renderView(); }
     else if (a === 'kmprev' || a === 'kmnext') { const L = keyMoments(meColor()), k = L.indexOf(i) + (a === 'kmnext' ? 1 : -1); if (k >= 0 && k < L.length) { setPly(L[k] + 1); $('#p-moves').scrollTop = 0; } }
@@ -5571,8 +5826,7 @@ function bindUI() {
     else if (a === 'creset') startCalc(S.calc.base);
     else if (a === 'cquit') setPly(S.calc.base);
     else if (a === 'cexplore') { const c = S.calc; enterVar(c.base, c.moves.slice(), c.idx, c); }
-    else if (a === 'cline') { const c = S.calc, ms = RC.lineMoves(c.fens[0], c.evals[0].pv, 12); if (ms.length) enterVar(c.base, ms, 1, c); }
-    else if (a === 'back') { const c = S.vr.calc; if (c) { stopLive(); S.vr = null; S.mode = 'calc'; S.calc = c; S.ply = c.base; renderView(); } else setPly(S.vr.base); }
+    else if (a === 'back') { const c = S.vr.calc; demoStop(); if (c) { stopLive(); S.vr = null; S.mode = 'calc'; S.calc = c; S.ply = c.base; renderView(); } else setPly(demoOn() ? S.ply : S.vr.base); if (kb) focusAct('dhis', 'dnext', 'dgood'); }
     else if (a === 'rquit') { const R = S.retry; setPly(R.kind === 'better' ? R.list[R.k] + 1 : R.list[R.k]); }
     else if (a === 'rhint') { S.retry.hintLv = Math.min(retryPieceLv(S.retry), S.retry.hintLv + 1); renderView(); }
     else if (a === 'rshow') { const R = S.retry; R.shown = true; R.status = 'shown'; R.attempt = null; S.revealed.add(R.list[R.k]); if (R.kind === 'errors') kmMark(R.list[R.k]); renderView(); }
@@ -5628,9 +5882,9 @@ async function loadBook() {
 function start(data) {
   window.__rp = true;
   window.RP = window.RP || {}; RP.onHide = RP.onHide || {}; RP.onBoardPrefs = RP.onBoardPrefs || [];
-  RP.onHide.revue = () => { if (cg) { cg.setAutoShapes([]); S.shapesDirty = true; } }; // badges recalculés au retour (échiquier masqué = bornes nulles)
+  RP.onHide.revue = () => { demoStop(); if (cg) { cg.setAutoShapes([]); S.shapesDirty = true; } }; // badges recalculés au retour (échiquier masqué = bornes nulles)
   window.RP = Object.assign(window.RP || {}, {
-    S, set, saveSet, store, engine, preset, PRESETS, toast, esc, escP, fsan, frsan, badge, COLORS, BADCLS, KEYCLS, parseGame, toEval, terminal, fmtDate, fmtClock, fmtNum, fmtDur, destsOf, blip, applyTheme,
+    S, set, saveSet, store, engine, preset, PRESETS, toast, esc, escP, fsan, frsan, badge, COLORS, BADCLS, KEYCLS, parseGame, toEval, terminal, fmtDate, fmtClock, fmtNum, fmtDur, destsOf, blip, applyTheme, barTxt, barSet,
     book: () => S.book, loadGame, renderAll, setEng, keyMoments, myColor, meColor, kmProgress, kingState, clockData, userMove: onUserMove, coachHead: cHead, chancesHtml, moreMenu,
     openGame(pgn, opt) { opt = opt || {}; loadGame(pgn, opt); switchTab(opt.tab || 'sum'); },
     openText: handleText, // v25 : Fichier > Ouvrir une partie (menu du Mac)
@@ -5670,7 +5924,7 @@ function initLibrary() {
   const DRAWS = new Set(['agreed', 'repetition', 'stalemate', 'insufficient', '50move', 'timevsinsufficient']);
   const BAD = new Set(['mistake', 'miss', 'blunder']);
   const CLS_FR = { rapid: 'Rapide', blitz: 'Blitz', bullet: 'Bullet', daily: 'Différé' };
-  const HOW_FR = { checkmated: 'mat', resigned: 'abandon', timeout: 'au temps', abandoned: 'partie abandonnée', agreed: 'accord', repetition: 'répétition', stalemate: 'pat', insufficient: 'matériel insuffisant', '50move': '50 coups', timevsinsufficient: 'temps contre matériel insuffisant' };
+  const HOW_FR = { checkmated: 'mat', resigned: 'abandon', timeout: 'au temps', abandoned: 'partie abandonnée', agreed: 'accord', repetition: 'répétition', stalemate: 'pat', insufficient: 'matériel insuffisant', '50move': '50 coups', timevsinsufficient: 'au temps' };
   const L = { v: 1, user: '', games: [], months: {}, syncedAt: 0, ratings: null, bgOn: false, bgCls: ['rapid', 'blitz', 'daily'], bgDepth: 'standard', bgAll: false, bgAllTotal: 0, bgPos: {}, bgAuto: true, bgNew: [] };
   const byId = new Map();
   const months = new Map(); // clé AAAA-MM -> { id: pgn }
@@ -6247,7 +6501,7 @@ function initLibrary() {
   const dayNo = d => Math.round(new Date(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5);
   function dayFr(end) { // titre d'un jour de la liste
     const d = new Date(end * 1000), k = dayNo(new Date()) - dayNo(d); if (k <= 1) return k === 1 ? 'Hier' : 'Aujourd\'hui';
-    const s = d.toLocaleDateString('fr-FR', k > 300 ? { day: 'numeric', month: 'long', year: 'numeric' } : { weekday: 'long', day: 'numeric', month: 'long' }); return s.charAt(0).toUpperCase() + s.slice(1);
+    const s = d.toLocaleDateString('fr-FR', k > 300 ? { day: 'numeric', month: 'long', year: 'numeric' } : { weekday: 'long', day: 'numeric', month: 'long' }); return RC.premier(s.charAt(0).toUpperCase() + s.slice(1));
   }
   function howFr(G) { const h = HOW_FR[G.how]; return !h ? '' : h === 'au temps' ? ' ' + h : /^(mat|abandon|accord|répétition|pat)$/.test(h) ? ' par ' + h : ', ' + h; }
   function errHtml(G) { const c = (G.an && G.an.cnt) || {}; return '<span class="les">' + ERRS.map(x => '<span' + (c[x[0]] ? ' title="' + x[1] + ' : ' + c[x[0]] + '">' + c[x[0]] : '>') + '</span>').join('') + '</span>'; }
@@ -6255,7 +6509,7 @@ function initLibrary() {
     const cad = esc((CLS_FR[G.cls] || G.cls) + (G.tc ? ', ' + tcLabel(G.tc) : '')), op = esc(openingName(G)), how = esc(howFr(G));
     return '<button class="lrow" data-gid="' + esc(G.id) + '"><span class="lc" title="' + cad + '">' + tcIcon(G.cls) + '<span class="sr">' + cad + '</span></span><span class="ld">' + hourFr(G.end) + '</span>' +
       '<span class="lo"><span class="dot ' + G.me + '"></span><b>' + esc(G.opp.u) + '</b>' + (G.opp.r ? ' <i>' + G.opp.r + '</i>' : '') + '</span>' +
-      '<span class="lr" title="' + RES_FR(G.res) + how + '"><b class="' + G.res + '">' + RES_FR(G.res) + '</b>' + how + '</span><span class="lop" title="' + op + '">' + op + '</span>' + accHtml(G) + perfHtml(G) + errHtml(G) + '</button>';
+      '<span class="lr" title="' + RES_FR(G.res) + how + (G.how === 'timevsinsufficient' ? ', matériel insuffisant pour mater' : '') + '"><b class="' + G.res + '">' + RES_FR(G.res) + '</b>' + how + '</span><span class="lop" title="' + op + '">' + op + '</span>' + accHtml(G) + perfHtml(G) + errHtml(G) + '</button>';
   }
   // la liste rangée par jour ; le nom des colonnes n'est écrit qu'une fois, sur le premier jour
   function rowsHtml(L) {
@@ -6371,7 +6625,7 @@ function initLibrary() {
   });
   function filter(o) { // appelé par les statistiques : filtre la liste puis l'affiche
     UI.q = o.q || ''; UI.col = o.col || 'all'; UI.cls = o.cls || 'all'; UI.res = o.res || 'all'; UI.shown = 80;
-    RP.showView('parties'); render();
+    RP.showView('parties', true); render();
   }
   RP.lib = { L, autoNew, setBgDepth: v => { if (!RP.PRESETS[v]) return; L.bgDepth = v; BG.times = []; save(); renderHead(); }, byId, getPgn, clockSeq, loadClocks, clocksOf: G => clockCache.get(G.id), clocksLoaded: list => list.every(G => clockCache.has(G.id)), openGame, backfillFin, backfillAcc, perfOf, backfillMotifs, motifsPending, habits, backfillTurn, turnPending, sync, startBg, startBatch, startIds, batchState, stopBg, render, filter, monthKey, tcLabel, tcIcon, dateFr, CLS_FR, HOW_FR, errTypeLabel: t => ({ 'mat-subi': 'Mat concédé', 'mat-manque': 'Mat manqué', piece: 'Matériel laissé en prise', tactique: 'Coup gagnant manqué', occasion: 'Erreur adverse non punie', jeu: 'Coup imprécis (plan, position)' })[t] || t, loaded: () => loaded, spentAt };
   RP.onShow = RP.onShow || {};
@@ -6439,7 +6693,7 @@ function initStats() {
   const mean = a => a.length ? sum(a) / a.length : null;
   const nfmt = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
   const MOIS = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
-  const dateShort = t => { const d = new Date(t * 1000); return d.getDate() + ' ' + MOIS[d.getMonth()] + ' ' + String(d.getFullYear()).slice(2); };
+  const dateShort = t => { const d = new Date(t * 1000); return RC.premier(d.getDate() + ' ' + MOIS[d.getMonth()]) + ' ' + String(d.getFullYear()).slice(2); };
   const monthShort = t => { const d = new Date(t * 1000); return MOIS[d.getMonth()] + ' ' + String(d.getFullYear()).slice(2); };
   const family = op => op ? op[1].split(':')[0].trim() : null;
 
@@ -7034,7 +7288,7 @@ function initTournants(X) {
   const famName = fam => RC.frOpening(fam);
   const opOf = G => X.family((G.an && G.an.op) || (G.lt && G.lt.op));
   const advErr = e => e && e.vb != null && (RC.isMate(e.vb) ? e.vb > 0 : e.vb >= WIN);
-  const dateOf = t => { const d = new Date(t * 1000); return d.getDate() + ' ' + ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'][d.getMonth()] + ' ' + String(d.getFullYear()).slice(2); };
+  const dateOf = t => { const d = new Date(t * 1000); return RC.premier(d.getDate() + ' ' + ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'][d.getMonth()]) + ' ' + String(d.getFullYear()).slice(2); };
   const card = (title, sub, body) => '<section class="card trc"><div class="card-h"><h3>' + esc(title) + '</h3>' + (sub ? '<span class="note">' + sub + '</span>' : '') + '</div>' + body + '</section>';
   const kpi = (label, val, sub) => '<div class="kpi"><i>' + esc(label) + '</i><b>' + val + '</b><span>' + sub + '</span></div>';
   const act = (o, label, cls) => '<button class="btn sm' + (cls ? ' ' + cls : '') + '" data-tr=\'' + esc(JSON.stringify(o)) + '\'>' + esc(label) + '</button>';
@@ -11305,7 +11559,7 @@ function initPlay() {
     const fen = g.fens[g.idx], v = whiteV(fen, done.get(fen));
     el.style.setProperty('--w', (v == null ? 50 : RC.barPct(v)).toFixed(1) + '%');
     el.classList.toggle('flip', orient(g) === 'black'); el.classList.toggle('bl', v != null && v < 0);
-    el.querySelector('span').textContent = v == null ? '' : RC.fmtEval(v).replace(/^\+/, '');
+    RP.barSet(el.querySelector('span'), v);
     el.setAttribute('aria-label', "Barre d'évaluation : " + (v == null ? 'en calcul' : RC.fmtEval(v)));
   }
   function renderClocks() {
@@ -11507,8 +11761,8 @@ function initWeek() {
 
   /* ---------- semaines (jours de 4 h à 4 h, comme le programme) ---------- */
   function dayStart(t) { const d = new Date(t); d.setHours(4, 0, 0, 0); if (d.getTime() > t) d.setDate(d.getDate() - 1); return d.getTime(); }
-  function dateFr(t) { const d = new Date(t); return d.getDate() + ' ' + MOIS[d.getMonth()]; }
-  function dayFr(t) { const d = new Date(t); return JOURS[d.getDay()] + ' ' + d.getDate() + ' ' + MOIS[d.getMonth()]; }
+  function dateFr(t) { const d = new Date(t); return RC.premier(d.getDate() + ' ' + MOIS[d.getMonth()]); }
+  function dayFr(t) { return JOURS[new Date(t).getDay()] + ' ' + dateFr(t); }
   // semaine k : k = 0 pour les 7 derniers jours (aujourd'hui compris), 1 pour les 7 d'avant...
   function win(k, now) { const s0 = dayStart(now || Date.now()) - 6 * DAY; return { a: s0 - 7 * k * DAY, b: k ? s0 - 7 * (k - 1) * DAY : Infinity }; }
   // pastille « nouveau » : une fois par semaine calendaire, à partir du lundi 4 h, jusqu'à ce que le bilan soit ouvert
@@ -12207,7 +12461,7 @@ function initToday() {
   }
   function render(T) {
     if (!view) return;
-    const date = cap(new Date().toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' }));
+    const date = window.ReviewCore.premier(cap(new Date().toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' })));
     const title = '<div class="tdtitle"><div class="tdkick">L\'atelier</div><h2>' + esc(date) + '</h2></div>', intro = (sum, kpi) => (sum || kpi ? '<div class="tdintro">' + (sum ? '<p class="tdsum">' + sum + '</p>' : '') + (kpi || '') + '</div>' : '');
     const page = main => { view.innerHTML = '<div class="tdgrid"><div class="vwrap td">' + main + '</div>' + worldsHtml() + '</div>'; };
     if (tab !== 'prog' && RP.week && RP.lib && RP.lib.loaded && RP.lib.loaded()) { // le bilan et l'évolution n'attendent que la bibliothèque
@@ -12296,16 +12550,18 @@ function initNav() {
   'use strict';
   const RP = window.RP, VIEWS = ['aujourdhui', 'parties', 'revue', 'ouvertures', 'puzzles', 'finales', 'stats', 'jouer'];
   RP.onShow = RP.onShow || {};
-  RP.showView = function (v) {
+  // v61 : revenir d'une partie laisse la liste où elle était ; cliquer la section déjà ouverte remonte en haut
+  const topOf = {}, GARDE = ['parties', 'ouvertures', 'stats'];
+  RP.showView = function (v, haut) {
     if (!VIEWS.includes(v)) v = 'revue';
-    const prev = RP.view; RP.view = v; document.body.dataset.view = v;
+    const prev = RP.view, y = haut || prev === v || !GARDE.includes(v) ? 0 : topOf[v] || 0; if (prev) topOf[prev] = window.scrollY; RP.view = v; document.body.dataset.view = v;
     const hh = prev && prev !== v && RP.onHide && RP.onHide[prev]; if (hh) { try { hh(v); } catch (e) { console.error(e); } }
     VIEWS.forEach(k => { const el = document.getElementById('v-' + k); if (el) el.hidden = k !== v; });
     document.querySelectorAll('.mainnav button').forEach(b => b.setAttribute('aria-current', b.dataset.view === v ? 'page' : 'false'));
     if (v === 'revue') requestAnimationFrame(() => RP.redrawBoard());
     const h = RP.onShow[v]; if (h) { try { h(prev); } catch (e) { console.error(e); } }
     RP.store.set('rp.view', v);
-    window.scrollTo(0, 0);
+    window.scrollTo(0, y); if (y) requestAnimationFrame(() => { if (RP.view === v) window.scrollTo(0, y); });
   };
   document.querySelector('.mainnav').addEventListener('click', e => { const b = e.target.closest('[data-view]'); if (b) RP.showView(b.dataset.view); });
   document.addEventListener('keydown', e => {
@@ -12363,7 +12619,7 @@ function initNav() {
     NV.call('window.title', { title: TITLES[v] || 'Revue d\'échecs', view: v || '', subtitle: v === 'revue' && natnav() ? revueSub() : '' }).catch(() => {});
   }
   const showView0 = RP.showView;
-  RP.showView = function (v) { hideSheet(); showView0(v); setTitle(RP.view); };
+  RP.showView = function (v, haut) { hideSheet(); showView0(v, haut); setTitle(RP.view); };
   if (window.NATIVE && NATIVE.on && NATIVE.ready) NATIVE.ready.then(() => setTitle(RP.view)).catch(() => {});
   // menus du Mac : Réglages, Aide, Aller (sections), Partie (mêmes touches que l'échiquier)
   const MKEY = { prec: 'ArrowLeft', suiv: 'ArrowRight', debut: 'Home', fin: 'End', retourner: 'f', calcul: 'c' };
@@ -12435,7 +12691,7 @@ function initNav() {
   function autoTxt() {
     if (!autoBox) return;
     autoBox.hidden = !canAuto(); if (autoBox.hidden) return;
-    const a = RP.store.get('rp.autosave', null) || {}, d = a.t ? new Date(a.t).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' }) : '';
+    const a = RP.store.get('rp.autosave', null) || {}, d = a.t ? window.ReviewCore.premier(new Date(a.t).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' })) : '';
     autoBox.querySelector('span').textContent = a.err && (!a.t || a.te > a.t) ? 'Sauvegarde automatique impossible : ' + a.err
       : 'Sauvegarde automatique chaque semaine' + (d ? ' : la dernière le ' + d + '.' : '.');
   }
@@ -12560,7 +12816,7 @@ function initSelfTest() {
       catch (e) { ok(false, 'fichiers : ' + e.message); }
       ok(['activity', 'secret', 'notify', 'dock', 'data', 'flush', 'selfcheck', 'autosave'].every(c => N.has(c)), 'pont à jour (toutes les commandes)');
       if (N.has('autosave')) {
-        const a = RP.store.get('rp.autosave', null) || {}, jour = t => new Date(t).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' });
+        const a = RP.store.get('rp.autosave', null) || {}, jour = t => RC.premier(new Date(t).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' }));
         if (a.err && (!a.t || a.te > a.t)) ok(false, 'sauvegarde automatique : échec le ' + jour(a.te) + ' (' + a.err + ')');
         else if (a.t) ok(true, 'sauvegarde automatique : la dernière le ' + jour(a.t) + (a.taille ? ', ' + RP.fmtNum(a.taille / 1048576, 1) + ' Mo' : ''));
         else out.push('sauvegarde automatique : pas encore faite');
@@ -12608,7 +12864,7 @@ function initMobile() {
   const paint = () => { const v = RP.view, m = TAB.some(t => t[0] === v) ? v : 'plus'; $('#mTab').querySelectorAll('button').forEach(b => b.setAttribute('aria-current', b.dataset.m === m ? 'page' : 'false')); };
   // bouton retour : la section d'avant ; une feuille ouverte se ferme d'abord
   const sv = RP.showView;
-  RP.showView = v => { const p = RP.view; sv(v); paint(); if (!quiet && RP.view !== p) history.pushState({ v: RP.view }, ''); };
+  RP.showView = (v, haut) => { const p = RP.view; sv(v, haut); paint(); if (!quiet && RP.view !== p) history.pushState({ v: RP.view }, ''); };
   document.querySelectorAll('.sheet:not(#mMore)').forEach(s => s.addEventListener('click', e => { if ((e.target === s || e.target.closest('[data-close]')) && history.state && history.state.s) { quiet = true; history.back(); } }, true));
   window.addEventListener('popstate', e => {
     quiet = true;
@@ -12626,7 +12882,7 @@ function initMobile() {
   // un coup choisi : la fiche du coach se place juste sous l'échiquier
   const rv = $('#v-revue');
   rv.addEventListener('click', e => {
-    if (!e.target.closest('.nav button:not(#nFlip),.mv,.kmnav button,#graph,[data-act=kmgo],.kmi')) return;
+    if (!e.target.closest('.nav button:not(#nFlip),.mv,.kmnav button,#graph,[data-act=kmgo],.kmi,[data-act=dhis],[data-act=dgood],[data-act=dnext]')) return;
     setTimeout(() => { if (!document.body.classList.contains('coups')) return; const c = $('#coach'), b = $('#v-revue .bcol'); if (c && c.firstElementChild) window.scrollTo({ top: Math.max(0, c.getBoundingClientRect().top + window.scrollY - b.offsetHeight - 8) }); }, 60);
   });
   // puzzle suivant : retour à l'énoncé
