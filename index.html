@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icones/icone-192.png">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-rp95B7ZQoHS5Vl6sGgJ5qFZsVzsuhzn0artaGJ7T79A=' 'sha256-j3qV5kzQoG+Hs+9RTlzyOxKuHCqikeVSAHQq0DzW+cg=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src 'self' https://api.chess.com https://lichess.org https://explorer.lichess.ovh https://tablebase.lichess.ovh; worker-src 'self'; manifest-src 'self'; media-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-rp95B7ZQoHS5Vl6sGgJ5qFZsVzsuhzn0artaGJ7T79A=' 'sha256-MCblNGfpm4KtPNeaubqWgnYaGmlhW3i+mQB8xOjTMm0=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src 'self' https://api.chess.com https://lichess.org https://explorer.lichess.ovh https://tablebase.lichess.ovh; worker-src 'self'; manifest-src 'self'; media-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Revue d'échecs</title>
 <link rel="icon" href="icones/icone-192.png">
 <style>
@@ -6793,11 +6793,13 @@ function initStats() {
     D.acc = D.an.filter(G => G.an.acc != null).map(G => [G.end, G.an.acc]);
     D.accMean = mean(D.acc.map(x => x[1]));
     D.accOpp = mean(D.an.filter(G => G.an.accO != null).map(G => G.an.accO));
-    // phases (moyenne des précisions par phase, pondérée par le nombre de coups ; av 4 : à l'échelle de la précision de partie)
+    // phases (av 4 : à l'échelle de la précision de partie). Chaque partie pèse autant, chaque phase selon ses coups dans la partie, et le petit
+    // écart entre la partie et ses phases (échelle courbe, précision de chess.com) est réparti : pesées, les trois phases redonnent la moyenne de la phrase
+    const cale = (v, t, w) => { let s = 0, n = 0; if (v) v.forEach((x, k) => { if (x != null && w[k]) { s += x * w[k]; n += w[k]; } }); return n && t != null ? t - s / n : 0; };
     D.ph = [0, 1, 2].map(k => {
-      let s = 0, n = 0, so = 0, no = 0;
-      D.an.forEach(G => { const a = G.an; if (!(a.av >= 4)) return; if (a.ph && a.ph[k] != null) { const w = (a.phn && a.phn[k]) || 1; s += a.ph[k] * w; n += w; } if (a.phO && a.phO[k] != null) { so += a.phO[k] * ((a.phn && a.phn[k]) || 1); no += (a.phn && a.phn[k]) || 1; } });
-      return { k, me: n ? s / n : null, opp: no ? so / no : null, moves: n };
+      let s = 0, n = 0, so = 0, no = 0, moves = 0;
+      D.an.forEach(G => { const a = G.an; if (!(a.av >= 4) || !a.phn || !a.phn[k]) return; const w = a.phn[k] / (a.phn[0] + a.phn[1] + a.phn[2]); moves += a.phn[k]; if (a.ph && a.ph[k] != null) { s += (a.ph[k] + cale(a.ph, a.acc, a.phn)) * w; n += w; } if (a.phO && a.phO[k] != null) { so += (a.phO[k] + cale(a.phO, a.accO, a.phn)) * w; no += w; } });
+      const b = (x, m) => m ? Math.max(0, Math.min(100, x / m)) : null; return { k, me: b(s, n), opp: b(so, no), moves };
     });
     D.phOk = D.an.filter(G => G.an.av >= 4).length >= D.an.length * .9; // sinon la reprise des anciennes analyses est en cours (library.js)
     // erreurs
@@ -7169,7 +7171,6 @@ function initPendule(X) {
         if (p < 2 || prev == null) continue; // premier coup : pas de temps de réflexion lisible
         const spent = Math.max(0, prev - v + inc), b = bucket(spent, SE);
         R.hist[mine ? 'me' : 'op'][b]++;
-        const pc = R.pace[mine ? 'me' : 'op'][Math.min(PACE.length - 1, Math.floor((N - 1) / 10))]; pc[0] += spent; pc[1]++;
         if (spent >= SE[SE.length - 1]) R.long[mine ? 'me' : 'op']++;
         if (mine && errs) {
           const bc = bucket(prev, CE), er = errs.has(p) ? 1 : 0;
@@ -7179,6 +7180,10 @@ function initPendule(X) {
       if (minMe < Infinity) { const k = minMe < lowT ? 'low' : 'high'; R[k].n++; R[k].pts += pts; }
       const m10 = c[18 + w0], o10 = c[18 + 1 - w0];
       if (m10 != null && o10 != null) { R.first.me.push(base - m10 + 10 * inc); R.first.op.push(base - o10 + 10 * inc); }
+      // secondes par coup : tranches de dix coups jouées en entier par les deux, puis les coups après le 40e (la première tranche redonne le temps des 10 premiers coups)
+      const at = (N, w) => N ? c[2 * (N - 1) + w] : base, pas = (k, a, b) => { const x = at(a, w0), y = at(b, w0), z = at(a, 1 - w0), t = at(b, 1 - w0); if (x == null || y == null || z == null || t == null) return; const n = b - a; R.pace.me[k][0] += Math.max(0, x - y + n * inc); R.pace.me[k][1] += n; R.pace.op[k][0] += Math.max(0, z - t + n * inc); R.pace.op[k][1] += n; };
+      for (let k = 0; k < PACE.length - 1; k++) pas(k, 10 * k, 10 * k + 10);
+      for (let N = 41; 2 * N <= c.length; N++) pas(PACE.length - 1, N - 1, N);
     });
     const need = Math.max(5, Math.ceil(R.n * 0.2));
     for (let N = 1; N < cur.length; N++) if (cur[N] && cur[N][0].length >= need) R.curve.push([N, mean(cur[N][0]), mean(cur[N][1]), cur[N][0].length]);
@@ -7209,7 +7214,7 @@ function initPendule(X) {
     const N = [20, 15, 10].find(n => R.at(n)); if (!N) return null;
     const a = R.at(N), g = a.op - a.me; return { N, me: a.me, op: a.op, mal: g >= R.base * .05, bien: -g >= R.base * .05 };
   }
-  const debut = R => { const f = R.first10, s = Math.max(3, R.base * .02); return !f ? null : { me: f.me, op: f.op, lent: f.me - f.op >= s, vite: f.op - f.me >= s }; };
+  const debut = R => { const f = R.first10, s = Math.max(3, R.base * .02); return !f ? null : { me: f.me, op: f.op, lent: f.me - f.op >= s, vite: f.op - f.me >= s, peu: Math.abs(f.me - f.op) >= Math.max(3, f.op * .1) ? Math.sign(f.me - f.op) : 0 }; }; // peu : un écart visible, sans être coûteux
   const basse = R => R.low.n >= 5 && R.high.n >= 5 ? { sous: R.low.pts / R.low.n, sur: R.high.pts / R.high.n, mal: R.high.pts / R.high.n - R.low.pts / R.low.n >= .15 } : null;
   function pression(R) { // erreurs pendule basse, comparées au reste (coups analysés)
     if (R.an < MIN_AN || R.errLow.m < 30 || R.errHigh.m < 100) return null;
@@ -7265,7 +7270,7 @@ function initPendule(X) {
     const ou = i < 0 ? '' : 'Tu réfléchis le plus ' + (i === 0 ? 'dans tes dix premiers coups' : i === PACE.length - 1 ? 'après le coup 40' : 'entre les coups ' + PACE[i].replace('-', ' et ')) + ' : ' + s1(me[i]) + ' s par coup.';
     const g = (w, h) => X.barres(w, h, { cats: PACE, series: [{ name: 'Toi', color: 'var(--toi)', vals: me }, { name: 'Eux', color: 'var(--eux)', vals: op }], f: s1, bw: 34, tip: k => me[k] == null ? 'Moins de 25 coups' : 'Coups ' + (k === PACE.length - 1 ? '41 et plus' : PACE[k].replace('-', ' à ')) + ' : toi ' + s1(me[k]) + ' s, eux ' + (op[k] == null ? '-' : s1(op[k]) + ' s') + ' par coup', aria: 'Secondes par coup selon le moment de la partie' });
     const lg = SL.length - 1, long = n1(R.long.me / R.n) !== n1(0) || n1(R.long.op / R.n) !== n1(0) ? '<p class="note">Coups de plus de ' + dur(R.SE[lg - 1]) + ' : ' + n1(R.long.me / R.n) + ' par partie pour toi, ' + n1(R.long.op / R.n) + ' pour eux.</p>' : '';
-    return { k: 'debut', dit: !d ? 'Pas encore 5 parties de dix coups à comparer.' : d.lent ? 'Tes débuts te coûtent du temps : ' + durLong(d.me) + ' pour 10 coups, ' + durLong(d.op) + ' pour eux.' : d.vite ? 'Tes débuts vont vite : ' + durLong(d.me) + ' pour 10 coups, ' + durLong(d.op) + ' pour eux.' : 'Tes débuts vont au même rythme que les leurs : ' + durLong(d.me) + ' pour 10 coups.',
+    return { k: 'debut', dit: !d ? 'Pas encore 5 parties de dix coups à comparer.' : d.lent ? 'Tes débuts te coûtent du temps : ' + durLong(d.me) + ' pour 10 coups, ' + durLong(d.op) + ' pour eux.' : d.vite ? 'Tes débuts vont vite : ' + durLong(d.me) + ' pour 10 coups, ' + durLong(d.op) + ' pour eux.' : d.peu ? 'Tes débuts sont un peu plus ' + (d.peu > 0 ? 'lents' : 'rapides') + ' que les leurs : ' + durLong(d.me) + ' pour 10 coups, ' + durLong(d.op) + ' pour eux.' : 'Tes débuts vont au même rythme que les leurs : ' + durLong(d.me) + ' pour 10 coups.',
       note: d && d.lent ? 'Une ouverture sue par coeur se joue sans réfléchir.' + (nf ? ' ' + pl(nf, 'fiche') + ' à réviser.' : '') : ou, cap: 'Secondes par coup, par tranche de coups', leg: true, mini: i < 0 ? null : g, act: d && d.lent ? X.act('Réviser mes fiches', { v: 'fiches' }, 'pd') : null,
       grand: w => X.duo(X.cap('Secondes par coup, par tranche de coups', true) + '<div id="pdPace">' + g(X.demi(w), 210) + '</div>' + (d && d.lent && ou ? '<p class="note">' + esc(ou) + '</p>' : ''), X.cap('Part des coups selon le temps de réflexion (%)', true) + '<div id="pdSpeed">' + X.barres(X.demi(w), 210, { cats: SL, series: [{ name: 'Toi', color: 'var(--toi)', vals: R.share.me }, { name: 'Eux', color: 'var(--eux)', vals: R.share.op }], bw: 34, tip: k => SL[k] + ' : toi ' + Math.round(R.share.me[k]) + ' %, eux ' + Math.round(R.share.op[k]) + ' % des coups', aria: 'Part des coups selon le temps de réflexion' }) + '</div>' + long) };
   }
